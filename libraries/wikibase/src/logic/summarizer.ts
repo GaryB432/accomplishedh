@@ -23,7 +23,6 @@ const propsOfInterest = new Set([
   p.GENDER,
   p.GIVEN_NAME,
   p.HEIGHT,
-  p.IMAGE,
   p.LANGUAGE_SPOKEN,
   p.MANNER_OF_DEATH,
   p.MEMBER_OF,
