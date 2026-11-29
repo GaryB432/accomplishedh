@@ -4,7 +4,11 @@
   import Awards from "$lib/components/wikidata/Awards.svelte";
   import Lifespan from "$lib/components/wikidata/Lifespan.svelte";
   import Works from "$lib/components/wikidata/NotableWorks.svelte";
-  import { type Entity, labelify, summarize } from "@accomplishedh/wikibase";
+  import {
+    type Entity,
+    fetch_entity_labels,
+    summarize,
+  } from "@accomplishedh/wikibase";
 
   import Aliases from "./wikibase-entity/Aliases.svelte";
   import SiteLinks from "./wikibase-entity/SiteLinks.svelte";
@@ -156,7 +160,7 @@
 
     <SiteLinks entity={summarized_entity}></SiteLinks>
 
-    {#await labelify(summary.claims)}
+    {#await fetch_entity_labels(summary.claims)}
       props...
     {:then dictionary}
       <div class="claims-box">

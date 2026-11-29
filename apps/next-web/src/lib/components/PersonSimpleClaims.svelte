@@ -1,50 +1,9 @@
 <script lang="ts">
-  import type { Claims } from "@accomplishedh/wikibase/types";
+  import { type Claims, summarize } from "@accomplishedh/wikibase";
 
   let { claims }: { claims: Claims } = $props();
 
-  type SummarizedEntity = { summary: { claims: Record<string, string[]> } };
-
-  let summaryPromise = $derived(summarizeClaims(claims));
-
-  async function summarizeClaims(claims: Claims): Promise<SummarizedEntity> {
-    const someOfTRhem = Object.values(claims ?? {});
-
-    const flatclaims = someOfTRhem.flat();
-
-    // const _basics = flatclaims.reduce((a, claim) => {
-    //   a[claim.mainsnak.property] = [
-    //     ...(a[claim.mainsnak.property] ?? []),
-    //     claim,
-    //   ];
-    //   return a;
-    // }, {} as Claims);
-
-    const stringyClaims = flatclaims.reduce(
-      (a, b) => {
-        // console.log("handle", b);
-
-        a[b.mainsnak.property] ??= [];
-        a[b.mainsnak.property].push(
-          `something about ${JSON.stringify(b.mainsnak, null, 1)}`,
-        );
-        return a;
-      },
-      {} as Record<string, string[]>,
-    );
-
-    // const totallyFakeResponse = {
-    //   summary: {
-    //     claims: {
-    //       P101: ["P101", "so soon"],
-    //       P403: ["light switches"],
-    //       P785: ["now", "is", "the", "time"],
-    //     },
-    //   },
-    // };
-
-    return Promise.resolve({ summary: { claims: stringyClaims } });
-  }
+  let summaryPromise = $derived(summarize({ id: "", type: "item", claims }));
 </script>
 
 <article class="sidebar">
