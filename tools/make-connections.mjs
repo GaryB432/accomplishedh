@@ -1,7 +1,8 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
+import { setTimeout as sleep } from "node:timers/promises";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+
 import { classifier } from "./fows/classifier.mjs";
 
 const WIKIDATA_SPARQL_URL = "https://query.wikidata.org/sparql";
