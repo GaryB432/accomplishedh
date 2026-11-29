@@ -1,5 +1,6 @@
-import { type WikiHuman } from "@accomplishedh/shared";
 import { describe, expect, test } from "vitest";
+
+import { type WikiHuman } from "@accomplishedh/shared";
 
 import type {
   CommonsPage,

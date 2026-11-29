@@ -2,8 +2,8 @@ import type { EuroHuman } from "@accomplishedh/shared";
 
 import type { Entities, Entity } from "../types.js";
 
-import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
 import { isoFrom } from "../data/timevalue.js";
+import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
 
 /**
  * return the first value of a record type

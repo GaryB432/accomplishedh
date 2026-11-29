@@ -1,11 +1,12 @@
 import type {
   EntityQid,
-  FieldOfWorkEntryV1,
   FowRootCategoryV1,
 } from "@accomplishedh/shared/lib/dto.types.js";
+
+import type { Entity, LanguageDictionary } from "../types.js";
+
 import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
 import { isoFrom } from "../data/timevalue.js";
-import type { Binding, Entity, LanguageDictionary } from "../types.js";
 
 /** @deprecated */
 const categories: Map<EntityQid, FowRootCategoryV1> = new Map([

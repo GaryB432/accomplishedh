@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import type { Claims, Entities, Entity } from "../types";
 import type { Snak } from "../types/snaks";
+import type { Claims, Entities, Entity } from "../types";
 
-import { humanClaims, otherClaims, schoolClaims } from "../mocks/claims";
 import { isInstanceOfHuman } from "./filters";
+import { humanClaims, otherClaims, schoolClaims } from "../mocks/claims";
 
 function filterHumans(flens: Entities): Entities {
   return Object.values(flens)
