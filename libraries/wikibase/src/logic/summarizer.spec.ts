@@ -1,9 +1,10 @@
 import { describe, expect, type Mocked, test, vi } from "vitest";
 
-import * as wbApi from "../data/api";
-import { fieldClaims } from "../mocks/claims";
-import { summarize } from "./summarizer";
 import type { Entities, Entity, LanguageDictionary } from "../types";
+
+import * as wbApi from "../data/api";
+import { summarize } from "./summarizer";
+import { fieldClaims } from "../mocks/claims";
 
 vi.mock("../data/api");
 

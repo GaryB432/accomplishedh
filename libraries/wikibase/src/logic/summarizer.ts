@@ -1,10 +1,12 @@
 import { batchify } from "@accomplishedh/shared";
-import * as wbApi from "../data/api";
-import { serialize } from "../data/globe-coordinate-value";
-import { isoFrom } from "../data/timevalue";
-import type { Entity, EntityId } from "../types";
+
 import type { Snak } from "../types/snaks";
+import type { Entity, EntityId } from "../types";
+
+import * as wbApi from "../data/api";
+import { isoFrom } from "../data/timevalue";
 import { fromDictionary } from "./translators";
+import { serialize } from "../data/globe-coordinate-value";
 
 export type SummarizedEntities = Record<EntityId, SummarizedEntity>;
 
