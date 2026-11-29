@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { getImageFromClaim } from "./image";
 import { imageClaims } from "../../mocks/claims";
 import { type CommonsImageInfo } from "../../types/commons";
-import { getImageFromClaim } from "./image";
 
 function hetch(
   input: globalThis.Request | string | URL,
