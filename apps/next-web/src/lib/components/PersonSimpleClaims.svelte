@@ -1,5 +1,9 @@
 <script lang="ts">
-  import { type Claims, summarize } from "@accomplishedh/wikibase";
+  import {
+    type Claims,
+    fetchLabelsOfInterest,
+    summarize,
+  } from "@accomplishedh/wikibase";
 
   let { claims }: { claims: Claims } = $props();
 
@@ -8,19 +12,21 @@
 
 <article class="sidebar">
   {#if claims}
-    {#await summaryPromise}
-      <p class="status">Retrieving claims</p>
-    {:then summ}
-      {#if summ}
-        <div class="claims" data-testid="claims-list">
-          {#each Object.entries(summ.summary.claims) as [pkey, strs] (pkey)}
-            <div class="claim-row">
-              <p class="claim-key">{pkey}</p>
-              <p class="claim-value">{strs.join(", ")}</p>
-            </div>
-          {/each}
-        </div>
-      {/if}
+    {#await fetchLabelsOfInterest() then labelsOfInterest}
+      {#await summaryPromise}
+        <p class="status">Retrieving claims</p>
+      {:then summ}
+        {#if summ}
+          <div class="claims" data-testid="claims-list">
+            {#each Object.entries(summ.summary.claims) as [pkey, strs] (pkey)}
+              <div class="claim-row">
+                <p class="claim-key">{labelsOfInterest.get(pkey)}</p>
+                <p class="claim-value">{strs.join(", ")}</p>
+              </div>
+            {/each}
+          </div>
+        {/if}
+      {/await}
     {/await}
   {:else}
     <p class="status">Select a person node to view details.</p>
@@ -29,7 +35,6 @@
 
 <style>
   .sidebar {
-    border: thin solid red;
     flex: 1;
     min-height: 0;
     min-width: 0;

@@ -7,6 +7,7 @@ import * as wbApi from "../data/api";
 import { isoFrom } from "../data/timevalue";
 import { fromDictionary } from "./translators";
 import { serialize } from "../data/globe-coordinate-value";
+import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants";
 
 export type SummarizedEntities = Record<EntityId, SummarizedEntity>;
 
@@ -30,6 +31,44 @@ const datatype_info_map = new Map([
   ["wikibase-item", true],
 ]);
 
+const propertiesOfInterest = new Set([
+  P.AWARD_RECEIVED,
+  P.CAUSE_OF_DEATH,
+  P.COUNTRY_OF_CITIZENSHIP,
+  P.DATE_OF_BIRTH,
+  P.DATE_OF_DEATH,
+  P.FAMILY_NAME,
+  P.FIELD_OF_WORK,
+  P.GENDER,
+  P.GIVEN_NAME,
+  P.IMAGE,
+  P.LANGUAGE_SPOKEN,
+  P.MANNER_OF_DEATH,
+  P.NATIVE_LANGUAGE,
+  P.NOTABLE_WORK,
+  P.OCCUPATION,
+  P.PLACE_OF_BIRTH,
+  P.PLACE_OF_DEATH,
+  P.POSITION_HELD,
+  P.RESIDENCE,
+]);
+
+export async function fetchLabelsOfInterest(): Promise<Map<string, string>> {
+  const entityLabelMap = propertiesOfInterest.values().reduce(
+    (a, b) => {
+      a[b] = "";
+      return a;
+    },
+    {} as Record<string, string>,
+  );
+
+  const labelRecord = await fetch_entity_labels(entityLabelMap);
+  return Object.entries(labelRecord).reduce((a, [b, c]) => {
+    a.set(b, c);
+    return a;
+  }, new Map());
+}
+
 /**
  * Get WikiData labels for a record of identifiers
  *
@@ -39,15 +78,18 @@ const datatype_info_map = new Map([
 export async function fetch_entity_labels(
   id_record: Record<string, unknown>,
 ): Promise<Record<string, string>> {
+  const idRecordKeys = Object.keys(id_record);
   const label_record: Record<string, string> = {};
-  const batches = batchify(Object.keys(id_record));
-  for (const batch of batches) {
-    const labeled_people = await wbApi.reanimated__fetchEntities(batch, [
-      "labels",
-    ]);
+  if (idRecordKeys.length > 0) {
+    const batches = batchify(idRecordKeys);
+    for (const batch of batches) {
+      const labeled_people = await wbApi.reanimated__fetchEntities(batch, [
+        "labels",
+      ]);
 
-    for (const ent of Object.values(labeled_people)) {
-      label_record[ent.id] = fromDictionary(ent.labels); // .concat('@@');
+      for (const ent of Object.values(labeled_people)) {
+        label_record[ent.id] = fromDictionary(ent.labels); // .concat('@@');
+      }
     }
   }
   return label_record;
@@ -55,20 +97,19 @@ export async function fetch_entity_labels(
 
 export async function summarize(entity: Entity): Promise<SummarizedEntity> {
   const subject = { ...entity };
-  // const summary = { fun: false, claims: { coming: 'soon' } };
-
-  // console.log(JSON.stringify(subject, undefined, 8));
-
-  //
 
   const dictionary =
     (await fetch_label_dictionary_for_claimed_entities(subject)) ?? {};
 
-  // const claims = entity.claims ?? {};
-
   const subject_snaks = Object.values(subject.claims ?? {})
     .map((c) =>
-      c.filter((q) => q.mainsnak.snaktype === "value").map((d) => d.mainsnak),
+      c
+        .filter(
+          (q) =>
+            q.mainsnak.snaktype === "value" &&
+            propertiesOfInterest.has(q.mainsnak.property),
+        )
+        .map((d) => d.mainsnak),
     )
     .flat()
     .sort(byDataType);

@@ -64,6 +64,6 @@ describe("PersonSimpleClaims.svelte", () => {
 
     await expect
       .element(page.getByTestId("claims-list"))
-      .toHaveTextContent("P373 Q000009P1801 Q000009.jpg, Q000009-1425.jpg");
+      .toHaveTextContent("P373 Q000009P1801 Q000009.jpg, Q000009-1425.jpgXXXX");
   });
 });
