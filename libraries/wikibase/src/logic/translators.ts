@@ -5,7 +5,7 @@ import type {
 } from "@accomplishedh/shared/lib/dto.types.js";
 import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
 import { isoFrom } from "../data/timevalue.js";
-import type { Binding, Entity, LanguageDictionary } from "../types.js";
+import type { Binding, ItemEntity, LanguageDictionary } from "../types.js";
 
 /** @deprecated */
 const categories: Map<EntityQid, FowRootCategoryV1> = new Map([
@@ -16,7 +16,7 @@ const categories: Map<EntityQid, FowRootCategoryV1> = new Map([
 ]); // TODO compute by reverse ROOTS
 
 export function entityDateOfBirthIso(
-  entity: Pick<Entity, "claims">,
+  entity: Pick<ItemEntity, "claims">,
 ): string | undefined {
   const claims = entity.claims ?? {};
   if (claims[P.DATE_OF_BIRTH]) {

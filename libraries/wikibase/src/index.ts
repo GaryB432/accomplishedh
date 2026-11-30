@@ -1,4 +1,5 @@
-export * from "./constants";
+// TODO is this needed??
+
 export * from "./data/urls";
 export * from "./logic/portrait-thumbnail";
 export * from "./logic/summarizer";
@@ -9,7 +10,7 @@ export type {
   Claim,
   Claims,
   Entities,
-  Entity,
+  // Entity,
   LanguageDictionary,
   Snak,
   QueryBindingsResponse as SparqlResponse,
