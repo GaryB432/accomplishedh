@@ -25,7 +25,7 @@ export interface CommonsPage {
 export type CommonsPages = Record<string, CommonsPage>;
 export type CommonsResponse = CommonsCompleteResponse | CommonsContinueResponse;
 export type Entities = Record<EntityId, Entity>;
-export type Entity = Item;
+export type Entity = Item | Property;
 
 export type EntityId = string;
 export type Item = {
@@ -40,6 +40,13 @@ export type Item = {
   >;
   title?: string;
   type: "item";
+};
+
+export type Property = {
+  datatype: "wikibase-item" | "commonsMedia" | "time";
+  id: string;
+  labels?: LanguageDictionary;
+  type: "property";
 };
 
 export type {

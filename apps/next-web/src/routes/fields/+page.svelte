@@ -2,9 +2,11 @@
   import Headshot from "$lib/components/Headshot.svelte";
   import SimpleClaimsPanel from "$lib/components/PersonSimpleClaims.svelte";
   import ToggleButton from "$lib/components/ToggleButton.svelte";
-  import { fetchEntities } from "$lib/wikibase/api";
+
+  // import { fetchEntities } from "$lib/wikibase/api";
   import { firstAndOnly } from "@accomplishedh/shared";
-  import type { Item } from "@accomplishedh/wikibase/types";
+  import type { Entity, Item } from "@accomplishedh/wikibase/types";
+  import { fetchDetailedEntity } from "@accomplishedh/wikibase";
   import cytoscape, { type NodeSingular } from "cytoscape";
   import { onMount } from "svelte";
   import type { PageProps } from "./$types";
@@ -24,16 +26,21 @@
   let cydiv = $state<HTMLDivElement>();
 
   let selectedQid = $state<string>();
-
-  let selectedSubject = $derived<Promise<Item | undefined>>(
+  let selectedSubject = $derived<Promise<Entity | undefined>>(
     selectedQid
-      ? fetchEntities(
-          globalThis.fetch,
-          [selectedQid],
-          ["claims", "labels"],
-        ).then((entities) => firstAndOnly(entities))
+      ? fetchDetailedEntity(selectedQid, fetch)
       : Promise.resolve(undefined),
   );
+
+  // let selectedSubject = $derived<Promise<Item | undefined>>(
+  //   selectedQid
+  //     ? fetchEntities(
+  //         globalThis.fetch,
+  //         [selectedQid],
+  //         ["claims", "labels"],
+  //       ).then((entities) => firstAndOnly<Item>(entities))
+  //     : Promise.resolve(undefined),
+  // );
 
   let main = $derived(shell?.closest("main"));
   let appShell = $derived(main?.closest(".app-shell"));
@@ -186,12 +193,12 @@
       this goes pretty fast!
     {:then subject}
       <div class="panel-content">
-        {#if subject}
+        {#if subject && subject.type === "item"}
           <Headshot {subject} width={130}></Headshot>
+          <SimpleClaimsPanel claims={subject.claims ?? {}} />
         {/if}
 
         <!-- <SimpleClaimsPanel qid={selectedPersonId} /> -->
-        <SimpleClaimsPanel claims={subject?.claims ?? {}} />
       </div>
     {/await}
 

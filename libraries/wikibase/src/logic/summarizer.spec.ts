@@ -2,13 +2,13 @@ import { describe, expect, type Mocked, test, vi } from "vitest";
 
 import type { Entities, Entity, LanguageDictionary } from "../types";
 
-import * as wbApi from "../data/api";
+// import * as wbApi from "../data/api";
 import { summarize } from "./summarizer";
 import { fieldClaims } from "../mocks/claims";
 
 vi.mock("../data/api");
 
-const mockedApi = wbApi as Mocked<typeof wbApi>;
+// const mockedApi = wbApi as Mocked<typeof wbApi>;
 
 const ENGLISH = "en";
 

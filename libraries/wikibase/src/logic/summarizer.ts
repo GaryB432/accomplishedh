@@ -1,9 +1,10 @@
 import { batchify } from "@accomplishedh/shared";
 
 import type { Snak } from "../types/snaks";
-import type { Entity, EntityId } from "../types";
+import type { Entity, EntityId, Item } from "../types";
 
-import * as wbApi from "../data/api";
+// import * as wbApi from "../data/api";
+import { Fetcher } from "../data/Fetcher";
 import { isoFrom } from "../data/timevalue";
 import { fromDictionary } from "./translators";
 import { serialize } from "../data/globe-coordinate-value";
@@ -53,7 +54,9 @@ const propertiesOfInterest = new Set([
   P.RESIDENCE,
 ]);
 
-export async function fetchLabelsOfInterest(): Promise<Map<string, string>> {
+export async function fetchLabelsOfInterest(
+  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
+): Promise<Map<string, string>> {
   const entityLabelMap = propertiesOfInterest.values().reduce(
     (a, b) => {
       a[b] = "";
@@ -62,7 +65,7 @@ export async function fetchLabelsOfInterest(): Promise<Map<string, string>> {
     {} as Record<string, string>,
   );
 
-  const labelRecord = await fetch_entity_labels(entityLabelMap);
+  const labelRecord = await fetch_entity_labels(entityLabelMap, fetcher);
   return Object.entries(labelRecord).reduce((a, [b, c]) => {
     a.set(b, c);
     return a;
@@ -77,15 +80,15 @@ export async function fetchLabelsOfInterest(): Promise<Map<string, string>> {
  */
 export async function fetch_entity_labels(
   id_record: Record<string, unknown>,
+  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 ): Promise<Record<string, string>> {
   const idRecordKeys = Object.keys(id_record);
   const label_record: Record<string, string> = {};
   if (idRecordKeys.length > 0) {
+    const f = new Fetcher(fetcher);
     const batches = batchify(idRecordKeys);
     for (const batch of batches) {
-      const labeled_people = await wbApi.reanimated__fetchEntities(batch, [
-        "labels",
-      ]);
+      const labeled_people = await f.fetchEntities(batch, ["labels"]);
 
       for (const ent of Object.values(labeled_people)) {
         label_record[ent.id] = fromDictionary(ent.labels); // .concat('@@');
@@ -95,11 +98,17 @@ export async function fetch_entity_labels(
   return label_record;
 }
 
-export async function summarize(entity: Entity): Promise<SummarizedEntity> {
-  const subject = { ...entity };
+export async function summarize(
+  entity: Item,
+  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
+): Promise<SummarizedEntity> {
+  const subject: Entity = { ...entity };
 
-  const dictionary =
-    (await fetch_label_dictionary_for_claimed_entities(subject)) ?? {};
+  const entityLabelMap = await fetch_label_dictionary_for_claimed_entities(
+    subject,
+    fetcher,
+  );
+  const dictionary = entityLabelMap ?? {};
 
   const subject_snaks = Object.values(subject.claims ?? {})
     .map((c) =>
@@ -140,7 +149,8 @@ function byDataType(a: Snak, b: Snak): number {
 }
 
 async function fetch_label_dictionary_for_claimed_entities(
-  entity: Entity,
+  entity: Item,
+  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 ): Promise<Record<string, string>> {
   const claims = entity.claims ?? {};
 
@@ -160,7 +170,7 @@ async function fetch_label_dictionary_for_claimed_entities(
     .map(snakkedEntityId)
     .filter((qid) => qid !== void 0);
 
-  return fetch_entity_labels(record_from(claimed_entities_qids));
+  return fetch_entity_labels(record_from(claimed_entities_qids), fetcher);
 }
 
 function hasSupportedDataType(snak: Snak): boolean {

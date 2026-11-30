@@ -7,12 +7,14 @@
 
   let { claims }: { claims: Claims } = $props();
 
-  let summaryPromise = $derived(summarize({ id: "", type: "item", claims }));
+  let summaryPromise = $derived(
+    summarize({ id: "", type: "item", claims }, globalThis.fetch),
+  );
 </script>
 
 <article class="sidebar">
   {#if claims}
-    {#await fetchLabelsOfInterest() then labelsOfInterest}
+    {#await fetchLabelsOfInterest(globalThis.fetch) then labelsOfInterest}
       {#await summaryPromise}
         <p class="status">Retrieving claims</p>
       {:then summ}
