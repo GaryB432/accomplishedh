@@ -1,8 +1,9 @@
-type CommandArgs = {
+import { type SharedOptions } from "../shared.js";
+export type CommandArgs = {
   opts: Options;
   start: string;
 };
-interface Options {
+interface Options extends SharedOptions {
   days: number;
   perday: number;
 }
