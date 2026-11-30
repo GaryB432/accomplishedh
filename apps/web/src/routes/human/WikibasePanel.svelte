@@ -4,10 +4,15 @@
   import Awards from "$lib/components/wikidata/Awards.svelte";
   import Lifespan from "$lib/components/wikidata/Lifespan.svelte";
   import Works from "$lib/components/wikidata/NotableWorks.svelte";
-  import { type Entity, labelify, summarize } from "@accomplishedh/wikibase";
+  import { labelify, summarize } from "@accomplishedh/wikibase";
 
   import Aliases from "./wikibase-entity/Aliases.svelte";
   import SiteLinks from "./wikibase-entity/SiteLinks.svelte";
+
+  type Entity = {
+    id: string;
+    type: "item"
+  }
 
   type Props = { entity: Entity };
 

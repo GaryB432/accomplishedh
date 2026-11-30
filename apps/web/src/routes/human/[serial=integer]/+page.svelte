@@ -17,7 +17,7 @@
   import { flags } from "$lib/states/flags.svelte";
 
   import type { Property } from "@accomplishedh/shared";
-  import { type Entity } from "@accomplishedh/wikibase";
+  import { type ItemEntity } from "@accomplishedh/wikibase/types";
 
   import { imageSearchUrl, ogImage, socialMediaDescription } from "../helpers";
   import HumanPreviewLink from "../HumanPreviewLink.svelte";
@@ -67,7 +67,7 @@
     `//en.wikipedia.org/wiki?curid=${data.human.sr!.pageid}`,
   );
 
-  let entity: Entity = $derived(
+  let entity: ItemEntity = $derived(
     data.human.entity
       ? { ...data.human.entity, type: "item" }
       : { id: "", type: "item" },
