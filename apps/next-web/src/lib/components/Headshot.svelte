@@ -2,10 +2,13 @@
   import { sleepyFetch } from "$lib";
   import { thumbnail_query_url } from "$lib/wikibase/urls";
   import { firstAndOnly } from "@accomplishedh/shared";
-  import type { CommonsResponse, Item } from "@accomplishedh/wikibase/types";
+  import type {
+    CommonsResponse,
+    ItemEntity,
+  } from "@accomplishedh/wikibase/types";
 
   type Props = {
-    subject: Item;
+    subject: ItemEntity;
     width?: number;
   };
 

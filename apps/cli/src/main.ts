@@ -44,7 +44,7 @@ prog
   .action(async (today: string, opts: SharedOptions) => {
     const { refreshCommand } =
       await import("./app/commands/refresh.command.js");
-    void (await refreshCommand({ opts, today } as RefreshArgs));
+    void (await refreshCommand({ opts, today }));
   });
 
 // Display help message when `-h` or `--help` appears
