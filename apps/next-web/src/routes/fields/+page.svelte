@@ -4,7 +4,7 @@
   import ToggleButton from "$lib/components/ToggleButton.svelte";
   import { fetchEntities } from "$lib/wikibase/api";
   import { firstAndOnly } from "@accomplishedh/shared";
-  import type { Item } from "@accomplishedh/wikibase/types";
+  import type { ItemEntity } from "@accomplishedh/wikibase/types";
   import cytoscape, { type NodeSingular } from "cytoscape";
   import { onMount } from "svelte";
   import type { PageProps } from "./$types";
@@ -25,15 +25,23 @@
 
   let selectedQid = $state<string>();
 
-  let selectedSubject = $derived<Promise<Item | undefined>>(
-    selectedQid
-      ? fetchEntities(
-          globalThis.fetch,
-          [selectedQid],
-          ["claims", "labels"],
-        ).then((entities) => firstAndOnly(entities))
-      : Promise.resolve(undefined),
-  );
+  // const f = firstAndOnly(entties);
+
+  let selectedSubject = $derived.by<Promise<ItemEntity | undefined>>(() => {
+    if (selectedQid) {
+      return fetchEntities(
+        globalThis.fetch,
+        [selectedQid],
+        ["claims", "labels"],
+      ).then((fellas) => {
+        const guy = firstAndOnly(fellas);
+        if (guy?.type === "item") {
+          return guy;
+        }
+      });
+    }
+    return Promise.resolve(undefined);
+  });
 
   let main = $derived(shell?.closest("main"));
   let appShell = $derived(main?.closest(".app-shell"));

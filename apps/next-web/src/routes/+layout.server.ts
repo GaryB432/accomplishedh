@@ -49,8 +49,9 @@ async function grabDayFeatureds(
     }
   }
 
-  const humans: AccomplishedHuman[] =
-    Object.values(featuredEntities).map(toAccomplishedH);
+  const humans: AccomplishedHuman[] = Object.values(featuredEntities)
+    .filter((h) => h.type === "item")
+    .map(toAccomplishedH);
 
   return humans;
 }

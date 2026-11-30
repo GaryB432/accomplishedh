@@ -1,15 +1,15 @@
 <script lang="ts">
-  import type { Entities } from "@accomplishedh/wikibase";
-
   import { fetchEntities } from "$lib/wikibase/api";
-  import {
-    type Entity,
-    WIKIDATA_PERSON_PROPERTIES as p,
-  } from "$lib/wikibase/types";
+  import type { Entities, ItemEntity } from "@accomplishedh/wikibase/types";
+  import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase/types";
+  // import {
+  //   type Entity,
+  //   WIKIDATA_PERSON_PROPERTIES as p,
+  // } from "";
   import { fromDictionary } from "$lib/wikibase/utils";
   import { onMount } from "svelte";
 
-  let { subject }: { subject: Entity } = $props();
+  let { subject }: { subject: ItemEntity } = $props();
 
   let subjectClaims = $derived(subject.claims ?? {});
 

@@ -14,17 +14,19 @@
 </script>
 
 <section>
-  <h1>{subjectLabel}</h1>
-  <EntityDescription {subject} />
-  <div class="mid">
-    <div>
-      <Headshot {subject} width={300} />
-      <FeaturedToday {featureds} />
+  {#if subject.type === "item"}
+    <h1>{subjectLabel}</h1>
+    <EntityDescription {subject} />
+    <div class="mid">
+      <div>
+        <Headshot {subject} width={300} />
+        <FeaturedToday {featureds} />
+      </div>
+      <div>
+        <LifeSpan {subject} />
+      </div>
     </div>
-    <div>
-      <LifeSpan {subject} />
-    </div>
-  </div>
+  {/if}
 </section>
 
 <style>
