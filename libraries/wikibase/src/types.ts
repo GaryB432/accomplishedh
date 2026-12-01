@@ -25,10 +25,10 @@ export interface CommonsPage {
 export type CommonsPages = Record<string, CommonsPage>;
 export type CommonsResponse = CommonsCompleteResponse | CommonsContinueResponse;
 export type Entities = Record<EntityId, Entity>;
-export type Entity = Item;
+type Entity = ItemEntity | PropertyEntity;
 
 export type EntityId = string;
-export type Item = {
+export type ItemEntity = {
   aliases?: Record<string, { language?: string; value: string }[]>;
   claims?: Claims;
   descriptions?: LanguageDictionary;
@@ -40,6 +40,13 @@ export type Item = {
   >;
   title?: string;
   type: "item";
+};
+
+export type PropertyEntity = {
+  datatype: "commonsMedia" | "wikibase-item" | "time";
+  labels?: LanguageDictionary;
+  id: string;
+  type: "property";
 };
 
 export type {
@@ -139,3 +146,13 @@ type ExtMetadataProperty = {
     | "mediawiki-metadata";
   value: number | string;
 };
+
+type Summary = {
+  summary: {
+    claims: Record<string, string[]>;
+    fun: boolean;
+  };
+};
+export type SummarizedEntity = ItemEntity & Summary;
+
+export * from "./constants";

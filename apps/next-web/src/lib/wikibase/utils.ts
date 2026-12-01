@@ -1,4 +1,7 @@
-import type { Entity, LanguageDictionary } from "@accomplishedh/wikibase";
+import type {
+  ItemEntity,
+  LanguageDictionary,
+} from "@accomplishedh/wikibase/types";
 
 import { type AccomplishedHuman } from "@accomplishedh/shared";
 
@@ -19,7 +22,7 @@ export function fromDictionary(
     return dictionary[language].value;
   }
 }
-export function toAccomplishedH(subject: Entity): AccomplishedHuman {
+export function toAccomplishedH(subject: ItemEntity): AccomplishedHuman {
   const name: string = fromDictionary(subject.labels) ?? subject.id;
 
   const h: AccomplishedHuman = {

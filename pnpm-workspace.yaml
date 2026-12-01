@@ -2,6 +2,15 @@ packages:
   - apps/*
   - libraries/*
 
+catalog:
+  '@eslint/js': ^10.0.1
+  '@fontsource/montserrat': ^5.2.8
+  '@sveltejs/adapter-vercel': ^6.3.1
+  '@sveltejs/kit': ^2.59.0
+  '@sveltejs/vite-plugin-svelte': ^7.0.0
+  vite-plugin-devtools-json: ^1.0.0
+  xml: ^1.0.1
+
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true

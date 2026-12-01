@@ -1,7 +1,8 @@
-import { fetchEntities } from "$lib/wikibase/api";
+import { fetchEntities } from "$lib/wikibase/api"; // TODO fetcher
 import { error } from "@sveltejs/kit";
 
 import type { PageLoad, PageLoadEvent } from "./$types";
+import type { PropertyEntity } from "@accomplishedh/wikibase/types";
 
 export const load: PageLoad = async (ctx: PageLoadEvent) => {
   // const f = await ctx.parent();
@@ -19,15 +20,20 @@ export const load: PageLoad = async (ctx: PageLoadEvent) => {
 
   const subject = subjects[id];
 
-  subject.claims ??= {};
+  let wikibaseProperties: PropertyEntity[] = [];
 
-  const pentities = await fetchEntities(
-    ctx.fetch,
-    Object.keys(subject.claims).slice(0, 25), // TODO need rate limit windows
-    ["labels"],
-  );
+  if (subject && subject.type === "item") {
+    subject.claims ??= {};
 
-  const wikibaseProperties = Object.values(pentities);
+    const pentities = await fetchEntities(
+      ctx.fetch,
+      Object.keys(subject.claims).slice(0, 25), // TODO need rate limit windows
+      ["labels"],
+    );
+    wikibaseProperties = Object.values(pentities).filter(
+      (p) => p.type === "property",
+    );
+  }
 
   const featureds = (await ctx.parent()).featureds;
 

@@ -1,6 +1,6 @@
 import type { EuroHuman } from "@accomplishedh/shared";
 
-import type { Entities, Entity } from "../types.js";
+import type { Entities, ItemEntity } from "../types.js";
 
 import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
 import { isoFrom } from "../data/timevalue.js";
@@ -10,14 +10,17 @@ import { isoFrom } from "../data/timevalue.js";
  * @param e record with only one entry
  * @returns the first value of the record
  */
-export function firstAndOnly(e: Entities): Entity {
+export function firstAndOnly(e: Entities): ItemEntity {
   const valls = Object.values(e);
   const keys = Object.keys(e);
 
   if (keys.length === 1) {
-    return Object.values(e)[0]!;
+    const o = Object.values(e)[0];
+    if (o && o.type === "item") {
+      return o;
+    }
   }
-  throw new TypeError(`expected one element`, {
+  throw new TypeError(`expected one item entity`, {
     cause: JSON.stringify(keys),
   });
 }
@@ -27,7 +30,7 @@ export function ΘfilterYob(
   h: Pick<EuroHuman, "yob">,
 ): Entities {
   return Object.values(flens)
-    .filter((e) => yobPredicate(e, h))
+    .filter((e) => e.type === "item" && yobPredicate(e, h))
     .reduce((a, b) => {
       a[b.id] = b;
       return a;
@@ -41,7 +44,7 @@ export function ΘfilterYob(
  * @returns false if there is a dob claim for an entity and it does not match h's yob, true otherwise
  */
 
-const yobPredicate = (e: Entity, h: Pick<EuroHuman, "yob">) => {
+const yobPredicate = (e: ItemEntity, h: Pick<EuroHuman, "yob">) => {
   if (e.claims && e.claims[P.DATE_OF_BIRTH]) {
     const allEntityDobs = e.claims[P.DATE_OF_BIRTH];
 
@@ -77,7 +80,13 @@ const yobPredicate = (e: Entity, h: Pick<EuroHuman, "yob">) => {
   return true;
 };
 
-export const isInstanceOfHuman = (entity: Entity): boolean => {
+/**
+ *
+ * @param entity is he a human
+ * @returns whether the entity has a Q5 claim
+ * @deprecated
+ */
+export const isInstanceOfHuman = (entity: ItemEntity): boolean => {
   const instanceOfClaims = entity.claims && entity.claims[P.INSTANCE_OF];
   return (
     !!instanceOfClaims &&

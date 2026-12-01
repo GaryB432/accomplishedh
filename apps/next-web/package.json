@@ -18,17 +18,17 @@
     "@accomplishedh/shared": "workspace:^",
     "@accomplishedh/social-media": "workspace:^",
     "@accomplishedh/wikibase": "workspace:^",
-    "@fontsource/montserrat": "^5.2.8",
+    "@fontsource/montserrat": "catalog:",
     "cytoscape": "^3.33.3",
     "cytoscape-dagre": "^3.0.0",
-    "xml": "^1.0.1"
+    "xml": "catalog:"
   },
   "devDependencies": {
     "@playwright/test": "^1.60.0",
-    "@sveltejs/adapter-vercel": "^6.3.1",
-    "@sveltejs/kit": "^2.59.0",
-    "@sveltejs/vite-plugin-svelte": "^7.0.0",
+    "@sveltejs/adapter-vercel": "catalog:",
+    "@sveltejs/kit": "catalog:",
+    "@sveltejs/vite-plugin-svelte": "catalog:",
     "@types/cytoscape-dagre": "^2.3.4",
-    "vite-plugin-devtools-json": "^1.0.0"
+    "vite-plugin-devtools-json": "catalog:"
   }
 }

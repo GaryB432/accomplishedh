@@ -2,22 +2,9 @@ import { batchify } from "@accomplishedh/shared";
 import * as wbApi from "../data/api";
 import { serialize } from "../data/globe-coordinate-value";
 import { isoFrom } from "../data/timevalue";
-import type { Entity, EntityId } from "../types";
+import type { ItemEntity, EntityId, SummarizedEntity } from "../types";
 import type { Snak } from "../types/snaks";
 import { fromDictionary } from "./translators";
-
-/** @deprecated */
-export type SummarizedEntities = Record<EntityId, SummarizedEntity>;
-
-/** @deprecated */
-export type SummarizedEntity = Entity & Summary;
-
-export type Summary = {
-  summary: {
-    claims: Record<string, string[]>;
-    fun: boolean;
-  };
-};
 
 const datatype_info_map = new Map([
   ["commonsMedia", true],
@@ -53,7 +40,7 @@ export async function labelify(
 }
 
 /** @deprecated */
-export async function summarize(entity: Entity): Promise<SummarizedEntity> {
+export async function summarize(entity: ItemEntity): Promise<SummarizedEntity> {
   const subject = { ...entity };
   // const summary = { fun: false, claims: { coming: 'soon' } };
 
@@ -99,7 +86,7 @@ function byDataType(a: Snak, b: Snak): number {
 }
 
 async function fetch_label_dictionary_for_claimed_entities(
-  entity: Entity,
+  entity: ItemEntity,
 ): Promise<Record<string, string>> {
   const claims = entity.claims ?? {};
 

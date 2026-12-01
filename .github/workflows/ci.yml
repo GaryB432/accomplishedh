@@ -16,16 +16,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-
       - name: Set up pnpm
         uses: pnpm/action-setup@v6
         with:
           # Disabled automatic install so we can handle Dependabot logic
           run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: "pnpm"
 
       # Fix Dependabot lockfiles before running pnpm install
       - name: Fix Dependabot Metadata Mismatch

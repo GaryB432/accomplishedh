@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Entity } from "@accomplishedh/wikibase";
+  import type { ItemEntity as Entity } from "@accomplishedh/wikibase/types";
 
   type WithId = Pick<Entity, "id">;
 

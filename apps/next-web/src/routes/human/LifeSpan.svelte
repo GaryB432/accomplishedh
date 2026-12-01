@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase";
-  import type { Entity } from "@accomplishedh/wikibase/types";
+  import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase/types";
+  import type { ItemEntity } from "@accomplishedh/wikibase/types";
 
-  let { subject }: { subject: Entity } = $props();
+  let { subject }: { subject: ItemEntity } = $props();
 
   let props_of_interest = new Set([
     p.DATE_OF_BIRTH,
