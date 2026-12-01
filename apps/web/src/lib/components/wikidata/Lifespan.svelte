@@ -1,13 +1,8 @@
 <script lang="ts">
   import {
     WIKIDATA_PERSON_PROPERTIES as P,
-    type ItemEntity,
+    type SummarizedEntity,
   } from "@accomplishedh/wikibase/types";
-
-  type SummarizedEntity = {
-    entity: ItemEntity;
-    summary: { claims: Record<string, Array<string>> };
-  };
 
   type Props = { entity: SummarizedEntity };
   let { entity }: Props = $props();

@@ -8,13 +8,9 @@
 
   import Aliases from "./wikibase-entity/Aliases.svelte";
   import SiteLinks from "./wikibase-entity/SiteLinks.svelte";
+  import type { ItemEntity } from "@accomplishedh/wikibase/types";
 
-  type Entity = {
-    id: string;
-    type: "item"
-  }
-
-  type Props = { entity: Entity };
+  type Props = { entity: ItemEntity };
 
   let { entity }: Props = $props();
 
