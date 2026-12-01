@@ -33,10 +33,10 @@
         globalThis.fetch,
         [selectedQid],
         ["claims", "labels"],
-      ).then((fellas) => {
-        const guy = firstAndOnly(fellas);
-        if (guy?.type === "item") {
-          return guy;
+      ).then((fetchedPersons) => {
+        const subject = firstAndOnly(fetchedPersons);
+        if (subject?.type === "item") {
+          return subject;
         }
       });
     }

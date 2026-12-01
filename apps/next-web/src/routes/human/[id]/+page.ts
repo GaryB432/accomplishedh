@@ -1,4 +1,4 @@
-import { fetchEntities } from "$lib/wikibase/api";
+import { fetchEntities } from "$lib/wikibase/api"; // TODO fetcher
 import { error } from "@sveltejs/kit";
 
 import type { PageLoad, PageLoadEvent } from "./$types";
