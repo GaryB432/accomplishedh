@@ -34,18 +34,6 @@ prog
     void (await botdCommand({ opts, today } as BotdArgs));
   });
 
-prog
-  .command(
-    "refresh <today>",
-    "Refreshes Wikibase caches using online resources",
-  )
-  .option("-a, --all", "Refresh all Wikibase Caches")
-  .action(async (today: string, opts: SharedOptions) => {
-    const { refreshCommand } =
-      await import("./app/commands/refresh.command.js");
-    void (await refreshCommand({ opts, today }));
-  });
-
 // Display help message when `-h` or `--help` appears
 prog.help();
 // Display version number when `-v` or `--version` appears
