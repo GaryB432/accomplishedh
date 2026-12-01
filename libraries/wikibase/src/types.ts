@@ -10,17 +10,17 @@ export type Claim = {
 };
 export type Claims = Record<string, Claim[]>;
 export interface CommonsPage {
-  imageinfo?: CommonsImageInfo[];
-  imagerepository?: string;
   ns: number;
+  title: string;
   pageid: number;
   pageimage?: string;
+  imagerepository?: string;
+  imageinfo?: CommonsImageInfo[];
   thumbnail?: {
     height: number;
     source: string;
     width: number;
   };
-  title: string;
 }
 export type CommonsPages = Record<string, CommonsPage>;
 export type CommonsResponse = CommonsCompleteResponse | CommonsContinueResponse;
@@ -69,8 +69,8 @@ export type WikibaseConfig = {
 };
 
 interface Commons {
-  from: string;
   to: string;
+  from: string;
 }
 
 type CommonsBasicResponse = {
@@ -93,27 +93,27 @@ type CommonsContinueResponse = CommonsBasicResponse & {
 };
 
 interface CommonsImageInfo {
-  descriptionshorturl: string;
-  descriptionurl: string;
-  extmetadata: Partial<ExtMetadata>;
+  url: string;
+  size: number;
+  width: number;
   height: number;
+  thumburl: string;
+  mime: "image/jpeg";
+  thumbwidth: number;
+  thumbheight: number;
+  descriptionurl: string;
+  descriptionshorturl: string;
+  extmetadata: Partial<ExtMetadata>;
+  responsiveUrls: CommonsResponsiveUrls;
   metadata?: {
     name: "MEDIAWIKI_EXIF_VERSION";
     value: number;
   }[];
-  mime: "image/jpeg";
-  responsiveUrls: CommonsResponsiveUrls;
-  size: number;
-  thumbheight: number;
-  thumburl: string;
-  thumbwidth: number;
-  url: string;
-  width: number;
 }
 
 interface CommonsQuery {
-  normalized?: Commons[];
   pages: CommonsPages;
+  normalized?: Commons[];
 }
 
 type CommonsResponsiveUrls = Record<number, string>;
