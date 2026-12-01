@@ -147,4 +147,12 @@ type ExtMetadataProperty = {
   value: number | string;
 };
 
+type Summary = {
+  summary: {
+    claims: Record<string, string[]>;
+    fun: boolean;
+  };
+};
+export type SummarizedEntity = ItemEntity & Summary;
+
 export * from "./constants";

@@ -2,22 +2,9 @@ import { batchify } from "@accomplishedh/shared";
 import * as wbApi from "../data/api";
 import { serialize } from "../data/globe-coordinate-value";
 import { isoFrom } from "../data/timevalue";
-import type { ItemEntity, EntityId } from "../types";
+import type { ItemEntity, EntityId, SummarizedEntity } from "../types";
 import type { Snak } from "../types/snaks";
 import { fromDictionary } from "./translators";
-
-/** @deprecated */
-export type SummarizedEntities = Record<EntityId, SummarizedEntity>;
-
-/** @deprecated */
-export type SummarizedEntity = ItemEntity & Summary;
-
-export type Summary = {
-  summary: {
-    claims: Record<string, string[]>;
-    fun: boolean;
-  };
-};
 
 const datatype_info_map = new Map([
   ["commonsMedia", true],
