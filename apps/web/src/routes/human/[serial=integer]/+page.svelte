@@ -22,12 +22,12 @@
     type SummarizedEntity,
   } from "@accomplishedh/wikibase/types";
 
+  import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
   import { imageSearchUrl, ogImage, socialMediaDescription } from "../helpers";
   import HumanPreviewLink from "../HumanPreviewLink.svelte";
   import ReasonatorLink from "../ReasonatorLink.svelte";
   import WikibasePanel from "../WikibasePanel.svelte";
   import type { PageData } from "./$types";
-  import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
 
   interface Props {
     data: PageData;
@@ -35,13 +35,15 @@
 
   let { data }: Props = $props();
 
-  let summary: SummarizedEntity = $derived({
-    id: data.human.entity!.id,
-    type: "item",
-    summary: { claims: {}, fun: true },
-  });
-
-  // let suamary = $derived(summarize(data.human))
+  let summary = $derived<Promise<SummarizedEntity>>(
+    data.human.entity
+      ? summarize(data.human.entity, globalThis.fetch)
+      : Promise.resolve({
+          id: "?",
+          type: "item",
+          summary: { claims: { P18: ["wtf"] }, fun: true },
+        }),
+  );
 
   let osfProps: Property[] = $derived(
     ["adultbasic", "era"]
@@ -242,8 +244,14 @@
     </div>
     {#if flags.wikibaseFeatures}
       {#if entity}
-        <WikibasePanel entity={{ ...entity, type: "item" }} {summary}
-        ></WikibasePanel>
+        {#await summary}
+          soom...
+        {:then summarized_entity}
+          <WikibasePanel
+            entity={{ ...entity, type: "item" }}
+            summary={summarized_entity}
+          ></WikibasePanel>
+        {/await}
       {/if}
     {:else}
       <PropsBox propz={derivedProps}></PropsBox>

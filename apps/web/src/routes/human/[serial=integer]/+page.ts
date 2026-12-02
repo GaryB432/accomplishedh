@@ -27,15 +27,10 @@ export const load = (async ({ data, fetch }) => {
       const wb_response = (await fetched.json()) as WikibaseResponse;
 
       if (wb_response.success) {
-        data.human.entity = firstAndOnly(wb_response.entities);
-        if (data.human.entity?.id) {
-          summary = await summarize(
-            {
-              ...data.human.entity,
-              type: "item",
-            },
-            fetch,
-          );
+        const entity = firstAndOnly(wb_response.entities);
+        if (entity?.type === "item") {
+          data.human.entity = entity;
+          summary = await summarize(entity, fetch);
         }
       }
       if (wb_response.warnings) console.log(wb_response.warnings);

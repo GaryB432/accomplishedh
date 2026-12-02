@@ -8,6 +8,7 @@ import {
 import { join } from "node:path";
 import { SvelteSet } from "svelte/reactivity";
 
+import { type ItemEntity } from "@accomplishedh/wikibase/types";
 import { type FormDataHuman, getShardPathFor } from "./utils";
 
 const banner = [
@@ -115,9 +116,14 @@ export class FeDataSvc {
 
       if (!this.shardPathsDone.has(shard_fn)) {
         const shardResponse = await this.fetch(shard_fn);
-        const plain_old_hs = (await shardResponse.json()) as WikiHuman[];
+        const parsedWikiData = await shardResponse.json();
+        const plain_old_hs = parsedWikiData as WikiHuman[];
+
         for (const poh of plain_old_hs) {
-          const entity = { id: this.top.wbidsByGuid[poh.id] };
+          const entity: ItemEntity = {
+            id: this.top.wbidsByGuid[poh.id],
+            type: "item",
+          } as const;
           this.digestedHumans[poh.id] = { ...poh, entity };
         }
         this.logger.log(
