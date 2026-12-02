@@ -1,11 +1,10 @@
+import type { Snak } from "../types/snaks";
 import type { ItemEntity, SummarizedEntity } from "../types";
 
-import type { Snak } from "../types/snaks";
-
 import { isoFrom } from "../data/timevalue";
+import { fetch_entity_labels } from "../public/wb";
 import { serialize } from "../data/globe-coordinate-value";
 import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants";
-import { fetch_entity_labels } from "../public/wb";
 
 const datatype_info_map = new Map([
   ["commonsMedia", true],

@@ -3,9 +3,10 @@ import type {
   FowRootCategoryV1,
 } from "@accomplishedh/shared/lib/dto.types.js";
 
-import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
-import { isoFrom } from "../data/timevalue.js";
 import type { ItemEntity, LanguageDictionary } from "../types.js";
+
+import { isoFrom } from "../data/timevalue.js";
+import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
 
 /** @deprecated */
 const categories: Map<EntityQid, FowRootCategoryV1> = new Map([

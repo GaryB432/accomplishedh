@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 
-import { fieldClaims } from "../mocks/claims";
 import { summarize } from "./summarizer";
+import { fieldClaims } from "../mocks/claims";
 
 vi.mock("../data/api");
 
@@ -19,8 +19,8 @@ function fetcherOfMen(input: RequestInfo | URL, init?: RequestInit) {
   };
   return Promise.resolve(
     new Response(JSON.stringify(entityData), {
-      status: 200,
       headers: { "Content-Type": "application/json" },
+      status: 200,
     }),
   );
 }
