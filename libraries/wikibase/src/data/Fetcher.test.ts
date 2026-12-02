@@ -1,33 +1,30 @@
 import { describe, expect, test } from "vitest";
 
-// import { Fetcher } from "./Fetcher.js";
 import type {
   Entities,
   ItemEntity,
   PropertyEntity,
   WikibaseResponse,
 } from "../types.js";
+import { Fetcher } from "./Fetcher.js";
 
-async function fetcher(
+async function fetch_a_response(
   input: RequestInfo | URL,
   init?: RequestInit,
 ): Promise<Response> {
   await new Promise((resolve) => setTimeout(resolve, 100));
+  console.log(JSON.stringify({ input }));
 
-  const url =
-    input instanceof Request ? new URL(input.url) : new URL(input, "");
+  const url = input instanceof Request ? new URL(input.url) : new URL(input);
 
+  console.log(JSON.stringify({ input, url }));
   const ps = url.searchParams;
 
+  const headers = { "Content-Type": "application/json" };
   if (ps.get("action") === "wbgetentities") {
     const ids = ps.get("ids");
     if (ids) {
-      console.log(ids);
       const pids = ids.split("|");
-
-      console.log(pids);
-
-      // const lnn: WikibaseResponse = { ...entitiesResponse };
 
       const entities = pids
         .map<ItemEntity | PropertyEntity>((id) => {
@@ -42,22 +39,19 @@ async function fetcher(
           return a;
         }, {} as Entities);
 
-      const lnn: WikibaseResponse = { success: 1, entities };
-
-      return new Response(JSON.stringify(lnn), {
+      return new Response(JSON.stringify({ success: 1, entities }), {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers,
       });
     }
   }
 
-  console.log("oh no!");
+  console.error("not a request we can deal with atm");
 
   //   // Simulate an HTTP 404 (resolves, does NOT reject)
   return new Response(JSON.stringify({ error: "Not Found" }), {
     status: 404,
-    statusText: "Not Found",
-    headers: { "Content-Type": "application/json" },
+    headers,
   });
   //   return Promise.resolve(new Response());
 }
@@ -68,13 +62,24 @@ describe("fetcher", () => {
   });
 });
 
-// describe("fetcher", () => {
-//   const sut = new Fetcher(fetcher);
-//   it("fetches entities", async () => {
-//     const fetchedEntities = await sut.fetchEntities(["a", "b"], ["claims"]);
-//     expect(fetchedEntities).toEqual(1 + 2 + 3);
-//   });
-// });
+describe("fetcher", () => {
+  const sut = new Fetcher(fetch_a_response);
+  test("fetches entities", async () => {
+    const fetchedEntities = await sut.fetchEntities(["a", "b"], ["claims"]);
+    expect(fetchedEntities).toEqual({
+      a: {
+        datatype: "wikibase-item",
+        id: "a",
+        type: "property",
+      },
+      b: {
+        datatype: "wikibase-item",
+        id: "b",
+        type: "property",
+      },
+    });
+  });
+});
 
 const propertiesResponse: WikibaseResponse = {
   entities: {
