@@ -1,7 +1,7 @@
 import { FeDataSvc } from "$lib/data/fe-data.svelte";
 import type { FormDataHuman } from "$lib/data/utils";
 import { isGary } from "$lib/utils";
-import { refreshPortraitThumbnails } from "@accomplishedh/wikibase";
+import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 import { error, redirect } from "@sveltejs/kit";
 import type { Actions, PageServerLoad } from "./$types";
 

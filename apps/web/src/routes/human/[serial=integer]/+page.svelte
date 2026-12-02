@@ -17,19 +17,31 @@
   import { flags } from "$lib/states/flags.svelte";
 
   import type { Property } from "@accomplishedh/shared";
-  import { type ItemEntity } from "@accomplishedh/wikibase/types";
+  import {
+    type ItemEntity,
+    type SummarizedEntity,
+  } from "@accomplishedh/wikibase/types";
 
   import { imageSearchUrl, ogImage, socialMediaDescription } from "../helpers";
   import HumanPreviewLink from "../HumanPreviewLink.svelte";
   import ReasonatorLink from "../ReasonatorLink.svelte";
   import WikibasePanel from "../WikibasePanel.svelte";
   import type { PageData } from "./$types";
+  import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
 
   interface Props {
     data: PageData;
   }
 
   let { data }: Props = $props();
+
+  let summary: SummarizedEntity = $derived({
+    id: data.human.entity!.id,
+    type: "item",
+    summary: { claims: {}, fun: true },
+  });
+
+  // let suamary = $derived(summarize(data.human))
 
   let osfProps: Property[] = $derived(
     ["adultbasic", "era"]
@@ -230,7 +242,8 @@
     </div>
     {#if flags.wikibaseFeatures}
       {#if entity}
-        <WikibasePanel entity={{ ...entity, type: "item" }}></WikibasePanel>
+        <WikibasePanel entity={{ ...entity, type: "item" }} {summary}
+        ></WikibasePanel>
       {/if}
     {:else}
       <PropsBox propz={derivedProps}></PropsBox>

@@ -4,17 +4,30 @@
   import Awards from "$lib/components/wikidata/Awards.svelte";
   import Lifespan from "$lib/components/wikidata/Lifespan.svelte";
   import Works from "$lib/components/wikidata/NotableWorks.svelte";
-  import { labelify, summarize } from "@accomplishedh/wikibase";
+  import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
 
+  import type {
+    ItemEntity,
+    SummarizedEntity,
+  } from "@accomplishedh/wikibase/types";
   import Aliases from "./wikibase-entity/Aliases.svelte";
   import SiteLinks from "./wikibase-entity/SiteLinks.svelte";
-  import type { ItemEntity } from "@accomplishedh/wikibase/types";
 
-  type Props = { entity: ItemEntity };
+  import { fetch_entity_labels } from "@accomplishedh/wikibase/public/wb";
 
-  let { entity }: Props = $props();
+  type Props = { entity: ItemEntity; summary: SummarizedEntity };
 
-  let doSummarize = $derived(summarize(entity));
+  let { entity, summary }: Props = $props();
+
+  let summarized_entity = $derived(summary);
+
+  // async function fetch_entity_labels(
+  //   id: ItemEntity,
+  // ): Promise<Record<string, string>> {
+  //   return {};
+  // }
+
+  let doSummarize = $derived(summarize(entity, globalThis.fetch));
 </script>
 
 <article>
@@ -157,7 +170,7 @@
 
     <SiteLinks entity={summarized_entity}></SiteLinks>
 
-    {#await labelify(summary.claims)}
+    {#await fetch_entity_labels(summary.claims, globalThis.fetch)}
       props...
     {:then dictionary}
       <div class="claims-box">

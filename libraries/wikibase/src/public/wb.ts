@@ -21,7 +21,9 @@ export async function fetch_entity_labels(
   if (idRecordKeys.length > 0) {
     const batches = batchify(idRecordKeys);
     for (const batch of batches) {
-      const labeled_people = await new Fetcher(fetcher).fetchEntities(batch, ["labels"]);
+      const labeled_people = await new Fetcher(fetcher).fetchEntities(batch, [
+        "labels",
+      ]);
 
       for (const ent of Object.values(labeled_people)) {
         label_record[ent.id] = fromDictionary(ent.labels); // .concat('@@');
