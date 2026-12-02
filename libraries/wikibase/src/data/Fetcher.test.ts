@@ -6,6 +6,7 @@ import type {
   PropertyEntity,
   WikibaseResponse,
 } from "../types.js";
+
 import { Fetcher } from "./Fetcher.js";
 
 async function fetch_a_response(
@@ -39,9 +40,9 @@ async function fetch_a_response(
           return a;
         }, {} as Entities);
 
-      return new Response(JSON.stringify({ success: 1, entities }), {
-        status: 200,
+      return new Response(JSON.stringify({ entities, success: 1 }), {
         headers,
+        status: 200,
       });
     }
   }
@@ -50,8 +51,8 @@ async function fetch_a_response(
 
   //   // Simulate an HTTP 404 (resolves, does NOT reject)
   return new Response(JSON.stringify({ error: "Not Found" }), {
-    status: 404,
     headers,
+    status: 404,
   });
   //   return Promise.resolve(new Response());
 }
@@ -83,65 +84,65 @@ describe("fetcher", () => {
 
 const propertiesResponse: WikibaseResponse = {
   entities: {
-    P166: {
-      type: "property",
-      datatype: "wikibase-item",
-      id: "P166",
-      labels: { en: { language: "en", value: "award received" } },
-    },
-    P509: {
-      type: "property",
-      datatype: "wikibase-item",
-      id: "P509",
-      labels: { en: { language: "en", value: "cause of death" } },
-    },
-    P27: {
-      type: "property",
-      datatype: "wikibase-item",
-      id: "P27",
-      labels: { en: { language: "en", value: "country of citizenship" } },
-    },
-    P569: {
-      type: "property",
-      datatype: "time",
-      id: "P569",
-      labels: { en: { language: "en", value: "date of birth" } },
-    },
-    P570: {
-      type: "property",
-      datatype: "time",
-      id: "P570",
-      labels: { en: { language: "en", value: "date of death" } },
-    },
-    P734: {
-      type: "property",
-      datatype: "wikibase-item",
-      id: "P734",
-      labels: { en: { language: "en", value: "family name" } },
-    },
     P101: {
-      type: "property",
       datatype: "wikibase-item",
       id: "P101",
       labels: { en: { language: "en", value: "field of work" } },
-    },
-    P21: {
       type: "property",
-      datatype: "wikibase-item",
-      id: "P21",
-      labels: { en: { language: "en", value: "sex or gender" } },
     },
-    P735: {
-      type: "property",
+    P166: {
       datatype: "wikibase-item",
-      id: "P735",
-      labels: { en: { language: "en", value: "given name" } },
+      id: "P166",
+      labels: { en: { language: "en", value: "award received" } },
+      type: "property",
     },
     P18: {
-      type: "property",
       datatype: "commonsMedia",
       id: "P18",
       labels: { en: { language: "en", value: "image" } },
+      type: "property",
+    },
+    P21: {
+      datatype: "wikibase-item",
+      id: "P21",
+      labels: { en: { language: "en", value: "sex or gender" } },
+      type: "property",
+    },
+    P27: {
+      datatype: "wikibase-item",
+      id: "P27",
+      labels: { en: { language: "en", value: "country of citizenship" } },
+      type: "property",
+    },
+    P509: {
+      datatype: "wikibase-item",
+      id: "P509",
+      labels: { en: { language: "en", value: "cause of death" } },
+      type: "property",
+    },
+    P569: {
+      datatype: "time",
+      id: "P569",
+      labels: { en: { language: "en", value: "date of birth" } },
+      type: "property",
+    },
+    P570: {
+      datatype: "time",
+      id: "P570",
+      labels: { en: { language: "en", value: "date of death" } },
+      type: "property",
+    },
+    P734: {
+      datatype: "wikibase-item",
+      id: "P734",
+      labels: { en: { language: "en", value: "family name" } },
+      type: "property",
+    },
+    P735: {
+      datatype: "wikibase-item",
+      id: "P735",
+      labels: { en: { language: "en", value: "given name" } },
+      type: "property",
     },
   },
   success: 1,
@@ -149,53 +150,7 @@ const propertiesResponse: WikibaseResponse = {
 
 const entitiesResponse: WikibaseResponse = {
   entities: {
-    Q3421279: {
-      type: "item",
-      id: "Q3421279",
-      labels: {
-        en: {
-          language: "en",
-          value: "Raymone Duchâteau",
-        },
-      },
-    },
-    Q6581097: {
-      type: "item",
-      id: "Q6581097",
-      labels: {
-        en: {
-          language: "en",
-          value: "male",
-        },
-      },
-    },
-    Q90: {
-      type: "item",
-      id: "Q90",
-      labels: {
-        en: {
-          language: "en",
-          value: "Paris",
-        },
-      },
-    },
-    Q45656: {
-      type: "item",
-      id: "Q45656",
-      labels: {
-        en: {
-          language: "en",
-          value: "Limoges",
-        },
-      },
-    },
-    Q140373289: {
-      type: "item",
-      id: "Q140373289",
-      labels: {},
-    },
     Q10855212: {
-      type: "item",
       id: "Q10855212",
       labels: {
         en: {
@@ -203,29 +158,9 @@ const entitiesResponse: WikibaseResponse = {
           value: "Commander of the Legion of Honour",
         },
       },
-    },
-    Q2727598: {
       type: "item",
-      id: "Q2727598",
-      labels: {
-        en: {
-          language: "en",
-          value: "Croix de guerre 1914–1918",
-        },
-      },
-    },
-    Q1465214: {
-      type: "item",
-      id: "Q1465214",
-      labels: {
-        en: {
-          language: "en",
-          value: "Médaille militaire",
-        },
-      },
     },
     Q130759535: {
-      type: "item",
       id: "Q130759535",
       labels: {
         en: {
@@ -233,9 +168,44 @@ const entitiesResponse: WikibaseResponse = {
           value: "Grand Prix littéraire de la Ville de Paris",
         },
       },
+      type: "item",
+    },
+    Q140373289: {
+      id: "Q140373289",
+      labels: {},
+      type: "item",
+    },
+    Q1465214: {
+      id: "Q1465214",
+      labels: {
+        en: {
+          language: "en",
+          value: "Médaille militaire",
+        },
+      },
+      type: "item",
+    },
+    Q2727598: {
+      id: "Q2727598",
+      labels: {
+        en: {
+          language: "en",
+          value: "Croix de guerre 1914–1918",
+        },
+      },
+      type: "item",
+    },
+    Q3421279: {
+      id: "Q3421279",
+      labels: {
+        en: {
+          language: "en",
+          value: "Raymone Duchâteau",
+        },
+      },
+      type: "item",
     },
     Q39: {
-      type: "item",
       id: "Q39",
       labels: {
         en: {
@@ -243,6 +213,37 @@ const entitiesResponse: WikibaseResponse = {
           value: "Switzerland",
         },
       },
+      type: "item",
+    },
+    Q45656: {
+      id: "Q45656",
+      labels: {
+        en: {
+          language: "en",
+          value: "Limoges",
+        },
+      },
+      type: "item",
+    },
+    Q6581097: {
+      id: "Q6581097",
+      labels: {
+        en: {
+          language: "en",
+          value: "male",
+        },
+      },
+      type: "item",
+    },
+    Q90: {
+      id: "Q90",
+      labels: {
+        en: {
+          language: "en",
+          value: "Paris",
+        },
+      },
+      type: "item",
     },
   },
   success: 1,

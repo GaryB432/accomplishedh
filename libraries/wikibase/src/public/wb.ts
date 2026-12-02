@@ -1,9 +1,10 @@
-import { batchify } from "@accomplishedh/shared";
-import type { Entities, EntityId } from "../types";
-
 import { sleep } from "@accomplishedh/shared";
-import { Fetcher } from "../data/Fetcher.js";
+import { batchify } from "@accomplishedh/shared";
+
+import type { Entities, EntityId } from "../types";
 import type { EntityPropertyName } from "../data/urls";
+
+import { Fetcher } from "../data/Fetcher.js";
 import { fromDictionary } from "../logic/translators";
 
 /**
