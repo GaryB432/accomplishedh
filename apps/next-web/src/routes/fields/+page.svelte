@@ -1,13 +1,17 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import Headshot from "$lib/components/Headshot.svelte";
-  import SimpleClaimsPanel from "$lib/components/PersonSimpleClaims.svelte";
+  import cytoscape, { type NodeSingular } from "cytoscape";
   import ToggleButton from "$lib/components/ToggleButton.svelte";
+  import SimpleClaimsPanel from "$lib/components/PersonSimpleClaims.svelte";
+
+  import type { ItemEntity } from "@accomplishedh/wikibase/types";
+
   import { firstAndOnly } from "@accomplishedh/shared";
   import { fetchEntities } from "@accomplishedh/wikibase/public/wb";
-  import type { ItemEntity } from "@accomplishedh/wikibase/types";
-  import cytoscape, { type NodeSingular } from "cytoscape";
-  import { onMount } from "svelte";
+
   import type { PageProps } from "./$types";
+
   import { style } from "./cytoscape";
 
   let devmode = $state(false);
@@ -81,11 +85,11 @@
     if (visibleElements.nonempty()) {
       visibleElements
         .layout({
-          name: "breadthfirst",
-          fit: true,
           animate,
-          padding: PADDING,
           avoidOverlap: true,
+          fit: true,
+          name: "breadthfirst",
+          padding: PADDING,
         })
         .run();
     }
@@ -134,8 +138,8 @@
     cy = cytoscape({
       container: cydiv,
       elements,
-      style,
       layout: { name: "grid" },
+      style,
     });
 
     showOnlyCategories();
@@ -208,9 +212,9 @@
           cy
             ?.elements(":visible")
             .layout({
-              name: "breadthfirst",
-              fit: true,
               animate: true,
+              fit: true,
+              name: "breadthfirst",
               // padding: PADDING,
               avoidOverlap: true,
               // condense: true,

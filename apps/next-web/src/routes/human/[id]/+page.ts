@@ -1,9 +1,10 @@
 import { error } from "@sveltejs/kit";
 
+import type { PropertyEntity } from "@accomplishedh/wikibase/types";
+
 import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
 
 import type { PageLoad, PageLoadEvent } from "./$types";
-import type { PropertyEntity } from "@accomplishedh/wikibase/types";
 
 export const load: PageLoad = async (ctx: PageLoadEvent) => {
   // const f = await ctx.parent();

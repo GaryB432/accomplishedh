@@ -1,9 +1,10 @@
 <script lang="ts">
+  import type { Claims } from "@accomplishedh/wikibase/types";
+
   import {
     fetchLabelsOfInterest,
     summarize,
   } from "@accomplishedh/wikibase/logic/summarizer";
-  import type { Claims } from "@accomplishedh/wikibase/types";
 
   // import {
   //   type Claims,
@@ -14,7 +15,7 @@
   let { claims }: { claims: Claims } = $props();
 
   let summaryPromise = $derived(
-    summarize({ id: "", type: "item", claims }, globalThis.fetch),
+    summarize({ claims, id: "", type: "item" }, globalThis.fetch),
   );
 </script>
 

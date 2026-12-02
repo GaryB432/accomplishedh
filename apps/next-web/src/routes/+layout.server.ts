@@ -2,13 +2,13 @@ import type { AccomplishedHuman } from "@accomplishedh/shared";
 import type { Entities, ItemId } from "@accomplishedh/wikibase/types";
 
 // import { fetchEntities } from "$lib/wikibase/api";
-import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
+import { createExpect } from "vitest";
+
 import { toAccomplishedH } from "$lib/wikibase/utils";
+import featuredJsonData from "$lib/data/featured.json";
+import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
 
 import type { LayoutServerLoad } from "./$types";
-
-import featuredJsonData from "$lib/data/featured.json";
-import { createExpect } from "vitest";
 
 type FeaturedDTO = [ItemId, ISODate];
 

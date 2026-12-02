@@ -1,8 +1,9 @@
+import type { EdgeDefinition, NodeDefinition, StylesheetJson } from "cytoscape";
+
 import type {
   FieldsOfWorkSummaryV1,
   PersonQid,
 } from "@accomplishedh/shared/lib/dto.types";
-import type { EdgeDefinition, NodeDefinition, StylesheetJson } from "cytoscape";
 
 export function createElements(
   recordByPerson: Record<PersonQid, FieldsOfWorkSummaryV1>,
@@ -17,8 +18,8 @@ export function createElements(
 
     const person = {
       id: hq,
-      type: "person",
       more: "stuff",
+      type: "person",
     };
     nodes.push({ data: person });
 
@@ -47,7 +48,7 @@ export function createElements(
 }
 
 export function toEdge(source: string, target: string): EdgeDefinition {
-  return { data: { source, target, id: source.concat("→").concat(target) } };
+  return { data: { id: source.concat("→").concat(target), source, target } };
 }
 
 export const style: StylesheetJson = [

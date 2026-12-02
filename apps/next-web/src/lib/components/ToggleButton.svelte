@@ -1,8 +1,8 @@
 <script lang="ts">
   let {
     checked = $bindable(false),
-    width = "70px",
     height = "34px",
+    width = "70px",
   }: {
     checked: boolean;
     width?: string;
