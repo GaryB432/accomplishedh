@@ -59,7 +59,10 @@ export interface Property {
 }
 
 export interface WikiHuman extends EuroHuman {
-  entity?: { id: string };
+  entity?: {
+    id: string;
+    type: "item";
+  };
 }
 
 // tested here. copied to apps/extension/src/scripts/sw.ts
