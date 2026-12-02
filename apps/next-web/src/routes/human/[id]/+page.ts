@@ -7,12 +7,9 @@ import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
 import type { PageLoad, PageLoadEvent } from "./$types";
 
 export const load: PageLoad = async (ctx: PageLoadEvent) => {
-  // const f = await ctx.parent();
   const { id } = ctx.params;
 
-  const sdf = new Fetcher(ctx.fetch);
-
-  const subjects = await sdf.fetchEntities(
+  const subjects = await new Fetcher(ctx.fetch).fetchEntities(
     [id],
     ["claims", "labels", "descriptions"],
   );
@@ -28,7 +25,7 @@ export const load: PageLoad = async (ctx: PageLoadEvent) => {
   if (subject && subject.type === "item") {
     subject.claims ??= {};
 
-    const pentities = await sdf.fetchEntities(
+    const pentities = await new Fetcher(ctx.fetch).fetchEntities(
       Object.keys(subject.claims).slice(0, 25), // TODO need rate limit windows
       ["labels"],
     );

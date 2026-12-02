@@ -3,10 +3,7 @@
 
   import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
   import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase/types";
-  // import {
-  //   type Entity,
-  //   WIKIDATA_PERSON_PROPERTIES as p,
-  // } from "";
+
   import { onMount } from "svelte";
 
   import { fromDictionary } from "$lib/wikibase/utils";
@@ -26,10 +23,10 @@
   let labels = $state<Promise<Entities>>();
 
   onMount(() => {
-    const api = new Fetcher(globalThis.fetch);
+    const fetcher = new Fetcher(globalThis.fetch);
     labels =
       fowValues.length > 0
-        ? api.fetchEntities(
+        ? fetcher.fetchEntities(
             fowValues.map((v) => v.value.id),
             ["labels"],
           )
