@@ -61,6 +61,7 @@ export async function summarize(
   entity: ItemEntity,
   fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 ): Promise<SummarizedEntity> {
+ 
   const subject: ItemEntity = { ...entity };
 
   const entityLabelMap = await fetch_label_dictionary_for_claimed_entities(

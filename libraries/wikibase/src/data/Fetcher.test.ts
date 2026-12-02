@@ -11,14 +11,12 @@ import { Fetcher } from "./Fetcher.js";
 
 async function fetch_a_response(
   input: RequestInfo | URL,
-  init?: RequestInit,
+  _init?: RequestInit,
 ): Promise<Response> {
   await new Promise((resolve) => setTimeout(resolve, 100));
-  console.log(JSON.stringify({ input }));
 
   const url = input instanceof Request ? new URL(input.url) : new URL(input);
 
-  console.log(JSON.stringify({ input, url }));
   const ps = url.searchParams;
 
   const headers = { "Content-Type": "application/json" };
