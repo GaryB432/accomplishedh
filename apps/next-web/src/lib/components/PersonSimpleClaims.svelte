@@ -1,45 +1,108 @@
 <script lang="ts">
-  import type { Claims } from "@accomplishedh/wikibase/types";
+  import type { Claims, SummarizedEntity } from "@accomplishedh/wikibase/types";
 
-  import {
-    fetchLabelsOfInterest,
-    summarize,
-  } from "@accomplishedh/wikibase/logic/summarizer";
+  import { browser } from "$app/environment";
+  import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
 
-  // import {
-  //   type Claims,
-  //   fetchLabelsOfInterest,
-  //   summarize,
-  // } from "@accomplishedh/wikibase/public/wb";
+  let { claims, labs }: { claims: Claims; labs: Map<string, string> } =
+    $props();
 
-  let { claims }: { claims: Claims } = $props();
+  // const labs: Map<string, string> = new Map();
 
   let summaryPromise = $derived(
-    summarize({ claims, id: "", type: "item" }, globalThis.fetch),
+    browser
+      ? summarize({ claims, id: "", type: "item" }, globalThis.fetch)
+      : Promise.resolve({
+          id: "",
+          type: "item",
+          summary: { claims: { P101: ["tbd"] }, fun: true },
+        } as SummarizedEntity),
   );
+
+  const c: Claims = {
+    P373: [
+      {
+        id: "Q000009$dd7f461b-4cae",
+        mainsnak: {
+          datatype: "string",
+          datavalue: { type: "string", value: "Q000009" },
+          property: "P373",
+          snaktype: "value",
+        },
+        rank: "normal",
+        type: "statement",
+      },
+      {
+        id: "Q000009$f35d8f8f",
+        mainsnak: {
+          datatype: "commonsMedia",
+          datavalue: { type: "string", value: "Q000009.jpg" },
+          property: "P1801",
+          snaktype: "value",
+        },
+        rank: "normal",
+        type: "statement",
+      },
+      {
+        id: "Q438769$f73b6493",
+        mainsnak: {
+          datatype: "commonsMedia",
+          datavalue: { type: "string", value: "Q000009-1425.jpg" },
+          property: "P1801",
+          snaktype: "value",
+        },
+        rank: "normal",
+        type: "statement",
+      },
+    ],
+  };
 </script>
 
-<article class="sidebar">
+<!-- 
+
+
   {#if claims}
-    {#await fetchLabelsOfInterest(globalThis.fetch) then labelsOfInterest}
-      {#await summaryPromise}
-        <p class="status">Retrieving claims</p>
-      {:then summ}
-        {#if summ}
-          <div class="claims" data-testid="claims-list">
-            {#each Object.entries(summ.summary.claims) as [pkey, strs] (pkey)}
-              <div class="claim-row">
-                <p class="claim-key">{labelsOfInterest.get(pkey)}</p>
-                <p class="claim-value">{strs.join(", ")}</p>
-              </div>
-            {/each}
-          </div>
-        {/if}
-      {/await}
+    {#await summaryPromise}
+      <p class="status">Retrieving claims</p>
+    {:then summ}
+      {#if summ}
+        <div class="claims" data-testid="nnnnnnnnnnnnnnnnn-claims-list">
+          {#each Object.entries(summ.summary.claims) as [pkey, strs] (pkey)}
+            <div class="claim-row">
+              <p class="claim-key">{labs.get(pkey)}</p> 
+              <p class="claim-value">{strs.join(", ")}</p>
+            </div>
+          {/each}
+        </div>
+      {/if}
     {/await}
   {:else}
     <p class="status">Select a person node to view details.</p>
   {/if}
+
+
+   -->
+
+<article class="sidebar">
+  {#await summaryPromise}
+    please wait for a bit
+  {:then summ}
+    <div class="claims" data-testid="claims-list">
+      
+
+      {#each Object.entries(summ.summary.claims) as [pkey, strs] (pkey)}
+        <div class="claim-row">
+          <p class="claim-key">{labs.get(pkey)}</p>
+          <p class="claim-value">{strs.join(", ")}</p>
+        </div>
+      {/each}
+
+
+      P373 Q000009P1801 Q000009.jpg, Q000009-1425.jpgXXXX
+    </div>
+  {/await}
+  <p>{JSON.stringify(claims)}</p>
+  <!-- <p>{JSON.stringify(labs)}</p> -->
 </article>
 
 <style>

@@ -6,7 +6,10 @@ import type { Claims } from "@accomplishedh/wikibase/types";
 
 import SimpleClaims from "./PersonSimpleClaims.svelte";
 
-describe.skip("PersonSimpleClaims.svelte", () => {
+import { fetchLabelsOfInterest } from "@accomplishedh/wikibase/logic/summarizer";
+
+describe("PersonSimpleClaims.svelte", async () => {
+  const labs = new Map();
   const claims: Claims = {
     P373: [
       {
@@ -61,8 +64,10 @@ describe.skip("PersonSimpleClaims.svelte", () => {
     },
   };
 
+  // const labs = new Map<string, string>([["a", "ok a"]]);
+
   it("renders claims list", async () => {
-    render(SimpleClaims, { claims });
+    render(SimpleClaims, { claims, labs });
 
     await expect
       .element(page.getByTestId("claims-list"))
