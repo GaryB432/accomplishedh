@@ -2,8 +2,8 @@ import type { EuroHuman } from "@accomplishedh/shared";
 
 import type { Entities, ItemEntity } from "../types.js";
 
-import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
 import { isoFrom } from "../data/timevalue.js";
+import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
 
 /**
  * return the first value of a record type
@@ -11,7 +11,6 @@ import { isoFrom } from "../data/timevalue.js";
  * @returns the first value of the record
  */
 export function firstAndOnly(e: Entities): ItemEntity {
-  const valls = Object.values(e);
   const keys = Object.keys(e);
 
   if (keys.length === 1) {

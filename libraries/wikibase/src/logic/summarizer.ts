@@ -1,10 +1,11 @@
-import { batchify } from "@accomplishedh/shared";
-import * as wbApi from "../data/api";
-import { serialize } from "../data/globe-coordinate-value";
-import { isoFrom } from "../data/timevalue";
-import type { ItemEntity, EntityId, SummarizedEntity } from "../types";
+import type { ItemEntity, SummarizedEntity } from "../types";
+
 import type { Snak } from "../types/snaks";
-import { fromDictionary } from "./translators";
+
+import { isoFrom } from "../data/timevalue";
+import { serialize } from "../data/globe-coordinate-value";
+import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants";
+import { fetch_entity_labels } from "../public/wb";
 
 const datatype_info_map = new Map([
   ["commonsMedia", true],
@@ -17,45 +18,67 @@ const datatype_info_map = new Map([
   ["wikibase-item", true],
 ]);
 
-/**
- * Get WikiData labels for a record of identifiers
- *
- * @param id_record an object whose keys are the wikidata IDs to apply
- * @returns an object whose entries are the english labels for the wikidata items
- * @deprecated
- */
-export async function labelify(
-  id_record: Record<string, unknown>,
-): Promise<Record<string, string>> {
-  const label_record: Record<string, string> = {};
-  const batches = batchify(Object.keys(id_record));
-  for (const batch of batches) {
-    const labeled_people = await wbApi.fetchEntities(batch, ["labels"]);
+const propertiesOfInterest = new Set([
+  P.AWARD_RECEIVED,
+  P.CAUSE_OF_DEATH,
+  P.COUNTRY_OF_CITIZENSHIP,
+  P.DATE_OF_BIRTH,
+  P.DATE_OF_DEATH,
+  P.FAMILY_NAME,
+  P.FIELD_OF_WORK,
+  P.GENDER,
+  P.GIVEN_NAME,
+  P.IMAGE,
+  P.LANGUAGE_SPOKEN,
+  P.MANNER_OF_DEATH,
+  P.NATIVE_LANGUAGE,
+  P.NOTABLE_WORK,
+  P.OCCUPATION,
+  P.PLACE_OF_BIRTH,
+  P.PLACE_OF_DEATH,
+  P.POSITION_HELD,
+  P.RESIDENCE,
+]);
 
-    for (const ent of Object.values(labeled_people)) {
-      label_record[ent.id] = fromDictionary(ent.labels); // .concat('@@');
-    }
-  }
-  return label_record;
+export async function fetchLabelsOfInterest(
+  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
+): Promise<Map<string, string>> {
+  const entityLabelMap = propertiesOfInterest.values().reduce(
+    (a, b) => {
+      a[b] = "";
+      return a;
+    },
+    {} as Record<string, string>,
+  );
+
+  const labelRecord = await fetch_entity_labels(entityLabelMap, fetcher);
+  return Object.entries(labelRecord).reduce((a, [b, c]) => {
+    a.set(b, c);
+    return a;
+  }, new Map());
 }
 
-/** @deprecated */
-export async function summarize(entity: ItemEntity): Promise<SummarizedEntity> {
-  const subject = { ...entity };
-  // const summary = { fun: false, claims: { coming: 'soon' } };
+export async function summarize(
+  entity: ItemEntity,
+  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
+): Promise<SummarizedEntity> {
+  const subject: ItemEntity = { ...entity };
 
-  // console.log(JSON.stringify(subject, undefined, 8));
-
-  //
-
-  const dictionary =
-    (await fetch_label_dictionary_for_claimed_entities(subject)) ?? {};
-
-  // const claims = entity.claims ?? {};
+  const entityLabelMap = await fetch_label_dictionary_for_claimed_entities(
+    subject,
+    fetcher,
+  );
+  const dictionary = entityLabelMap ?? {};
 
   const subject_snaks = Object.values(subject.claims ?? {})
     .map((c) =>
-      c.filter((q) => q.mainsnak.snaktype === "value").map((d) => d.mainsnak),
+      c
+        .filter(
+          (q) =>
+            q.mainsnak.snaktype === "value" &&
+            propertiesOfInterest.has(q.mainsnak.property),
+        )
+        .map((d) => d.mainsnak),
     )
     .flat()
     .sort(byDataType);
@@ -87,6 +110,7 @@ function byDataType(a: Snak, b: Snak): number {
 
 async function fetch_label_dictionary_for_claimed_entities(
   entity: ItemEntity,
+  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 ): Promise<Record<string, string>> {
   const claims = entity.claims ?? {};
 
@@ -106,7 +130,7 @@ async function fetch_label_dictionary_for_claimed_entities(
     .map(snakkedEntityId)
     .filter((qid) => qid !== void 0);
 
-  return labelify(record_from(claimed_entities_qids));
+  return fetch_entity_labels(record_from(claimed_entities_qids), fetcher);
 }
 
 function hasSupportedDataType(snak: Snak): boolean {
