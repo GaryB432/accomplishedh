@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { fetchEntities } from "$lib/wikibase/api";
+  import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
   import type { Entities, ItemEntity } from "@accomplishedh/wikibase/types";
   import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase/types";
   // import {
@@ -24,10 +24,10 @@
   let labels = $state<Promise<Entities>>();
 
   onMount(() => {
+    const api = new Fetcher(globalThis.fetch);
     labels =
       fowValues.length > 0
-        ? fetchEntities(
-            globalThis.fetch,
+        ? api.fetchEntities(
             fowValues.map((v) => v.value.id),
             ["labels"],
           )

@@ -1,67 +1,40 @@
 <script lang="ts">
+  import {
+    fetchLabelsOfInterest,
+    summarize,
+  } from "@accomplishedh/wikibase/logic/summarizer";
   import type { Claims } from "@accomplishedh/wikibase/types";
+
+  // import {
+  //   type Claims,
+  //   fetchLabelsOfInterest,
+  //   summarize,
+  // } from "@accomplishedh/wikibase/public/wb";
 
   let { claims }: { claims: Claims } = $props();
 
-  type SummarizedEntity = { summary: { claims: Record<string, string[]> } };
-
-  let summaryPromise = $derived(summarizeClaims(claims));
-
-  async function summarizeClaims(claims: Claims): Promise<SummarizedEntity> {
-    const someOfTRhem = Object.values(claims ?? {});
-
-    const flatclaims = someOfTRhem.flat();
-
-    // const _basics = flatclaims.reduce((a, claim) => {
-    //   a[claim.mainsnak.property] = [
-    //     ...(a[claim.mainsnak.property] ?? []),
-    //     claim,
-    //   ];
-    //   return a;
-    // }, {} as Claims);
-
-    const stringyClaims = flatclaims.reduce(
-      (a, b) => {
-        // console.log("handle", b);
-
-        a[b.mainsnak.property] ??= [];
-        a[b.mainsnak.property].push(
-          `something about ${JSON.stringify(b.mainsnak, null, 1)}`,
-        );
-        return a;
-      },
-      {} as Record<string, string[]>,
-    );
-
-    // const totallyFakeResponse = {
-    //   summary: {
-    //     claims: {
-    //       P101: ["P101", "so soon"],
-    //       P403: ["light switches"],
-    //       P785: ["now", "is", "the", "time"],
-    //     },
-    //   },
-    // };
-
-    return Promise.resolve({ summary: { claims: stringyClaims } });
-  }
+  let summaryPromise = $derived(
+    summarize({ id: "", type: "item", claims }, globalThis.fetch),
+  );
 </script>
 
 <article class="sidebar">
   {#if claims}
-    {#await summaryPromise}
-      <p class="status">Retrieving claims</p>
-    {:then summ}
-      {#if summ}
-        <div class="claims" data-testid="claims-list">
-          {#each Object.entries(summ.summary.claims) as [pkey, strs] (pkey)}
-            <div class="claim-row">
-              <p class="claim-key">{pkey}</p>
-              <p class="claim-value">{strs.join(", ")}</p>
-            </div>
-          {/each}
-        </div>
-      {/if}
+    {#await fetchLabelsOfInterest(globalThis.fetch) then labelsOfInterest}
+      {#await summaryPromise}
+        <p class="status">Retrieving claims</p>
+      {:then summ}
+        {#if summ}
+          <div class="claims" data-testid="claims-list">
+            {#each Object.entries(summ.summary.claims) as [pkey, strs] (pkey)}
+              <div class="claim-row">
+                <p class="claim-key">{labelsOfInterest.get(pkey)}</p>
+                <p class="claim-value">{strs.join(", ")}</p>
+              </div>
+            {/each}
+          </div>
+        {/if}
+      {/await}
     {/await}
   {:else}
     <p class="status">Select a person node to view details.</p>
@@ -70,7 +43,6 @@
 
 <style>
   .sidebar {
-    border: thin solid red;
     flex: 1;
     min-height: 0;
     min-width: 0;

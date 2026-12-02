@@ -2,8 +2,8 @@
   import Headshot from "$lib/components/Headshot.svelte";
   import SimpleClaimsPanel from "$lib/components/PersonSimpleClaims.svelte";
   import ToggleButton from "$lib/components/ToggleButton.svelte";
-  import { fetchEntities } from "$lib/wikibase/api";
   import { firstAndOnly } from "@accomplishedh/shared";
+  import { fetch_these_entities } from "@accomplishedh/wikibase/public/wb";
   import type { ItemEntity } from "@accomplishedh/wikibase/types";
   import cytoscape, { type NodeSingular } from "cytoscape";
   import { onMount } from "svelte";
@@ -25,14 +25,12 @@
 
   let selectedQid = $state<string>();
 
-  // const f = firstAndOnly(entties);
-
   let selectedSubject = $derived.by<Promise<ItemEntity | undefined>>(() => {
     if (selectedQid) {
-      return fetchEntities(
-        globalThis.fetch,
+      return fetch_these_entities(
         [selectedQid],
         ["claims", "labels"],
+        globalThis.fetch,
       ).then((fetchedPersons) => {
         const subject = firstAndOnly(fetchedPersons);
         if (subject?.type === "item") {
@@ -194,12 +192,12 @@
       this goes pretty fast!
     {:then subject}
       <div class="panel-content">
-        {#if subject}
+        {#if subject && subject.type === "item"}
           <Headshot {subject} width={130}></Headshot>
+          <SimpleClaimsPanel claims={subject.claims ?? {}} />
         {/if}
 
         <!-- <SimpleClaimsPanel qid={selectedPersonId} /> -->
-        <SimpleClaimsPanel claims={subject?.claims ?? {}} />
       </div>
     {/await}
 

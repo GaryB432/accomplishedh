@@ -1,5 +1,6 @@
-import { fetchEntities } from "$lib/wikibase/api"; // TODO fetcher
 import { error } from "@sveltejs/kit";
+
+import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
 
 import type { PageLoad, PageLoadEvent } from "./$types";
 import type { PropertyEntity } from "@accomplishedh/wikibase/types";
@@ -8,8 +9,9 @@ export const load: PageLoad = async (ctx: PageLoadEvent) => {
   // const f = await ctx.parent();
   const { id } = ctx.params;
 
-  const subjects = await fetchEntities(
-    ctx.fetch,
+  const sdf = new Fetcher(ctx.fetch);
+
+  const subjects = await sdf.fetchEntities(
     [id],
     ["claims", "labels", "descriptions"],
   );
@@ -25,8 +27,7 @@ export const load: PageLoad = async (ctx: PageLoadEvent) => {
   if (subject && subject.type === "item") {
     subject.claims ??= {};
 
-    const pentities = await fetchEntities(
-      ctx.fetch,
+    const pentities = await sdf.fetchEntities(
       Object.keys(subject.claims).slice(0, 25), // TODO need rate limit windows
       ["labels"],
     );
