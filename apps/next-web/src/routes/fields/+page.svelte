@@ -3,7 +3,7 @@
   import SimpleClaimsPanel from "$lib/components/PersonSimpleClaims.svelte";
   import ToggleButton from "$lib/components/ToggleButton.svelte";
   import { firstAndOnly } from "@accomplishedh/shared";
-  import { fetch_these_entities } from "@accomplishedh/wikibase/public/wb";
+  import { fetchEntities } from "@accomplishedh/wikibase/public/wb";
   import type { ItemEntity } from "@accomplishedh/wikibase/types";
   import cytoscape, { type NodeSingular } from "cytoscape";
   import { onMount } from "svelte";
@@ -27,7 +27,7 @@
 
   let selectedSubject = $derived.by<Promise<ItemEntity | undefined>>(() => {
     if (selectedQid) {
-      return fetch_these_entities(
+      return fetchEntities(
         [selectedQid],
         ["claims", "labels"],
         globalThis.fetch,
