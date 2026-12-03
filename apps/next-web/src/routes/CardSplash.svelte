@@ -1,10 +1,12 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import { resolve } from "$app/paths";
   import Headshot from "$lib/components/Headshot.svelte";
-  import { fromDictionary } from "$lib/wikibase/utils";
+
   import type { AccomplishedHuman } from "@accomplishedh/shared";
   import type { ItemEntity } from "@accomplishedh/wikibase/types";
-  import { onMount } from "svelte";
+
+  import { fromDictionary } from "$lib/wikibase/utils";
 
   type WikiHumanLike = AccomplishedHuman & { wb: ItemEntity };
 
@@ -27,7 +29,7 @@
 
 {#each topSix as df, index (df.wb.id)}
   <a
-    class={{ wayout, "person-card": true, flier: true }}
+    class={{ flier: true, "person-card": true, wayout }}
     style="--animate-order: {index};"
     href={resolve("/human/[id]", { id: df.wb.id })}
   >

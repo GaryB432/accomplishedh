@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { fromDictionary } from "$lib/wikibase/utils";
   import type { ItemEntity } from "@accomplishedh/wikibase/types";
+
+  import { fromDictionary } from "$lib/wikibase/utils";
 
   let { subject }: { subject: ItemEntity } = $props();
   let description = $derived(fromDictionary(subject.descriptions));

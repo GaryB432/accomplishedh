@@ -1,62 +1,75 @@
 <script lang="ts">
-  import type { Claims } from "@accomplishedh/wikibase/types";
+  import type { Claims, SummarizedEntity } from "@accomplishedh/wikibase/types";
 
-  let { claims }: { claims: Claims } = $props();
+  import { browser } from "$app/environment";
+  import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
 
-  type SummarizedEntity = { summary: { claims: Record<string, string[]> } };
+  let { claims, labs }: { claims: Claims; labs: Map<string, string> } =
+    $props();
 
-  let summaryPromise = $derived(summarizeClaims(claims));
+  // const labs: Map<string, string> = new Map();
 
-  async function summarizeClaims(claims: Claims): Promise<SummarizedEntity> {
-    const someOfTRhem = Object.values(claims ?? {});
+  let summaryPromise = $derived(
+    browser
+      ? summarize({ claims, id: "", type: "item" }, globalThis.fetch)
+      : Promise.resolve({
+          id: "",
+          type: "item",
+          summary: { claims: { P101: ["tbd"] }, fun: true },
+        } as SummarizedEntity),
+  );
 
-    const flatclaims = someOfTRhem.flat();
-
-    // const _basics = flatclaims.reduce((a, claim) => {
-    //   a[claim.mainsnak.property] = [
-    //     ...(a[claim.mainsnak.property] ?? []),
-    //     claim,
-    //   ];
-    //   return a;
-    // }, {} as Claims);
-
-    const stringyClaims = flatclaims.reduce(
-      (a, b) => {
-        // console.log("handle", b);
-
-        a[b.mainsnak.property] ??= [];
-        a[b.mainsnak.property].push(
-          `something about ${JSON.stringify(b.mainsnak, null, 1)}`,
-        );
-        return a;
+  const _c: Claims = {
+    P373: [
+      {
+        id: "Q000009$dd7f461b-4cae",
+        mainsnak: {
+          datatype: "string",
+          datavalue: { type: "string", value: "Q000009" },
+          property: "P373",
+          snaktype: "value",
+        },
+        rank: "normal",
+        type: "statement",
       },
-      {} as Record<string, string[]>,
-    );
-
-    // const totallyFakeResponse = {
-    //   summary: {
-    //     claims: {
-    //       P101: ["P101", "so soon"],
-    //       P403: ["light switches"],
-    //       P785: ["now", "is", "the", "time"],
-    //     },
-    //   },
-    // };
-
-    return Promise.resolve({ summary: { claims: stringyClaims } });
-  }
+      {
+        id: "Q000009$f35d8f8f",
+        mainsnak: {
+          datatype: "commonsMedia",
+          datavalue: { type: "string", value: "Q000009.jpg" },
+          property: "P1801",
+          snaktype: "value",
+        },
+        rank: "normal",
+        type: "statement",
+      },
+      {
+        id: "Q438769$f73b6493",
+        mainsnak: {
+          datatype: "commonsMedia",
+          datavalue: { type: "string", value: "Q000009-1425.jpg" },
+          property: "P1801",
+          snaktype: "value",
+        },
+        rank: "normal",
+        type: "statement",
+      },
+    ],
+  };
 </script>
 
-<article class="sidebar">
+<!-- 
+
+
   {#if claims}
     {#await summaryPromise}
       <p class="status">Retrieving claims</p>
     {:then summ}
       {#if summ}
-        <div class="claims" data-testid="claims-list">
+        <div class="claims" data-testid="nnnnnnnnnnnnnnnnn-claims-list">
           {#each Object.entries(summ.summary.claims) as [pkey, strs] (pkey)}
             <div class="claim-row">
-              <p class="claim-key">{pkey}</p>
+              <p class="claim-key">{labs.get(pkey)}</p> 
               <p class="claim-value">{strs.join(", ")}</p>
             </div>
           {/each}
@@ -66,11 +79,31 @@
   {:else}
     <p class="status">Select a person node to view details.</p>
   {/if}
+
+
+   -->
+
+<article class="sidebar">
+  {#await summaryPromise}
+    please wait for a bit
+  {:then summ}
+    <div class="claims" data-testid="claims-list">
+      {#each Object.entries(summ.summary.claims) as [pkey, strs] (pkey)}
+        <div class="claim-row">
+          <p class="claim-key">{labs.get(pkey)}</p>
+          <p class="claim-value">{strs.join(", ")}</p>
+        </div>
+      {/each}
+
+      P373 Q000009P1801 Q000009.jpg, Q000009-1425.jpgXXXX
+    </div>
+  {/await}
+  <p>{JSON.stringify(claims)}</p>
+  <!-- <p>{JSON.stringify(labs)}</p> -->
 </article>
 
 <style>
   .sidebar {
-    border: thin solid red;
     flex: 1;
     min-height: 0;
     min-width: 0;
@@ -79,13 +112,13 @@
     overflow-y: auto;
     display: block;
   }
-
+  /* 
   .status {
     margin: 0;
     color: color-mix(in srgb, var(--text), transparent 35%);
     font-size: 0.95rem;
   }
-
+ */
   .claims {
     display: grid;
     gap: 0.6rem;

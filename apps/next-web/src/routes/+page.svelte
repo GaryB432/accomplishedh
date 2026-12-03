@@ -1,5 +1,6 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
+
   import CardSplash from "./CardSplash.svelte";
 
   let { data } = $props();

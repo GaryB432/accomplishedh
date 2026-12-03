@@ -1,12 +1,11 @@
 import type { AccomplishedHuman } from "@accomplishedh/shared";
 import type { Entities, ItemId } from "@accomplishedh/wikibase/types";
 
-import { fetchEntities } from "$lib/wikibase/api";
 import { toAccomplishedH } from "$lib/wikibase/utils";
+import featuredJsonData from "$lib/data/featured.json";
+import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
 
 import type { LayoutServerLoad } from "./$types";
-
-import featuredJsonData from "$lib/data/featured.json";
 
 type FeaturedDTO = [ItemId, ISODate];
 
@@ -19,7 +18,11 @@ type ISODate = string;
 
 export const load = (async (ctx) => {
   const dtos = featuredJsonData as FeaturedDTO[];
-  const featureds = await grabDayFeatureds(dtos, ctx.locals.todayISO);
+  const featureds = await grabDayFeatureds(
+    dtos,
+    ctx.locals.todayISO,
+    ctx.fetch,
+  );
   const admin = false;
   return { admin, featureds };
 }) satisfies LayoutServerLoad;
@@ -27,6 +30,7 @@ export const load = (async (ctx) => {
 async function grabDayFeatureds(
   featuredJson: FeaturedDTO[],
   date: string,
+  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 ): Promise<AccomplishedHuman[]> {
   const on = date.slice(0, 10);
 
@@ -39,8 +43,8 @@ async function grabDayFeatureds(
   let featuredEntities: Entities = {};
   if (featureds.length > 0) {
     try {
-      featuredEntities = await fetchEntities(
-        fetch,
+      const jj = new Fetcher(fetcher);
+      featuredEntities = await jj.fetchEntities(
         featureds.map<string>((f) => f.entity),
         ["labels", "descriptions", "claims"],
       );

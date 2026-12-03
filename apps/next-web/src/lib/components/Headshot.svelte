@@ -1,11 +1,12 @@
 <script lang="ts">
-  import { sleepyFetch } from "$lib";
-  import { thumbnail_query_url } from "$lib/wikibase/urls";
-  import { firstAndOnly } from "@accomplishedh/shared";
   import type {
     CommonsResponse,
     ItemEntity,
   } from "@accomplishedh/wikibase/types";
+
+  import { sleepyFetch } from "$lib";
+  import { firstAndOnly } from "@accomplishedh/shared";
+  import { thumbnail_query_url } from "$lib/wikibase/urls";
 
   type Props = {
     subject: ItemEntity;

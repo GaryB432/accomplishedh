@@ -1,6 +1,6 @@
 import { FeDataSvc } from "$lib/data/fe-data.svelte";
 import { isValidISO8601, type WikiHuman } from "@accomplishedh/shared";
-import { refreshPortraitThumbnails } from "@accomplishedh/wikibase";
+import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 import { error } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 

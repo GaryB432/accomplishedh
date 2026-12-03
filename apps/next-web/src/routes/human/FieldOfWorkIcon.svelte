@@ -1,13 +1,12 @@
 <script lang="ts">
-  import { fetchEntities } from "$lib/wikibase/api";
   import type { Entities, ItemEntity } from "@accomplishedh/wikibase/types";
+
+  import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
   import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase/types";
-  // import {
-  //   type Entity,
-  //   WIKIDATA_PERSON_PROPERTIES as p,
-  // } from "";
-  import { fromDictionary } from "$lib/wikibase/utils";
+
   import { onMount } from "svelte";
+
+  import { fromDictionary } from "$lib/wikibase/utils";
 
   let { subject }: { subject: ItemEntity } = $props();
 
@@ -24,10 +23,10 @@
   let labels = $state<Promise<Entities>>();
 
   onMount(() => {
+    const fetcher = new Fetcher(globalThis.fetch);
     labels =
       fowValues.length > 0
-        ? fetchEntities(
-            globalThis.fetch,
+        ? fetcher.fetchEntities(
             fowValues.map((v) => v.value.id),
             ["labels"],
           )

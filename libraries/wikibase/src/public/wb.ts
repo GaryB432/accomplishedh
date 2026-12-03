@@ -1,49 +1,45 @@
 import { sleep } from "@accomplishedh/shared";
+import { batchify } from "@accomplishedh/shared";
 
-import type { Claim, ItemEntity, EntityId } from "../types.js";
+import type { Entities, EntityId } from "../types";
+import type { EntityPropertyName } from "../data/urls";
 
-// import * as wbApi from "../data/api.js";
-// import { isInstanceOfHuman } from "../logic/filters.js";
-// import { summarize, type SummarizedEntities } from "../logic/summarizer.js";
+import { Fetcher } from "../data/Fetcher.js";
+import { fromDictionary } from "../logic/translators";
 
-export async function fetchDetailedEntity(
-  id: EntityId,
-): Promise<ItemEntity | undefined> {
-  // const entities = await wbApi.fetchEntities(
-  //   [id],
-  //   ["labels", "descriptions", "aliases", "claims", "sitelinks"],
-  // );
+/**
+ * Get WikiData labels for a record of identifiers
+ *
+ * @param id_record an object whose keys are the wikidata IDs to apply
+ * @returns an object whose entries are the english labels for the wikidata items
+ */
+export async function fetch_entity_labels(
+  id_record: Record<string, unknown>,
+  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
+): Promise<Record<string, string>> {
+  const idRecordKeys = Object.keys(id_record);
+  const label_record: Record<string, string> = {};
+  if (idRecordKeys.length > 0) {
+    const batches = batchify(idRecordKeys);
+    for (const batch of batches) {
+      const labeled_people = await new Fetcher(fetcher).fetchEntities(batch, [
+        "labels",
+      ]);
 
-  const f: ItemEntity = {
-    id: "coming soon!",
-    type: "item",
-  };
-  await sleep(9);
-  return f;
-
-  // return entities ? entities[id] : undefined;
+      for (const ent of Object.values(labeled_people)) {
+        label_record[ent.id] = fromDictionary(ent.labels); // .concat('@@');
+      }
+    }
+  }
+  return label_record;
 }
 
-// export async function findAlternativeHumansFor(
-//   h: EuroHuman,
-// ): Promise<SummarizedEntities> {
-//   const things_in_the_world = await wbApi.searchEntitiesByTitle(h);
-
-//   const promised_summarized_entity_array = Object.values(
-//     things_in_the_world,
-//   ).map((thing) => summarize(thing));
-
-//   const summarized_array = await Promise.all(promised_summarized_entity_array);
-
-//   return summarized_array
-//     .filter((h) => isInstanceOfHuman(h))
-//     .reduce((a, b) => {
-//       a[b.id] = b;
-//       return a;
-//     }, {} as SummarizedEntities);
-// }
-
-export function simplifyClaim(c: Claim): unknown {
-  console.log(c.id);
-  throw new Error("Method not implemented.");
+export async function fetchEntities(
+  ids: EntityId[],
+  ps: EntityPropertyName[],
+  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
+): Promise<Entities | undefined> {
+  const f = new Fetcher(fetcher);
+  await sleep(9);
+  return f.fetchEntities(ids, ps);
 }

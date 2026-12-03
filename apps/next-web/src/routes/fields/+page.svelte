@@ -1,13 +1,17 @@
 <script lang="ts">
-  import Headshot from "$lib/components/Headshot.svelte";
-  import SimpleClaimsPanel from "$lib/components/PersonSimpleClaims.svelte";
-  import ToggleButton from "$lib/components/ToggleButton.svelte";
-  import { fetchEntities } from "$lib/wikibase/api";
-  import { firstAndOnly } from "@accomplishedh/shared";
-  import type { ItemEntity } from "@accomplishedh/wikibase/types";
-  import cytoscape, { type NodeSingular } from "cytoscape";
   import { onMount } from "svelte";
+  import Headshot from "$lib/components/Headshot.svelte";
+  import cytoscape, { type NodeSingular } from "cytoscape";
+  import ToggleButton from "$lib/components/ToggleButton.svelte";
+  import SimpleClaimsPanel from "$lib/components/PersonSimpleClaims.svelte";
+
+  import type { ItemEntity } from "@accomplishedh/wikibase/types";
+
+  import { firstAndOnly } from "@accomplishedh/shared";
+  import { fetchEntities } from "@accomplishedh/wikibase/public/wb";
+
   import type { PageProps } from "./$types";
+
   import { style } from "./cytoscape";
 
   let devmode = $state(false);
@@ -25,14 +29,12 @@
 
   let selectedQid = $state<string>();
 
-  // const f = firstAndOnly(entties);
-
   let selectedSubject = $derived.by<Promise<ItemEntity | undefined>>(() => {
     if (selectedQid) {
       return fetchEntities(
-        globalThis.fetch,
         [selectedQid],
         ["claims", "labels"],
+        globalThis.fetch,
       ).then((fetchedPersons) => {
         const subject = firstAndOnly(fetchedPersons);
         if (subject?.type === "item") {
@@ -83,11 +85,11 @@
     if (visibleElements.nonempty()) {
       visibleElements
         .layout({
-          name: "breadthfirst",
-          fit: true,
           animate,
-          padding: PADDING,
           avoidOverlap: true,
+          fit: true,
+          name: "breadthfirst",
+          padding: PADDING,
         })
         .run();
     }
@@ -136,8 +138,8 @@
     cy = cytoscape({
       container: cydiv,
       elements,
-      style,
       layout: { name: "grid" },
+      style,
     });
 
     showOnlyCategories();
@@ -194,12 +196,12 @@
       this goes pretty fast!
     {:then subject}
       <div class="panel-content">
-        {#if subject}
+        {#if subject && subject.type === "item"}
           <Headshot {subject} width={130}></Headshot>
+          <SimpleClaimsPanel claims={subject.claims ?? {}} labs={new Map()} />
         {/if}
 
         <!-- <SimpleClaimsPanel qid={selectedPersonId} /> -->
-        <SimpleClaimsPanel claims={subject?.claims ?? {}} />
       </div>
     {/await}
 
@@ -210,9 +212,9 @@
           cy
             ?.elements(":visible")
             .layout({
-              name: "breadthfirst",
-              fit: true,
               animate: true,
+              fit: true,
+              name: "breadthfirst",
               // padding: PADDING,
               avoidOverlap: true,
               // condense: true,
