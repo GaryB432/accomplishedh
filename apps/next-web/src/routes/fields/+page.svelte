@@ -198,7 +198,7 @@
       <div class="panel-content">
         {#if subject && subject.type === "item"}
           <Headshot {subject} width={130}></Headshot>
-          <SimpleClaimsPanel claims={subject.claims ?? {}} />
+          <SimpleClaimsPanel claims={subject.claims ?? {}} labs={new Map()} />
         {/if}
 
         <!-- <SimpleClaimsPanel qid={selectedPersonId} /> -->

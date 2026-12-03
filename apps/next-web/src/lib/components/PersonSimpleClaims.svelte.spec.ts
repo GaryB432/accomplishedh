@@ -8,7 +8,7 @@ import SimpleClaims from "./PersonSimpleClaims.svelte";
 
 import { fetchLabelsOfInterest } from "@accomplishedh/wikibase/logic/summarizer";
 
-describe("PersonSimpleClaims.svelte", async () => {
+describe("PersonSimpleClaims.svelte", () => {
   const labs = new Map();
   const claims: Claims = {
     P373: [

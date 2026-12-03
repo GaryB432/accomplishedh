@@ -19,7 +19,7 @@
         } as SummarizedEntity),
   );
 
-  const c: Claims = {
+  const _c: Claims = {
     P373: [
       {
         id: "Q000009$dd7f461b-4cae",
@@ -88,15 +88,12 @@
     please wait for a bit
   {:then summ}
     <div class="claims" data-testid="claims-list">
-      
-
       {#each Object.entries(summ.summary.claims) as [pkey, strs] (pkey)}
         <div class="claim-row">
           <p class="claim-key">{labs.get(pkey)}</p>
           <p class="claim-value">{strs.join(", ")}</p>
         </div>
       {/each}
-
 
       P373 Q000009P1801 Q000009.jpg, Q000009-1425.jpgXXXX
     </div>
@@ -115,13 +112,13 @@
     overflow-y: auto;
     display: block;
   }
-
+  /* 
   .status {
     margin: 0;
     color: color-mix(in srgb, var(--text), transparent 35%);
     font-size: 0.95rem;
   }
-
+ */
   .claims {
     display: grid;
     gap: 0.6rem;
