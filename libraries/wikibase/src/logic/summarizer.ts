@@ -1,5 +1,5 @@
 import type { Snak } from "../types/snaks";
-import type { ItemEntity, SummarizedEntity } from "../types";
+import type { ItemEntity } from "../types";
 
 import { isoFrom } from "../data/timevalue";
 import { fetch_entity_labels } from "../public/wb";
@@ -57,50 +57,50 @@ export async function fetchLabelsOfInterest(
   }, new Map());
 }
 
-export async function summarize(
-  entity: ItemEntity,
-  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
-): Promise<SummarizedEntity> {
+// export async function summarize(
+//   entity: ItemEntity,
+//   fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
+// ): Promise<SummarizedEntity> {
  
-  const subject: ItemEntity = { ...entity };
+//   const subject: ItemEntity = { ...entity };
 
-  const entityLabelMap = await fetch_label_dictionary_for_claimed_entities(
-    subject,
-    fetcher,
-  );
-  const dictionary = entityLabelMap ?? {};
+//   const entityLabelMap = await fetch_label_dictionary_for_claimed_entities(
+//     subject,
+//     fetcher,
+//   );
+//   const dictionary = entityLabelMap ?? {};
 
-  const subject_snaks = Object.values(subject.claims ?? {})
-    .map((c) =>
-      c
-        .filter(
-          (q) =>
-            q.mainsnak.snaktype === "value" &&
-            propertiesOfInterest.has(q.mainsnak.property),
-        )
-        .map((d) => d.mainsnak),
-    )
-    .flat()
-    .sort(byDataType);
+//   const subject_snaks = Object.values(subject.claims ?? {})
+//     .map((c) =>
+//       c
+//         .filter(
+//           (q) =>
+//             q.mainsnak.snaktype === "value" &&
+//             propertiesOfInterest.has(q.mainsnak.property),
+//         )
+//         .map((d) => d.mainsnak),
+//     )
+//     .flat()
+//     .sort(byDataType);
 
-  const property_dictionary_2b = subject_snaks.reduce(
-    (a, b) => {
-      let p = a[b.property];
-      if (!p) {
-        p = [];
-        a[b.property] = p;
-      }
-      const v = stringify_snak_value(b, dictionary);
-      p.push(v);
-      return a;
-    },
-    {} as Record<string, string[]>,
-  );
+//   const property_dictionary_2b = subject_snaks.reduce(
+//     (a, b) => {
+//       let p = a[b.property];
+//       if (!p) {
+//         p = [];
+//         a[b.property] = p;
+//       }
+//       const v = stringify_snak_value(b, dictionary);
+//       p.push(v);
+//       return a;
+//     },
+//     {} as Record<string, string[]>,
+//   );
 
-  const claims = property_dictionary_2b;
+//   const claims = property_dictionary_2b;
 
-  return { ...subject, summary: { claims, fun: true } };
-}
+//   return { ...subject, summary: { claims, fun: true } };
+// }
 
 function byDataType(a: Snak, b: Snak): number {
   return a.datavalue && b.datavalue
