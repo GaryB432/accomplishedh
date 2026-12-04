@@ -17,12 +17,8 @@
   import { flags } from "$lib/states/flags.svelte";
 
   import type { Property } from "@accomplishedh/shared";
-  import {
-    type ItemEntity,
-    type SummarizedEntity,
-  } from "@accomplishedh/wikibase/types";
+  import { type ItemEntity } from "@accomplishedh/wikibase/types";
 
-  import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
   import { imageSearchUrl, ogImage, socialMediaDescription } from "../helpers";
   import HumanPreviewLink from "../HumanPreviewLink.svelte";
   import ReasonatorLink from "../ReasonatorLink.svelte";
@@ -243,12 +239,9 @@
       </ul>
     </div>
     {#if flags.wikibaseFeatures}
-    <WikibasePanel entity={entity}></WikibasePanel>
+      <WikibasePanel {entity}></WikibasePanel>
       {#if entity}
-        {#await summary}
-          soom...
-        {:then summarized_entity}
-        {/await}
+        <p>this entity nicely summarized</p>
       {/if}
     {:else}
       <PropsBox propz={derivedProps}></PropsBox>

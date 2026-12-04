@@ -1,14 +1,13 @@
 import { firstAndOnly } from "@accomplishedh/shared";
 import { entities_get_url } from "@accomplishedh/wikibase/data/urls";
-import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
+// import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
 import type {
-  SummarizedEntity,
   WikibaseResponse,
 } from "@accomplishedh/wikibase/types";
 import type { PageLoad } from "./$types";
 
 export const load = (async ({ data, fetch }) => {
-  let summarized_entity: SummarizedEntity | undefined;
+  // let summarized_entity: SummarizedEntity | undefined;
   // TODO make sure this is defined and remove the check
   if (data.human.entity?.id) {
     // Wikidata enrichment is optional. Its edge error pages (rate limits, 5xx)
@@ -26,17 +25,17 @@ export const load = (async ({ data, fetch }) => {
       }
       const wb_response = (await fetched.json()) as WikibaseResponse;
 
-      if (wb_response.success) {
-        const entity = firstAndOnly(wb_response.entities);
-        if (entity?.type === "item") {
-          data.human.entity = entity;
-          summarized_entity = await summarize(entity, fetch);
-        }
-      }
+      // if (wb_response.success) {
+      //   const entity = firstAndOnly(wb_response.entities);
+      //   if (entity?.type === "item") {
+      //     data.human.entity = entity;
+      //     summarized_entity = await summarize(entity, fetch);
+      //   }
+      // }
       if (wb_response.warnings) console.log(wb_response.warnings);
     } catch (e) {
       console.error(`Wikidata fetch failed for ${data.human.entity!.id}:`, e);
     }
   }
-  return { ...data, summarized_entity };
+  return { ...data };
 }) satisfies PageLoad;

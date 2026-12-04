@@ -4,20 +4,19 @@
   import Awards from "$lib/components/wikidata/Awards.svelte";
   import Lifespan from "$lib/components/wikidata/Lifespan.svelte";
   import Works from "$lib/components/wikidata/NotableWorks.svelte";
+    import type { ItemEntity } from "@accomplishedh/wikibase/types";
 
-  import type { SummarizedEntity } from "@accomplishedh/wikibase/types";
   import Aliases from "./wikibase-entity/Aliases.svelte";
   import SiteLinks from "./wikibase-entity/SiteLinks.svelte";
 
   // import { fetch_entity_labels } from "@accomplishedh/wikibase/public/wb";
 
-  type Props = { entity: SummarizedEntity };
+  type Props = { entity:ItemEntity };
 
   let { entity }: Props = $props();
 
   // let summarized_entity = $derived(summary);
 
-  let asdf = $derived(entity.summary);
 
   // async function fetch_entity_labels(
   //   id: ItemEntity,
@@ -158,6 +157,8 @@
   <SiteLinks {entity}></SiteLinks>
 
   <div class="claims-box">
+    <!--
+    
     {#each Object.entries(asdf.claims ?? {}) as [wbid, property_value] (wbid)}
       <div>
         <WikidataAnchor {wbid} text={wbid}></WikidataAnchor>
@@ -166,6 +167,8 @@
         {property_value.join(", ")}
       </div>
     {/each}
+    
+    -->
   </div>
 </article>
 

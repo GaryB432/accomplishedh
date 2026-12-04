@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { Claims, SummarizedEntity } from "@accomplishedh/wikibase/types";
+  import type { Claims, ItemEntity } from "@accomplishedh/wikibase/types";
 
   import { browser } from "$app/environment";
-  import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
+  // import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
 
   let { claims, labs }: { claims: Claims; labs: Map<string, string> } =
     $props();
@@ -10,13 +10,12 @@
   // const labs: Map<string, string> = new Map();
 
   let summaryPromise = $derived(
-    browser
-      ? summarize({ claims, id: "", type: "item" }, globalThis.fetch)
-      : Promise.resolve({
-          id: "",
-          type: "item",
-          summary: { claims: { P101: ["tbd"] }, fun: true },
-        } as SummarizedEntity),
+    Promise.resolve({
+      id: "",
+      type: "item",
+      claims: {},
+      // summary: { claims: { P101: ["tbd"] }, fun: true },
+    } as ItemEntity),
   );
 
   const _c: Claims = {
@@ -88,12 +87,14 @@
     please wait for a bit
   {:then summ}
     <div class="claims" data-testid="claims-list">
+      <!-- 
       {#each Object.entries(summ.summary.claims) as [pkey, strs] (pkey)}
         <div class="claim-row">
           <p class="claim-key">{labs.get(pkey)}</p>
           <p class="claim-value">{strs.join(", ")}</p>
         </div>
       {/each}
+ -->
 
       P373 Q000009P1801 Q000009.jpg, Q000009-1425.jpgXXXX
     </div>
@@ -123,7 +124,7 @@
     display: grid;
     gap: 0.6rem;
   }
-
+  /* 
   .claim-row {
     border: 1px solid color-mix(in srgb, var(--text), transparent 80%);
     border-radius: 0.45rem;
@@ -145,4 +146,6 @@
   .claim-value {
     margin-top: 0.15rem;
   }
+  
+  */
 </style>
