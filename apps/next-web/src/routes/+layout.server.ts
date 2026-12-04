@@ -3,7 +3,7 @@ import type { Entities, ItemId } from "@accomplishedh/wikibase/types";
 
 import { toAccomplishedH } from "$lib/wikibase/utils";
 import featuredJsonData from "$lib/data/featured.json";
-import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
+// import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
 
 import type { LayoutServerLoad } from "./$types";
 
@@ -41,17 +41,17 @@ async function grabDayFeatureds(
     });
 
   let featuredEntities: Entities = {};
-  if (featureds.length > 0) {
-    try {
-      const jj = new Fetcher(fetcher);
-      featuredEntities = await jj.fetchEntities(
-        featureds.map<string>((f) => f.entity),
-        ["labels", "descriptions", "claims"],
-      );
-    } catch (e) {
-      console.error("Failed to fetch featured entities in layout:", e);
-    }
-  }
+  // if (featureds.length > 0) {
+  //   try {
+  //     const jj = new Fetcher(fetcher);
+  //     featuredEntities = await jj.fetchEntities(
+  //       featureds.map<string>((f) => f.entity),
+  //       ["labels", "descriptions", "claims"],
+  //     );
+  //   } catch (e) {
+  //     console.error("Failed to fetch featured entities in layout:", e);
+  //   }
+  // }
 
   const humans: AccomplishedHuman[] = Object.values(featuredEntities)
     .filter((h) => h.type === "item")
