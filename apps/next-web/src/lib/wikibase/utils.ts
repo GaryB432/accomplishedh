@@ -1,7 +1,7 @@
 import type {
   ItemEntity,
   LanguageDictionary,
-} from "@accomplishedh/wikibase/types";
+} from "@accomplishedh/wikibase";
 
 import { type AccomplishedHuman } from "@accomplishedh/shared";
 

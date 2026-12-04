@@ -2,7 +2,7 @@
   import {
     WIKIDATA_PERSON_PROPERTIES as P,
     type ItemEntity,
-  } from "@accomplishedh/wikibase/types";
+  } from "@accomplishedh/wikibase";
 
   type Props = { entity: ItemEntity };
   let { entity }: Props = $props();

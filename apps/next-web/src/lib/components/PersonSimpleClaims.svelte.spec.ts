@@ -2,7 +2,7 @@ import { page } from "vitest/browser";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-svelte";
 
-import type { Claims } from "@accomplishedh/wikibase/types";
+import type { Claims } from "@accomplishedh/wikibase";
 
 import SimpleClaims from "./PersonSimpleClaims.svelte";
 

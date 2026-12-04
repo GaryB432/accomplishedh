@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ItemEntity } from "@accomplishedh/wikibase/types";
+  import type { ItemEntity } from "@accomplishedh/wikibase";
 
   interface Props {
     entity: ItemEntity;

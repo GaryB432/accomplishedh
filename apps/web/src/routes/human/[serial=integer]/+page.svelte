@@ -17,7 +17,7 @@
   import { flags } from "$lib/states/flags.svelte";
 
   import type { Property } from "@accomplishedh/shared";
-  import { type ItemEntity } from "@accomplishedh/wikibase/types";
+  import { type ItemEntity } from "@accomplishedh/wikibase";
 
   import { imageSearchUrl, ogImage, socialMediaDescription } from "../helpers";
   import HumanPreviewLink from "../HumanPreviewLink.svelte";

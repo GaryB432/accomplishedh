@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Claims, ItemEntity } from "@accomplishedh/wikibase/types";
+  import type { Claims, ItemEntity } from "@accomplishedh/wikibase";
 
   let { claims, labs }: { claims: Claims; labs: Map<string, string> } =
     $props();

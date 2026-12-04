@@ -8,7 +8,7 @@ import {
 import { join } from "node:path";
 import { SvelteSet } from "svelte/reactivity";
 
-import { type ItemEntity } from "@accomplishedh/wikibase/types";
+import { type ItemEntity } from "@accomplishedh/wikibase";
 import { type FormDataHuman, getShardPathFor } from "./utils";
 
 const banner = [

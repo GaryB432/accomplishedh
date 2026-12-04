@@ -3,7 +3,7 @@ import { the_url_for_to_get_entities } from "@accomplishedh/wikibase/data/urls";
 // import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
 import type {
   WikibaseResponse,
-} from "@accomplishedh/wikibase/types";
+} from "@accomplishedh/wikibase";
 import type { PageLoad } from "./$types";
 
 export const load = (async ({ data, fetch }) => {

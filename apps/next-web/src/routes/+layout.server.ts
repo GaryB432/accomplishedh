@@ -1,5 +1,5 @@
 import { sleep, type AccomplishedHuman } from "@accomplishedh/shared";
-import type { Entities, ItemId } from "@accomplishedh/wikibase/types";
+import type { Entities, ItemId } from "@accomplishedh/wikibase";
 
 import { toAccomplishedH } from "$lib/wikibase/utils";
 import featuredJsonData from "$lib/data/featured.json";

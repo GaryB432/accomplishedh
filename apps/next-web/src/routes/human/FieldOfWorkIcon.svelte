@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { Entities, ItemEntity } from "@accomplishedh/wikibase/types";
+  import type { Entities, ItemEntity } from "@accomplishedh/wikibase";
 
   // import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
-  import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase/types";
+  import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase";
 
   import { onMount } from "svelte";
 
