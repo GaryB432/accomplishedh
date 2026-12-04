@@ -6,7 +6,7 @@ import type { Claims } from "@accomplishedh/wikibase/types";
 
 import SimpleClaims from "./PersonSimpleClaims.svelte";
 
-import { fetchLabelsOfInterest } from "@accomplishedh/wikibase/logic/summarizer";
+// import { fetchLabelsOfInterest } from "@accomplishedh/wikibase/logic/summarizer";
 
 describe("PersonSimpleClaims.svelte", () => {
   const labs = new Map();
