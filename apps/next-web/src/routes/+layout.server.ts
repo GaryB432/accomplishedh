@@ -1,4 +1,4 @@
-import type { AccomplishedHuman } from "@accomplishedh/shared";
+import { sleep, type AccomplishedHuman } from "@accomplishedh/shared";
 import type { Entities, ItemId } from "@accomplishedh/wikibase/types";
 
 import { toAccomplishedH } from "$lib/wikibase/utils";
@@ -32,15 +32,16 @@ async function grabDayFeatureds(
   date: string,
   fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 ): Promise<AccomplishedHuman[]> {
+  await sleep(20);
   const on = date.slice(0, 10);
 
-  const featureds: FlatFeaturedInfo[] = featuredJson
+  const _featureds: FlatFeaturedInfo[] = featuredJson
     .filter(([entity, stamp]) => entity && stamp === on)
     .map<FlatFeaturedInfo>(([entity, on]) => {
       return { entity, on };
     });
 
-  let featuredEntities: Entities = {};
+  const featuredEntities: Entities = {};
   // if (featureds.length > 0) {
   //   try {
   //     const jj = new Fetcher(fetcher);

@@ -22,7 +22,7 @@ export const load: PageLoad = async (ctx: PageLoadEvent) => {
 
   const subject = subjects[id];
 
-  let wikibaseProperties: PropertyEntity[] = [];
+  const wikibaseProperties: PropertyEntity[] = [];
 
   // if (subject && subject.type === "item") {
   //   subject.claims ??= {};

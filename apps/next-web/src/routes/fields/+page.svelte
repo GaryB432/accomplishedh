@@ -30,11 +30,11 @@
   let selectedQid = $state<string>();
 
   async function fetchEntities(
-    ent: unknown,
-    props: unknown,
-    fetcher: unknown,
+    _ent: unknown,
+    _props: unknown,
+    _fetcher: unknown,
   ): Promise<Entities> {
-    return Promise.resolve({});
+    return await Promise.resolve({});
   }
 
   let selectedSubject = $derived.by<Promise<ItemEntity | undefined>>(

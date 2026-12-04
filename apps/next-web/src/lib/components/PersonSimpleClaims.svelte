@@ -1,9 +1,6 @@
 <script lang="ts">
   import type { Claims, ItemEntity } from "@accomplishedh/wikibase/types";
 
-  import { browser } from "$app/environment";
-  // import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
-
   let { claims, labs }: { claims: Claims; labs: Map<string, string> } =
     $props();
 
@@ -57,6 +54,10 @@
   };
 </script>
 
+<div class="hi">
+  {JSON.stringify({ labs })}
+</div>
+
 <!-- 
 
 
@@ -87,6 +88,7 @@
     please wait for a bit
   {:then summ}
     <div class="claims" data-testid="claims-list">
+      {JSON.stringify(summ)}
       <!-- 
       {#each Object.entries(summ.summary.claims) as [pkey, strs] (pkey)}
         <div class="claim-row">
