@@ -2,7 +2,7 @@ import type { Snak } from "../types/snaks";
 import type { ItemEntity } from "../types";
 
 import { isoFrom } from "../data/timevalue";
-import { fetch_entity_labels } from "../public/wb";
+// import { fetch_entity_labels } from "../public/wb";
 import { serialize } from "../data/globe-coordinate-value";
 import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants";
 
@@ -50,7 +50,8 @@ export async function fetchLabelsOfInterest(
     {} as Record<string, string>,
   );
 
-  const labelRecord = await fetch_entity_labels(entityLabelMap, fetcher);
+  // const labelRecord = await fetch_entity_labels(entityLabelMap, fetcher);
+  const labelRecord = {};
   return Object.entries(labelRecord).reduce((a, [b, c]) => {
     a.set(b, c);
     return a;
@@ -61,7 +62,7 @@ export async function fetchLabelsOfInterest(
 //   entity: ItemEntity,
 //   fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 // ): Promise<SummarizedEntity> {
- 
+
 //   const subject: ItemEntity = { ...entity };
 
 //   const entityLabelMap = await fetch_label_dictionary_for_claimed_entities(
@@ -130,7 +131,8 @@ async function fetch_label_dictionary_for_claimed_entities(
     .map(snakkedEntityId)
     .filter((qid) => qid !== void 0);
 
-  return fetch_entity_labels(record_from(claimed_entities_qids), fetcher);
+  // return fetch_entity_labels(record_from(claimed_entities_qids), fetcher);
+  return { P180: "some kinda 180" };
 }
 
 function hasSupportedDataType(snak: Snak): boolean {
