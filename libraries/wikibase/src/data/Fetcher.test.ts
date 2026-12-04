@@ -7,7 +7,7 @@ import type {
   WikibaseResponse,
 } from "../types.js";
 
-import { Fetcher } from "./Fetcher.js";
+import { WikibaeFetcher } from "./Fetcher.js";
 
 async function fetch_a_response(
   input: RequestInfo | URL,
@@ -62,7 +62,7 @@ describe("fetcher", () => {
 });
 
 describe("fetcher", () => {
-  const sut = new Fetcher(fetch_a_response);
+  const sut = new WikibaeFetcher(fetch_a_response);
   test("fetches entities", async () => {
     const fetchedEntities = await sut.fetchEntities(["a", "b"], ["claims"]);
     expect(fetchedEntities).toEqual({

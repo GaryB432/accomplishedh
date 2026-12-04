@@ -1,10 +1,9 @@
-import { sleep } from "@accomplishedh/shared";
 import { batchify } from "@accomplishedh/shared";
 
-import type { Entities, EntityId } from "../types";
 import type { EntityPropertyName } from "../data/urls";
+import type { Entities, EntityId } from "../types";
 
-import { Fetcher } from "../data/Fetcher.js";
+import { WikibaeFetcher } from "../data/Fetcher";
 import { fromDictionary } from "../logic/translators";
 
 /**
@@ -22,9 +21,10 @@ export async function fetch_entity_labels(
   if (idRecordKeys.length > 0) {
     const batches = batchify(idRecordKeys);
     for (const batch of batches) {
-      const labeled_people = await new Fetcher(fetcher).fetchEntities(batch, [
-        "labels",
-      ]);
+      const labeled_people = await new WikibaeFetcher(fetcher).fetchEntities(
+        batch,
+        ["labels"],
+      );
 
       for (const ent of Object.values(labeled_people)) {
         label_record[ent.id] = fromDictionary(ent.labels); // .concat('@@');
@@ -36,10 +36,8 @@ export async function fetch_entity_labels(
 
 export async function fetchEntities(
   ids: EntityId[],
-  ps: EntityPropertyName[],
+  props: EntityPropertyName[],
   fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 ): Promise<Entities | undefined> {
-  const f = new Fetcher(fetcher);
-  await sleep(9);
-  return f.fetchEntities(ids, ps);
+  return new WikibaeFetcher(fetcher).fetchEntities(ids, props);
 }

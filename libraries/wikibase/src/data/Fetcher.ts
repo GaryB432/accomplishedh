@@ -3,7 +3,7 @@ import type { WikibaseResponse } from "../types/responses";
 
 import { entities_get_url, type EntityPropertyName } from "./urls";
 
-export class Fetcher {
+export class WikibaeFetcher {
   private readonly fetcher: (
     input: RequestInfo | URL,
     init?: RequestInit,
