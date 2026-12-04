@@ -1,7 +1,7 @@
 import type { Entities, EntityId } from "../types";
 import type { WikibaseResponse } from "../types/responses";
 
-import { entities_get_url, type EntityPropertyName } from "./urls";
+import { the_url_for_to_get_entities, type EntityPropertyName } from "./urls";
 
 export class WikibaeFetcher {
   private readonly fetcher: (
@@ -25,7 +25,7 @@ export class WikibaeFetcher {
       console.log("do not get empty arrays");
       return {};
     }
-    const entityUrl = entities_get_url({
+    const entityUrl = the_url_for_to_get_entities({
       ids,
       props,
     });

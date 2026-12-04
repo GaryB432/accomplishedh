@@ -27,7 +27,7 @@ const urlsBases = {
 
 const language = "en";
 
-export function entities_get_url(options: {
+export function the_url_for_to_get_entities(options: {
   ids: string[];
   props?: EntityPropertyName[];
 }): string {

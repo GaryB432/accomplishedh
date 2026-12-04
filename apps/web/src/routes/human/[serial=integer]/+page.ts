@@ -1,5 +1,5 @@
 import { firstAndOnly } from "@accomplishedh/shared";
-import { entities_get_url } from "@accomplishedh/wikibase/data/urls";
+import { the_url_for_to_get_entities } from "@accomplishedh/wikibase/data/urls";
 // import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
 import type {
   WikibaseResponse,
@@ -15,7 +15,7 @@ export const load = (async ({ data, fetch }) => {
     // that into a thrown "CORS error"; render the page without it instead.
     try {
       const fetched = await fetch(
-        entities_get_url({
+        the_url_for_to_get_entities({
           ids: [data.human.entity!.id],
           props: ["labels", "aliases", "claims", "sitelinks/urls"],
         }),
