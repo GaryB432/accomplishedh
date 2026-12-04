@@ -8,7 +8,7 @@ import type {
 import type { PageLoad } from "./$types";
 
 export const load = (async ({ data, fetch }) => {
-  let summary: SummarizedEntity | undefined;
+  let summarized_entity: SummarizedEntity | undefined;
   // TODO make sure this is defined and remove the check
   if (data.human.entity?.id) {
     // Wikidata enrichment is optional. Its edge error pages (rate limits, 5xx)
@@ -30,7 +30,7 @@ export const load = (async ({ data, fetch }) => {
         const entity = firstAndOnly(wb_response.entities);
         if (entity?.type === "item") {
           data.human.entity = entity;
-          summary = await summarize(entity, fetch);
+          summarized_entity = await summarize(entity, fetch);
         }
       }
       if (wb_response.warnings) console.log(wb_response.warnings);
@@ -38,5 +38,5 @@ export const load = (async ({ data, fetch }) => {
       console.error(`Wikidata fetch failed for ${data.human.entity!.id}:`, e);
     }
   }
-  return { ...data, summary };
+  return { ...data, summarized_entity };
 }) satisfies PageLoad;

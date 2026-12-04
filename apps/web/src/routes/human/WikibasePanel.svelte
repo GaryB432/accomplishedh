@@ -4,22 +4,20 @@
   import Awards from "$lib/components/wikidata/Awards.svelte";
   import Lifespan from "$lib/components/wikidata/Lifespan.svelte";
   import Works from "$lib/components/wikidata/NotableWorks.svelte";
-  import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
 
-  import type {
-    ItemEntity,
-    SummarizedEntity,
-  } from "@accomplishedh/wikibase/types";
+  import type { SummarizedEntity } from "@accomplishedh/wikibase/types";
   import Aliases from "./wikibase-entity/Aliases.svelte";
   import SiteLinks from "./wikibase-entity/SiteLinks.svelte";
 
-  import { fetch_entity_labels } from "@accomplishedh/wikibase/public/wb";
+  // import { fetch_entity_labels } from "@accomplishedh/wikibase/public/wb";
 
-  type Props = { entity: ItemEntity; summary: SummarizedEntity };
+  type Props = { entity: SummarizedEntity };
 
-  let { entity, summary }: Props = $props();
+  let { entity }: Props = $props();
 
-  let summarized_entity = $derived(summary);
+  // let summarized_entity = $derived(summary);
+
+  let asdf = $derived(entity.summary);
 
   // async function fetch_entity_labels(
   //   id: ItemEntity,
@@ -150,25 +148,25 @@
   </div>
 
   <HorizontalPanel>
-    <Lifespan entity={summarized_entity}></Lifespan>
-    <Awards entity={summarized_entity}></Awards>
-    <Works entity={summarized_entity}></Works>
+    <Lifespan {entity}></Lifespan>
+    <Awards {entity}></Awards>
+    <Works {entity}></Works>
   </HorizontalPanel>
 
-  <Aliases entity={summarized_entity}></Aliases>
+  <Aliases {entity}></Aliases>
 
-  <SiteLinks entity={summarized_entity}></SiteLinks>
+  <SiteLinks {entity}></SiteLinks>
 
-  {#await fetch_entity_labels(summary.claims ?? {}, globalThis.fetch)}
-    props...
-  {:then dictionary}
-    <div class="claims-box">
-      {#each Object.entries(summary.claims ?? {}) as [wbid, property_value] (wbid)}
-        <WikidataAnchor {wbid} text={dictionary[wbid]}></WikidataAnchor>
-        <div>{property_value}</div>
-      {/each}
-    </div>
-  {/await}
+  <div class="claims-box">
+    {#each Object.entries(asdf.claims ?? {}) as [wbid, property_value] (wbid)}
+      <div>
+        <WikidataAnchor {wbid} text={wbid}></WikidataAnchor>
+      </div>
+      <div>
+        {property_value.join(", ")}
+      </div>
+    {/each}
+  </div>
 </article>
 
 <style>

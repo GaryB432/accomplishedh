@@ -35,15 +35,15 @@
 
   let { data }: Props = $props();
 
-  let summary = $derived<Promise<SummarizedEntity>>(
-    data.human.entity
-      ? summarize(data.human.entity, globalThis.fetch)
-      : Promise.resolve({
-          id: "?",
-          type: "item",
-          summary: { claims: { P18: ["wtf"] }, fun: true },
-        }),
-  );
+  // let summary = $derived<Promise<SummarizedEntity>>(
+  //   data.human.entity
+  //     ? summarize(data.human.entity, globalThis.fetch)
+  //     : Promise.resolve({
+  //         id: "?",
+  //         type: "item",
+  //         summary: { claims: { P18: ["wtf"] }, fun: true },
+  //       }),
+  // );
 
   let osfProps: Property[] = $derived(
     ["adultbasic", "era"]
@@ -243,14 +243,11 @@
       </ul>
     </div>
     {#if flags.wikibaseFeatures}
+    <WikibasePanel entity={entity}></WikibasePanel>
       {#if entity}
         {#await summary}
           soom...
         {:then summarized_entity}
-          <WikibasePanel
-            entity={{ ...entity, type: "item" }}
-            summary={summarized_entity}
-          ></WikibasePanel>
         {/await}
       {/if}
     {:else}
