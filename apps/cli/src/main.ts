@@ -16,7 +16,7 @@ prog
   .option("-d, --dry-run", "Do not write changes to disk")
   .action(async (start: string, opts: SharedOptions) => {
     const { featuredCommand } =
-      await import("./app/commands/featured.command.js");
+      await import("./app/commands/legacy/featured.command.js");
     featuredCommand({ opts, start } as FeaturedArgs);
   });
 
