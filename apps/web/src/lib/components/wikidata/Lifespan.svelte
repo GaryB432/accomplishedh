@@ -6,13 +6,14 @@
 
   type Props = { entity: SummarizedEntity };
   let { entity }: Props = $props();
+  let { summary } = $derived(entity);
 
-  let dob = $derived(new Date(entity.summary.claims[P.DATE_OF_BIRTH]![0]));
-  let pob = $derived(entity.summary.claims[P.PLACE_OF_BIRTH]!);
-  let dod = $derived(new Date(entity.summary.claims[P.DATE_OF_DEATH]![0]));
-  let pod = $derived(entity.summary.claims[P.PLACE_OF_DEATH]!);
-  let cod = $derived(entity.summary.claims[P.CAUSE_OF_DEATH]!);
-  let mod = $derived(entity.summary.claims[P.MANNER_OF_DEATH]!);
+  let dob = $derived(new Date(summary.claims[P.DATE_OF_BIRTH]![0]));
+  let pob = $derived(summary.claims[P.PLACE_OF_BIRTH]!);
+  let dod = $derived(new Date(summary.claims[P.DATE_OF_DEATH]![0]));
+  let pod = $derived(summary.claims[P.PLACE_OF_DEATH]!);
+  let cod = $derived(summary.claims[P.CAUSE_OF_DEATH]!);
+  let mod = $derived(summary.claims[P.MANNER_OF_DEATH]!);
 
   let detailsod = $derived.by(() => {
     return [longDate(dod), pod, cod, mod]

@@ -9,14 +9,16 @@
   }
   let { entity }: Props = $props();
 
-  const nb = $derived(entity.summary.claims[P.NOTABLE_WORK] ?? ["Unavailable"]);
+  const subjectStringClaims = $derived(
+    entity.summary.claims[P.NOTABLE_WORK] ?? ["Unavailable"],
+  );
 </script>
 
 <h1>Notable Works</h1>
 
 <article>
   <div>
-    {nb.join(", ")}
+    {subjectStringClaims.join(", ")}
   </div>
 </article>
 

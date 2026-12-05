@@ -147,12 +147,12 @@
   <SiteLinks {entity}></SiteLinks>
 
   <div class="claims-box">
-    {#each Object.keys(entity.summary.claims) as ke}
+    {#each Object.keys(entity.summary.claims) as wbid}
       <div>
-        <WikidataAnchor wbid={ke} text={labels[ke]}></WikidataAnchor>
+        <WikidataAnchor {wbid} text={labels[wbid]}></WikidataAnchor>
       </div>
       <div>
-        {entity.summary.claims[ke].join(", ")}
+        {entity.summary.claims[wbid].join(", ")}
       </div>
     {/each}
   </div>
