@@ -73,7 +73,7 @@ export function featuredCommand({ opts, start }: CommandArgs): void {
     "for information on refreshing.",
   ];
   console.log(
-    colors.bgGreenBright(
+    colors.bgGreen(
       colors.whiteBright("Add the following to your reminder system"),
     ),
   );
