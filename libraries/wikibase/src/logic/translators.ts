@@ -3,10 +3,11 @@ import type {
   FowRootCategoryV1,
 } from "@accomplishedh/shared/lib/dto.types.js";
 
-import type { ItemEntity, LanguageDictionary } from "../types.js";
+import type { ItemEntity, LanguageDictionary, Snak } from "../types.js";
 
-import { isoFrom } from "../data/timevalue.js";
 import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
+import { serialize } from "../data/globe-coordinate-value.js";
+import { isoFrom } from "../data/timevalue.js";
 
 /** @deprecated */
 const categories: Map<EntityQid, FowRootCategoryV1> = new Map([
@@ -61,4 +62,64 @@ export function extractValue(typedValue: { value: string }): string {
     throw new Error("no pop");
   }
   return popped;
+}
+
+export function stringify_snak_value(
+  snak: Snak,
+  labelDictionary: Record<string, string>,
+): string {
+  const { datatype, datavalue } = snak;
+  let stringed = JSON.stringify({ datatype, datavalue });
+
+  switch (datatype) {
+    case "commonsMedia": {
+      // TODO handle commonsMedia #224
+      stringed = datavalue.value;
+      break;
+    }
+    case "external-id": {
+      stringed = datavalue.value;
+      break;
+    }
+    case "globe-coordinate": {
+      stringed =
+        datavalue.type === "globecoordinate" ? serialize(datavalue) : "?";
+      break;
+    }
+    case "monolingualtext":
+    case "quantity":
+    case "wikibase-form":
+    case "wikibase-lexeme": {
+      // skip these from the get-go;
+      break;
+    }
+    case "string": {
+      stringed = datavalue.value;
+      break;
+    }
+    case "time": {
+      stringed = datavalue.type === "time" ? isoFrom(datavalue) : "?";
+      break;
+    }
+    case "url": {
+      stringed = datavalue.value;
+      break;
+    }
+    case "wikibase-item": {
+      if (datavalue.type === "wikibase-entityid") {
+        stringed =
+          labelDictionary[datavalue.value.id] ?? datavalue.type.concat("?");
+      } else {
+        stringed = datavalue.value;
+      }
+      break;
+    }
+    default: {
+      console.log(JSON.stringify({ t: datatype, UNHANDLED: snak }));
+      stringed = datatype.concat(" NO IDEA");
+      break;
+    }
+  }
+
+  return stringed;
 }

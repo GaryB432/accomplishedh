@@ -1,7 +1,4 @@
-import type {
-  ItemEntity,
-  LanguageDictionary,
-} from "@accomplishedh/wikibase";
+import type { ItemEntity, LanguageDictionary } from "@accomplishedh/wikibase";
 
 import { type AccomplishedHuman } from "@accomplishedh/shared";
 

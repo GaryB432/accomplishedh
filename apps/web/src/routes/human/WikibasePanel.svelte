@@ -4,19 +4,18 @@
   import Awards from "$lib/components/wikidata/Awards.svelte";
   import Lifespan from "$lib/components/wikidata/Lifespan.svelte";
   import Works from "$lib/components/wikidata/NotableWorks.svelte";
-    import type { ItemEntity } from "@accomplishedh/wikibase";
+  import type { ItemEntity } from "@accomplishedh/wikibase";
 
   import Aliases from "./wikibase-entity/Aliases.svelte";
   import SiteLinks from "./wikibase-entity/SiteLinks.svelte";
 
   // import { fetch_entity_labels } from "@accomplishedh/wikibase/public/wb";
 
-  type Props = { entity:ItemEntity };
+  type Props = { entity: ItemEntity };
 
   let { entity }: Props = $props();
 
   // let summarized_entity = $derived(summary);
-
 
   // async function fetch_entity_labels(
   //   id: ItemEntity,
