@@ -1,19 +1,15 @@
 <script lang="ts">
   import {
-    WIKIDATA_PERSON_PROPERTIES,
+    WIKIDATA_PERSON_PROPERTIES as P,
     type SummarizedEntity,
-  } from "@accomplishedh/wikibase/types";
+  } from "@accomplishedh/wikibase";
 
   interface Props {
     entity: SummarizedEntity;
   }
   let { entity }: Props = $props();
 
-  const nb = $derived(
-    entity.summary.claims[WIKIDATA_PERSON_PROPERTIES.NOTABLE_WORK] ?? [
-      "Unavailable",
-    ],
-  );
+  const nb = $derived(entity.summary.claims[P.NOTABLE_WORK] ?? ["Unavailable"]);
 </script>
 
 <h1>Notable Works</h1>

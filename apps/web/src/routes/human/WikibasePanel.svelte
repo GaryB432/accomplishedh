@@ -5,7 +5,7 @@
   import Lifespan from "$lib/components/wikidata/Lifespan.svelte";
   import Works from "$lib/components/wikidata/NotableWorks.svelte";
 
-  import type { SummarizedEntity } from "@accomplishedh/wikibase/types";
+  import type { SummarizedEntity } from "@accomplishedh/wikibase";
   import Aliases from "./wikibase-entity/Aliases.svelte";
   import SiteLinks from "./wikibase-entity/SiteLinks.svelte";
 

@@ -2,7 +2,7 @@ import { firstAndOnly } from "@accomplishedh/shared";
 import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
 import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
 import { fetch_entity_labels } from "@accomplishedh/wikibase/public/wb";
-import type { SummarizedEntity } from "@accomplishedh/wikibase/types";
+import type { SummarizedEntity } from "@accomplishedh/wikibase";
 import type { PageLoad } from "./$types";
 
 export const load = (async ({ data, fetch }) => {

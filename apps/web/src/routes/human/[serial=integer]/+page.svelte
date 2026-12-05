@@ -20,7 +20,7 @@
   import {
     type SummarizedEntity,
     type ItemEntity,
-  } from "@accomplishedh/wikibase/types";
+  } from "@accomplishedh/wikibase";
 
   import { imageSearchUrl, ogImage, socialMediaDescription } from "../helpers";
   import HumanPreviewLink from "../HumanPreviewLink.svelte";
