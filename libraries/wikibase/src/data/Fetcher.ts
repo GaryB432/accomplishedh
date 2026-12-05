@@ -1,4 +1,4 @@
-import type { Entities, EntityId } from "../types";
+import { USER_AGENT, type Entities, type EntityId } from "../types";
 import type { WikibaseResponse } from "../types/responses";
 
 import { entities_get_url, type EntityPropertyName } from "./urls";
@@ -29,7 +29,13 @@ export class Fetcher {
       ids,
       props,
     });
-    const response = await this.fetcher(entityUrl);
+
+    const headers = {
+      Accept: "application/sparql-results+json",
+      "User-Agent": USER_AGENT,
+    };
+
+    const response = await this.fetcher(entityUrl, { headers });
     const entityData = (await response.json()) as WikibaseResponse;
 
     if (entityData.success === 1) {
