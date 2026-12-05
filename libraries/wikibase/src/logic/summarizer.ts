@@ -17,38 +17,39 @@ const datatype_info_map = new Map([
   ["wikibase-item", true],
 ]);
 
-const propertiesOfInterest = new Set([
-  P.AWARD_RECEIVED,
-  P.CAUSE_OF_DEATH,
-  P.COUNTRY_OF_CITIZENSHIP,
-  P.DATE_OF_BIRTH,
-  P.DATE_OF_DEATH,
-  P.FAMILY_NAME,
-  P.FIELD_OF_WORK,
-  P.GENDER,
-  P.GIVEN_NAME,
-  P.IMAGE,
-  P.LANGUAGE_SPOKEN,
-  P.MANNER_OF_DEATH,
-  P.NATIVE_LANGUAGE,
-  P.NOTABLE_WORK,
-  P.OCCUPATION,
-  P.PLACE_OF_BIRTH,
-  P.PLACE_OF_DEATH,
-  P.POSITION_HELD,
-  P.RESIDENCE,
-]);
+// const propertiesOfInterest = new Set([
+//   P.AWARD_RECEIVED,
+//   P.CAUSE_OF_DEATH,
+//   P.COUNTRY_OF_CITIZENSHIP,
+//   P.DATE_OF_BIRTH,
+//   P.DATE_OF_DEATH,
+//   P.FAMILY_NAME,
+//   P.FIELD_OF_WORK,
+//   P.GENDER,
+//   P.GIVEN_NAME,
+//   P.IMAGE,
+//   P.LANGUAGE_SPOKEN,
+//   P.MANNER_OF_DEATH,
+//   P.NATIVE_LANGUAGE,
+//   P.NOTABLE_WORK,
+//   P.OCCUPATION,
+//   P.PLACE_OF_BIRTH,
+//   P.PLACE_OF_DEATH,
+//   P.POSITION_HELD,
+//   P.RESIDENCE,
+// ]);
 
 export async function fetchLabelsOfInterest(
   fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 ): Promise<Map<string, string>> {
-  const entityLabelMap = propertiesOfInterest.values().reduce(
-    (a, b) => {
-      a[b] = "";
-      return a;
-    },
-    {} as Record<string, string>,
-  );
+  // const entityLabelMap = propertiesOfInterest.values().reduce(
+  //   (a, b) => {
+  //     a[b] = "";
+  //     return a;
+  //   },
+  //   {} as Record<string, string>,
+  // );
+  const entityLabelMap = {};
 
   const labelRecord = await fetch_entity_labels(entityLabelMap, fetcher);
   return Object.entries(labelRecord).reduce((a, [b, c]) => {
@@ -61,7 +62,6 @@ export async function summarize(
   entity: ItemEntity,
   fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 ): Promise<SummarizedEntity> {
- 
   const subject: ItemEntity = { ...entity };
 
   const entityLabelMap = await fetch_label_dictionary_for_claimed_entities(
@@ -74,9 +74,9 @@ export async function summarize(
     .map((c) =>
       c
         .filter(
-          (q) =>
-            q.mainsnak.snaktype === "value" &&
-            propertiesOfInterest.has(q.mainsnak.property),
+          (q) => q.mainsnak.snaktype === "value",
+          //  &&
+          //   propertiesOfInterest.has(q.mainsnak.property),
         )
         .map((d) => d.mainsnak),
     )
@@ -108,11 +108,15 @@ function byDataType(a: Snak, b: Snak): number {
     : 0;
 }
 
-async function fetch_label_dictionary_for_claimed_entities(
+export async function fetch_label_dictionary_for_claimed_entities(
   entity: ItemEntity,
   fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 ): Promise<Record<string, string>> {
-  const claims = entity.claims ?? {};
+  const { claims } = entity;
+
+  if (!claims) {
+    throw new Error("missing claims");
+  }
 
   const subject_snaks = Object.values(claims)
     .map((c) => c.map((d) => d.mainsnak))
@@ -198,7 +202,8 @@ function stringify_snak_value(
     case "wikibase-item": {
       if (datavalue.type === "wikibase-entityid") {
         stringed =
-          labelDictionary[datavalue.value.id] ?? datavalue.type.concat("?");
+          labelDictionary[datavalue.value.id] ??
+          datavalue.value.id.concat(" without label");
       } else {
         stringed = datavalue.value;
       }

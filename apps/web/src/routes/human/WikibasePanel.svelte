@@ -165,7 +165,8 @@
     <div class="claims-box">
       {#each Object.entries(summary.claims ?? {}) as [wbid, property_value] (wbid)}
         <WikidataAnchor {wbid} text={dictionary[wbid]}></WikidataAnchor>
-        <div>{property_value}</div>
+
+        <pre>{JSON.stringify(property_value, undefined, 2)}</pre>
       {/each}
     </div>
   {/await}
