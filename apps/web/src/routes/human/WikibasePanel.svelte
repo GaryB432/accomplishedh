@@ -4,30 +4,17 @@
   import Awards from "$lib/components/wikidata/Awards.svelte";
   import Lifespan from "$lib/components/wikidata/Lifespan.svelte";
   import Works from "$lib/components/wikidata/NotableWorks.svelte";
-  import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
 
-  import type {
-    ItemEntity,
-    SummarizedEntity,
-  } from "@accomplishedh/wikibase/types";
+  import type { SummarizedEntity } from "@accomplishedh/wikibase/types";
   import Aliases from "./wikibase-entity/Aliases.svelte";
   import SiteLinks from "./wikibase-entity/SiteLinks.svelte";
 
-  import { fetch_entity_labels } from "@accomplishedh/wikibase/public/wb";
+  type Props = {
+    entity: SummarizedEntity;
+    labels: Record<string, string>;
+  };
 
-  type Props = { entity: ItemEntity; summary: SummarizedEntity };
-
-  let { entity, summary }: Props = $props();
-
-  let summarized_entity = $derived(summary);
-
-  // async function fetch_entity_labels(
-  //   id: ItemEntity,
-  // ): Promise<Record<string, string>> {
-  //   return {};
-  // }
-
-  // let doSummarize = $derived(summarize(entity, globalThis.fetch));
+  let { entity, labels }: Props = $props();
 </script>
 
 <article>
@@ -150,26 +137,25 @@
   </div>
 
   <HorizontalPanel>
-    <Lifespan entity={summarized_entity}></Lifespan>
-    <Awards entity={summarized_entity}></Awards>
-    <Works entity={summarized_entity}></Works>
+    <Lifespan {entity}></Lifespan>
+    <Awards {entity}></Awards>
+    <Works {entity}></Works>
   </HorizontalPanel>
 
-  <Aliases entity={summarized_entity}></Aliases>
+  <Aliases {entity}></Aliases>
 
-  <SiteLinks entity={summarized_entity}></SiteLinks>
+  <SiteLinks {entity}></SiteLinks>
 
-  {#await fetch_entity_labels(summary.claims ?? {}, globalThis.fetch)}
-    props...
-  {:then dictionary}
-    <div class="claims-box">
-      {#each Object.entries(summary.claims ?? {}) as [wbid, property_value] (wbid)}
-        <WikidataAnchor {wbid} text={dictionary[wbid]}></WikidataAnchor>
-
-        <pre>{JSON.stringify(property_value, undefined, 2)}</pre>
-      {/each}
-    </div>
-  {/await}
+  <div class="claims-box">
+    {#each Object.keys(entity.summary.claims) as ke}
+      <div>
+        <WikidataAnchor wbid={ke} text={labels[ke]}></WikidataAnchor>
+      </div>
+      <div>
+        {entity.summary.claims[ke].join(", ")}
+      </div>
+    {/each}
+  </div>
 </article>
 
 <style>
