@@ -4,7 +4,7 @@ export type Claim = {
   mainsnak: Snak;
   qualifiers?: unknown;
   "qualifiers-order"?: string[];
-  rank: string;
+  rank?: string;
   references?: unknown;
   type: "statement";
 };

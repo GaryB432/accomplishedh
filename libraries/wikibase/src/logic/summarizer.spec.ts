@@ -1,53 +1,64 @@
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 
+import { fieldClaims, lifeDateClaims } from "../mocks/claims";
+import type { ItemEntity } from "../types";
 import { summarize } from "./summarizer";
-import { fieldClaims } from "../mocks/claims";
-
-vi.mock("../data/api");
-
-function fetcherOfMen(input: RequestInfo | URL, init?: RequestInit) {
-  const entityData = {
-    Q10001: {
-      id: "Q10001",
-      labels: { en: { value: "ENTITY 10001" } },
-      type: "item",
-    },
-    Q10002: {
-      id: "Q10002",
-      type: "item",
-    },
-  };
-  return Promise.resolve(
-    new Response(JSON.stringify(entityData), {
-      headers: { "Content-Type": "application/json" },
-      status: 200,
-    }),
-  );
-}
 
 describe("Summarizer", () => {
   test("summarize", async () => {
-    // mockedApi.fetchEntities.mockResolvedValue(entityData);
     const subject = await summarize(
       {
         claims: {
           ...fieldClaims,
+          ...lifeDateClaims,
         },
-        id: "",
+        id: "UNUSED",
         type: "item",
       },
-      fetcherOfMen,
+      (input) =>
+        new Promise((succeed) => {
+          if (typeof input === "string") {
+            const m = new URL(input);
+            const ids = new Set(m.searchParams.get("ids")?.split("|"));
+
+            succeed(
+              new Response(
+                JSON.stringify({
+                  success: 1,
+                  entities: [...ids]
+                    .map<ItemEntity>((id) => {
+                      return {
+                        id,
+                        labels: { en: { value: `ENTITY ${id}` } },
+                        type: "item",
+                      };
+                    })
+                    .reduce(
+                      (a, entity) => {
+                        a[entity.id] = entity;
+                        return a;
+                      },
+                      {} as Record<string, ItemEntity>,
+                    ),
+                }),
+              ),
+            );
+          }
+        }),
     );
     expect(Object.keys(subject.claims!)).toContain("P101");
     expect(subject.summary).toEqual({
       claims: {
         P101: [
-          "wikibase-entityid?",
-          "wikibase-entityid?",
-          "wikibase-entityid?",
-          "wikibase-entityid?",
+          "ENTITY Q10001",
+          "ENTITY Q10002",
+          "ENTITY Q10004",
+          "ENTITY Q10003",
         ],
+        P569: ["1879-03-14T00:00:00Z"],
+        P570: ["1955-04-18T00:00:00Z"],
       },
+
       fun: true,
     });
   });
