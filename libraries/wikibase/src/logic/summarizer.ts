@@ -70,14 +70,16 @@ export async function summarize(
   );
   const dictionary = entityLabelMap ?? {};
 
+  // console.log(dictionary);
+
   const subject_snaks = Object.values(subject.claims ?? {})
     .map((c) =>
       c
-        .filter(
-          (q) => q.mainsnak.snaktype === "value",
-          //  &&
-          //   propertiesOfInterest.has(q.mainsnak.property),
-        )
+        // .filter(
+        //   (q) => q.mainsnak.snaktype === "value",
+        //   //  &&
+        //   //   propertiesOfInterest.has(q.mainsnak.property),
+        // )
         .map((d) => d.mainsnak),
     )
     .flat()
@@ -119,10 +121,15 @@ export async function fetch_label_dictionary_for_claimed_entities(
   }
 
   const subject_snaks = Object.values(claims)
-    .map((c) => c.map((d) => d.mainsnak))
+    .map((c) => c.map<Snak>((d) => d.mainsnak))
     .flat()
     .filter(hasSupportedDataType)
     .filter((f) => f.snaktype === "value");
+
+  if (subject_snaks.some((snak) => !snak.property.startsWith("P"))) {
+    console.error(JSON.stringify(claims, undefined, 2));
+    throw new Error("only properties");
+  }
 
   const wikibase_entity_snaks = subject_snaks.filter(
     (s) => s.datavalue?.type === "wikibase-entityid",
