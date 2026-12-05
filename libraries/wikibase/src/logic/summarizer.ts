@@ -42,20 +42,15 @@ const datatype_info_map = new Map([
 export async function fetchLabelsOfInterest(
   fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 ): Promise<Map<string, string>> {
-  // const entityLabelMap = propertiesOfInterest.values().reduce(
-  //   (a, b) => {
-  //     a[b] = "";
-  //     return a;
-  //   },
-  //   {} as Record<string, string>,
-  // );
-  const entityLabelMap = {};
+  // const entityLabelMap = {};
 
-  const labelRecord = await fetch_entity_labels(entityLabelMap, fetcher);
-  return Object.entries(labelRecord).reduce((a, [b, c]) => {
-    a.set(b, c);
-    return a;
-  }, new Map());
+  // const labelRecord = await fetch_entity_labels(entityLabelMap, fetcher);
+  // return Object.entries(labelRecord).reduce((a, [b, c]) => {
+  //   a.set(b, c);
+  //   return a;
+  // }, new Map());
+  console.log("you are getting an empty map for now");
+  return new Map();
 }
 
 export async function summarize(
@@ -85,21 +80,21 @@ export async function summarize(
     .flat()
     .sort(byDataType);
 
-  const property_dictionary_2b = subject_snaks.reduce(
-    (a, b) => {
-      let p = a[b.property];
-      if (!p) {
-        p = [];
-        a[b.property] = p;
+  const property_dictionary = subject_snaks.reduce(
+    (a, snak) => {
+      let propStrings = a[snak.property];
+      if (!propStrings) {
+        propStrings = [];
+        a[snak.property] = propStrings;
       }
-      const v = stringify_snak_value(b, dictionary);
-      p.push(v);
+      const v = stringify_snak_value(snak, dictionary);
+      propStrings.push(v);
       return a;
     },
     {} as Record<string, string[]>,
   );
 
-  const claims = property_dictionary_2b;
+  const claims = property_dictionary;
 
   return { ...subject, summary: { claims, fun: true } };
 }
@@ -110,7 +105,7 @@ function byDataType(a: Snak, b: Snak): number {
     : 0;
 }
 
-export async function fetch_label_dictionary_for_claimed_entities(
+async function fetch_label_dictionary_for_claimed_entities(
   entity: ItemEntity,
   fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 ): Promise<Record<string, string>> {
