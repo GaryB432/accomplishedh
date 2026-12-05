@@ -73,6 +73,7 @@ type UrlSnak = StringSnak & {
   datatype: "url";
 };
 type ValueTypeSnak = {
+  hash?: string;
   property: string;
   snaktype: "value";
 };

@@ -5,10 +5,10 @@
   import ToggleButton from "$lib/components/ToggleButton.svelte";
   import SimpleClaimsPanel from "$lib/components/PersonSimpleClaims.svelte";
 
-  import type { ItemEntity } from "@accomplishedh/wikibase/types";
+  import type { Entities, ItemEntity } from "@accomplishedh/wikibase";
 
   import { firstAndOnly } from "@accomplishedh/shared";
-  import { fetchEntities } from "@accomplishedh/wikibase/public/wb";
+  // import { fetchEntities } from "@accomplishedh/wikibase/public/wb";
 
   import type { PageProps } from "./$types";
 
@@ -29,21 +29,31 @@
 
   let selectedQid = $state<string>();
 
-  let selectedSubject = $derived.by<Promise<ItemEntity | undefined>>(() => {
-    if (selectedQid) {
-      return fetchEntities(
-        [selectedQid],
-        ["claims", "labels"],
-        globalThis.fetch,
-      ).then((fetchedPersons) => {
-        const subject = firstAndOnly(fetchedPersons);
-        if (subject?.type === "item") {
-          return subject;
-        }
-      });
-    }
-    return Promise.resolve(undefined);
-  });
+  async function fetchEntities(
+    _ent: unknown,
+    _props: unknown,
+    _fetcher: unknown,
+  ): Promise<Entities> {
+    return await Promise.resolve({});
+  }
+
+  let selectedSubject = $derived.by<Promise<ItemEntity | undefined>>(
+    async () => {
+      if (selectedQid) {
+        return fetchEntities(
+          [selectedQid],
+          ["claims", "labels"],
+          globalThis.fetch,
+        ).then((fetchedPersons) => {
+          const subject = firstAndOnly(fetchedPersons);
+          if (subject?.type === "item") {
+            return subject;
+          }
+        });
+      }
+      return Promise.resolve(undefined);
+    },
+  );
 
   let main = $derived(shell?.closest("main"));
   let appShell = $derived(main?.closest(".app-shell"));

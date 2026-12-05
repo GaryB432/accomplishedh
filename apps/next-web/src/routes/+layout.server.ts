@@ -1,9 +1,9 @@
-import type { AccomplishedHuman } from "@accomplishedh/shared";
-import type { Entities, ItemId } from "@accomplishedh/wikibase/types";
+import { sleep, type AccomplishedHuman } from "@accomplishedh/shared";
+import type { Entities, ItemId } from "@accomplishedh/wikibase";
 
 import { toAccomplishedH } from "$lib/wikibase/utils";
 import featuredJsonData from "$lib/data/featured.json";
-import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
+// import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
 
 import type { LayoutServerLoad } from "./$types";
 
@@ -32,26 +32,27 @@ async function grabDayFeatureds(
   date: string,
   fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 ): Promise<AccomplishedHuman[]> {
+  await sleep(20);
   const on = date.slice(0, 10);
 
-  const featureds: FlatFeaturedInfo[] = featuredJson
+  const _featureds: FlatFeaturedInfo[] = featuredJson
     .filter(([entity, stamp]) => entity && stamp === on)
     .map<FlatFeaturedInfo>(([entity, on]) => {
       return { entity, on };
     });
 
-  let featuredEntities: Entities = {};
-  if (featureds.length > 0) {
-    try {
-      const jj = new Fetcher(fetcher);
-      featuredEntities = await jj.fetchEntities(
-        featureds.map<string>((f) => f.entity),
-        ["labels", "descriptions", "claims"],
-      );
-    } catch (e) {
-      console.error("Failed to fetch featured entities in layout:", e);
-    }
-  }
+  const featuredEntities: Entities = {};
+  // if (featureds.length > 0) {
+  //   try {
+  //     const jj = new Fetcher(fetcher);
+  //     featuredEntities = await jj.fetchEntities(
+  //       featureds.map<string>((f) => f.entity),
+  //       ["labels", "descriptions", "claims"],
+  //     );
+  //   } catch (e) {
+  //     console.error("Failed to fetch featured entities in layout:", e);
+  //   }
+  // }
 
   const humans: AccomplishedHuman[] = Object.values(featuredEntities)
     .filter((h) => h.type === "item")

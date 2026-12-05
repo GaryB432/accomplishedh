@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { SummarizedEntity } from "@accomplishedh/wikibase/types";
-  type Props = { entity: SummarizedEntity };
+  import type { ItemEntity } from "@accomplishedh/wikibase";
+  type Props = { entity: ItemEntity };
   let { entity }: Props = $props();
 </script>
 

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { Entities, ItemEntity } from "@accomplishedh/wikibase/types";
+  import type { Entities, ItemEntity } from "@accomplishedh/wikibase";
 
-  import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
-  import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase/types";
+  // import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
+  import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase";
 
   import { onMount } from "svelte";
 
@@ -14,7 +14,7 @@
 
   let fieldClaims = $derived(subjectClaims[p.FIELD_OF_WORK] ?? []);
 
-  const fowValues = $derived(
+  const _fowValues = $derived(
     fieldClaims
       .map((s) => s.mainsnak.datavalue)
       .filter((v) => v?.type === "wikibase-entityid"),
@@ -23,14 +23,16 @@
   let labels = $state<Promise<Entities>>();
 
   onMount(() => {
-    const fetcher = new Fetcher(globalThis.fetch);
-    labels =
-      fowValues.length > 0
-        ? fetcher.fetchEntities(
-            fowValues.map((v) => v.value.id),
-            ["labels"],
-          )
-        : Promise.resolve({});
+    console.log("mounting fow svelte");
+    labels = Promise.resolve({ P180: { id: "P180", type: "item" } });
+    // const fetcher = new Fetcher(globalThis.fetch);
+    // labels =
+    //   fowValues.length > 0
+    //     ? fetcher.fetchEntities(
+    //         fowValues.map((v) => v.value.id),
+    //         ["labels"],
+    //       )
+    //     : Promise.resolve({});
   });
 </script>
 

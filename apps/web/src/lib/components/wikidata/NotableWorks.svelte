@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { SummarizedEntity } from "@accomplishedh/wikibase/types";
+  import type { ItemEntity } from "@accomplishedh/wikibase";
 
   interface Props {
-    entity: SummarizedEntity;
+    entity: ItemEntity;
   }
   let { entity }: Props = $props();
 </script>
@@ -11,7 +11,13 @@
 
 <article>
   <div>entity</div>
-  <div>{Object.keys(entity.summary.claims)}</div>
+  <div>
+    <!--     
+    {Object.keys(entity.summary.claims)}
+   -->
+
+    claim keys!
+  </div>
 </article>
 
 <style>
