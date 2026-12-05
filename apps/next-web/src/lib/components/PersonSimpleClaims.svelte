@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Claims, SummarizedEntity } from "@accomplishedh/wikibase/types";
+  import type { Claims, SummarizedEntity } from "@accomplishedh/wikibase";
 
   import { browser } from "$app/environment";
   import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
