@@ -43,7 +43,15 @@ export type ItemEntity = {
 };
 
 export type PropertyEntity = {
-  datatype: "commonsMedia" | "wikibase-item" | "time";
+  datatype:
+    | "commonsMedia"
+    | "globe-coordinate"
+    | "monolingualtext"
+    | "quantity"
+    | "string"
+    | "time"
+    | "url"
+    | "wikibase-item";
   labels?: LanguageDictionary;
   id: string;
   type: "property";
