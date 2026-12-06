@@ -1,14 +1,13 @@
+import type { Claims, ItemEntity, SummarizedEntity } from "../types";
 import type { Snak } from "../types/snaks";
-import type { ItemEntity, SummarizedEntity } from "../types";
 
+import { serialize } from "../data/globe-coordinate-value";
 import { isoFrom } from "../data/timevalue";
 import { fetch_entity_labels } from "../public/wb";
-import { serialize } from "../data/globe-coordinate-value";
-import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants";
-import { sleep } from "@accomplishedh/shared";
 
-const datatype_info_map = new Map([
+const datatype_info_map = new Map<string, boolean>([
   ["commonsMedia", true],
+  ["external-id", true],
   ["globe-coordinate", true],
   ["monolingualtext", true],
   ["quantity", true],
@@ -40,44 +39,27 @@ const datatype_info_map = new Map([
 //   P.RESIDENCE,
 // ]);
 
-export async function fetchLabelsOfInterest(
-  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
-): Promise<Map<string, string>> {
-  // const entityLabelMap = {};
-
-  // const labelRecord = await fetch_entity_labels(entityLabelMap, fetcher);
-  // return Object.entries(labelRecord).reduce((a, [b, c]) => {
-  //   a.set(b, c);
-  //   return a;
-  // }, new Map());
-  console.log("you are getting an empty map for now");
-
-  await sleep(2);
-  return new Map();
-}
-
 export async function summarize(
   entity: ItemEntity,
   fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 ): Promise<SummarizedEntity> {
   const subject: ItemEntity = { ...entity };
 
-  const entityLabelMap = await fetch_label_dictionary_for_claimed_entities(
-    subject,
-    fetcher,
-  );
+  if (!subject.claims) {
+    throw new Error("missing claims");
+  }
+
+  const entityLabelMap = await fetch_label_dictionary(subject.claims, fetcher);
   const dictionary = entityLabelMap ?? {};
 
-  // console.log(dictionary);
-
   const subject_snaks = Object.values(subject.claims ?? {})
-    .map((c) =>
-      c
-        // .filter(
-        //   (q) => q.mainsnak.snaktype === "value",
-        //   //  &&
-        //   //   propertiesOfInterest.has(q.mainsnak.property),
-        // )
+    .map((subjectClaimsArray) =>
+      subjectClaimsArray
+        .filter(
+          (q) => q.mainsnak.snaktype === "value",
+          //  &&
+          //   propertiesOfInterest.has(q.mainsnak.property),
+        )
         .map((d) => d.mainsnak),
     )
     .flat()
@@ -108,42 +90,37 @@ function byDataType(a: Snak, b: Snak): number {
     : 0;
 }
 
-async function fetch_label_dictionary_for_claimed_entities(
-  entity: ItemEntity,
+async function fetch_label_dictionary(
+  claims: Claims,
   fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
 ): Promise<Record<string, string>> {
-  const { claims } = entity;
-
-  if (!claims) {
-    throw new Error("missing claims");
-  }
-
-  const subject_snaks = Object.values(claims)
+  const givenSnaks = Object.values(claims)
     .map((c) => c.map<Snak>((d) => d.mainsnak))
-    .flat()
-    .filter(hasSupportedDataType)
-    .filter((f) => f.snaktype === "value");
+    .flat();
 
-  if (subject_snaks.some((snak) => !snak.property.startsWith("P"))) {
-    console.error(JSON.stringify(claims, undefined, 2));
-    throw new Error("only properties");
-  }
-
-  const wikibase_entity_snaks = subject_snaks.filter(
-    (s) => s.datavalue?.type === "wikibase-entityid",
+  const wikibase_entity_snaks = givenSnaks.filter((s) =>
+    datatype_info_map.has(s.datatype),
   );
 
   const snaks_of_interest = wikibase_entity_snaks;
 
   const claimed_entities_qids = snaks_of_interest
-    .map(snakkedEntityId)
+    .map<string | undefined>(snakkedEntityId)
     .filter((qid) => qid !== void 0);
 
-  return fetch_entity_labels(record_from(claimed_entities_qids), fetcher);
-}
+  const skippedProperties = new Set(
+    givenSnaks.map((s) => s.property),
+  ).difference(new Set(snaks_of_interest.map((s) => s.property)));
 
-function hasSupportedDataType(snak: Snak): boolean {
-  return datatype_info_map.has(snak.datatype);
+  if (skippedProperties.size > 0) {
+    const lmn = [...skippedProperties].join(", ");
+    console.log(
+      JSON.stringify({ givenSnaks, snaks_of_interest }, undefined, 2),
+    );
+    console.warn(`some were skipped ${lmn}`);
+  }
+
+  return fetch_entity_labels(record_from(claimed_entities_qids), fetcher);
 }
 
 function record_from(keys: string[]): Record<string, unknown> {

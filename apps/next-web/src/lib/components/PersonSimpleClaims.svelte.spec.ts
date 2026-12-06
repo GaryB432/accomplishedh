@@ -4,8 +4,6 @@ import { render } from "vitest-browser-svelte";
 
 import type { Claims } from "@accomplishedh/wikibase";
 
-import { fetchLabelsOfInterest } from "@accomplishedh/wikibase/logic/summarizer";
-
 import SimpleClaims from "./PersonSimpleClaims.svelte";
 
 describe("PersonSimpleClaims.svelte", () => {
