@@ -139,6 +139,15 @@ function snakkedEntityId(snak: Snak): string | undefined {
   return undefined;
 }
 
+function longDateDuplicated(date: Date | undefined): string {
+  return Intl.DateTimeFormat("en-US", {
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+    year: "numeric",
+  }).format(date);
+}
+
 function stringify_snak_value(
   snak: Snak,
   labelDictionary: Record<string, string>,
@@ -173,7 +182,10 @@ function stringify_snak_value(
       break;
     }
     case "time": {
-      stringed = datavalue.type === "time" ? isoFrom(datavalue) : "?";
+      stringed =
+        datavalue.type === "time"
+          ? longDateDuplicated(new Date(isoFrom(datavalue)))
+          : "?";
       break;
     }
     case "url": {
