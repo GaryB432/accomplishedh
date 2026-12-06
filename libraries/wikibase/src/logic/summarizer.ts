@@ -5,7 +5,7 @@ import { serialize } from "../data/globe-coordinate-value";
 import { isoFrom } from "../data/timevalue";
 import { fetch_entity_labels } from "../public/wb";
 
-const datatype_info_map = new Map<string, boolean>([
+const datatype_info_map = new Map([
   ["commonsMedia", true],
   ["external-id", true],
   ["globe-coordinate", true],
@@ -41,7 +41,7 @@ const datatype_info_map = new Map<string, boolean>([
 
 export async function summarize(
   entity: ItemEntity,
-  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
+  fetcher: typeof globalThis.fetch,
 ): Promise<SummarizedEntity> {
   const subject: ItemEntity = { ...entity };
 

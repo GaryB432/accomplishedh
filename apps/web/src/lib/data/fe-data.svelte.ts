@@ -45,9 +45,7 @@ export class FeDataSvc {
   }
 
   public static async create(
-    fetch: (
-      input: globalThis.Request | string | URL,
-    ) => Promise<globalThis.Response>,
+    fetch: typeof globalThis.fetch,
     logger: Logger = new Logger(),
     rootDir = "/data",
   ): Promise<FeDataSvc> {

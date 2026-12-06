@@ -96,16 +96,3 @@ function createEntityResponse(ids: string[] | Set<string>): WikibaseResponse {
     success: 1,
   };
 }
-
-const humanSnak: Snak = {
-  datatype: "wikibase-item",
-  datavalue: {
-    type: "wikibase-entityid",
-    value: {
-      "entity-type": "item",
-      id: "Q5",
-    },
-  },
-  property: P.INSTANCE_OF,
-  snaktype: "value",
-};

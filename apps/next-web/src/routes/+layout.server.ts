@@ -30,7 +30,7 @@ export const load = (async (ctx) => {
 async function grabDayFeatureds(
   featuredJson: FeaturedDTO[],
   date: string,
-  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
+  fetcher: typeof globalThis.fetch,
 ): Promise<AccomplishedHuman[]> {
   const on = date.slice(0, 10);
 
