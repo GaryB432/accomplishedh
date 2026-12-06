@@ -1,5 +1,7 @@
 <script lang="ts">
   import {
+    firstClaimDate,
+    firstClaimString,
     WIKIDATA_PERSON_PROPERTIES as P,
     type SummarizedEntity,
   } from "@accomplishedh/wikibase";
@@ -7,21 +9,22 @@
   type Props = { entity: SummarizedEntity };
   let { entity }: Props = $props();
   let { summary } = $derived(entity);
+  let { claims } = $derived(summary);
 
-  let dob = $derived(new Date(summary.claims[P.DATE_OF_BIRTH]![0]));
-  let pob = $derived(summary.claims[P.PLACE_OF_BIRTH]!);
-  let dod = $derived(new Date(summary.claims[P.DATE_OF_DEATH]![0]));
-  let pod = $derived(summary.claims[P.PLACE_OF_DEATH]!);
-  let cod = $derived(summary.claims[P.CAUSE_OF_DEATH]!);
-  let mod = $derived(summary.claims[P.MANNER_OF_DEATH]!);
+  let dob = $derived(firstClaimDate(P.DATE_OF_BIRTH, claims));
+  let pob = $derived(firstClaimString(P.PLACE_OF_BIRTH, claims));
+  let dod = $derived(firstClaimDate(P.DATE_OF_DEATH, claims));
+  let pod = $derived(firstClaimString(P.PLACE_OF_DEATH, claims));
+  let cod = $derived(firstClaimString(P.CAUSE_OF_DEATH, claims));
+  let mod = $derived(firstClaimString(P.MANNER_OF_DEATH, claims));
 
   let detailsod = $derived.by(() => {
-    return [longDate(dod), pod, cod, mod]
-      .filter((n) => n !== void 0)
-      .join(", ");
+    return dod
+      ? [longDate(dod), pod, cod, mod].filter((n) => n !== void 0).join(", ")
+      : "Unavailable";
   });
 
-  function longDate(date: Date): string {
+  function longDate(date: Date | undefined): string {
     return Intl.DateTimeFormat("en-US", {
       day: "numeric",
       month: "long",
@@ -36,7 +39,7 @@
   <h1>Born</h1>
   <div class="det">
     <div>
-      <span class="dob">{longDate(dob)}</span>,
+      <span class="dob">{longDate(dob)}</span>
       <span class="pob">{pob}</span>
     </div>
   </div>

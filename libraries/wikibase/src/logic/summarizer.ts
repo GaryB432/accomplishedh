@@ -72,8 +72,7 @@ export async function summarize(
         propStrings = [];
         a[snak.property] = propStrings;
       }
-      const v = stringify_snak_value(snak, dictionary);
-      propStrings.push(v);
+      propStrings.push(stringify_snak_value(snak, dictionary));
       return a;
     },
     {} as Record<string, string[]>,

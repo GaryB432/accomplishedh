@@ -62,3 +62,22 @@ export function extractValue(typedValue: { value: string }): string {
   }
   return popped;
 }
+
+export function firstClaimString(
+  p: string,
+  claims: Record<string, string[]>,
+): string | undefined {
+  const ps = claims[p] ?? [];
+  if (ps.length > 1) {
+    throw new Error("only one expectred");
+  }
+  return ps.at(0);
+}
+
+export function firstClaimDate(
+  p: string,
+  claims: Record<string, string[]>,
+): Date | undefined {
+  const ds = firstClaimString(p, claims);
+  return ds ? new Date(ds) : undefined;
+}
