@@ -1,7 +1,7 @@
-import { USER_AGENT, type Entities, type EntityId } from "../types";
 import type { WikibaseResponse } from "../types/responses";
 
 import { entities_get_url, type EntityPropertyName } from "./urls";
+import { USER_AGENT, type Entities, type EntityId } from "../types";
 
 export class Fetcher {
   private readonly fetcher: (

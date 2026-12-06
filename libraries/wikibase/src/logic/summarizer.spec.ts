@@ -1,8 +1,9 @@
 import { describe, expect, test } from "vitest";
 
-import { fieldClaims, lifeDateClaims } from "../mocks/claims";
 import type { ItemEntity } from "../types";
+
 import { summarize } from "./summarizer";
+import { fieldClaims, lifeDateClaims } from "../mocks/claims";
 
 describe("Summarizer", () => {
   test("summarize", async () => {
@@ -24,7 +25,6 @@ describe("Summarizer", () => {
             succeed(
               new Response(
                 JSON.stringify({
-                  success: 1,
                   entities: [...ids]
                     .map<ItemEntity>((id) => {
                       return {
@@ -40,6 +40,7 @@ describe("Summarizer", () => {
                       },
                       {} as Record<string, ItemEntity>,
                     ),
+                  success: 1,
                 }),
               ),
             );

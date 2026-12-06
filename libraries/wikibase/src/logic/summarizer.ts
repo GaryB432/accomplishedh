@@ -5,6 +5,7 @@ import { isoFrom } from "../data/timevalue";
 import { fetch_entity_labels } from "../public/wb";
 import { serialize } from "../data/globe-coordinate-value";
 import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants";
+import { sleep } from "@accomplishedh/shared";
 
 const datatype_info_map = new Map([
   ["commonsMedia", true],
@@ -50,6 +51,8 @@ export async function fetchLabelsOfInterest(
   //   return a;
   // }, new Map());
   console.log("you are getting an empty map for now");
+
+  await sleep(2);
   return new Map();
 }
 

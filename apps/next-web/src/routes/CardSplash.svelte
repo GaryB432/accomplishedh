@@ -3,8 +3,8 @@
   import { resolve } from "$app/paths";
   import Headshot from "$lib/components/Headshot.svelte";
 
-  import type { AccomplishedHuman } from "@accomplishedh/shared";
   import type { ItemEntity } from "@accomplishedh/wikibase";
+  import type { AccomplishedHuman } from "@accomplishedh/shared";
 
   import { fromDictionary } from "$lib/wikibase/utils";
 
