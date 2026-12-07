@@ -69,7 +69,7 @@ export function firstClaimString(
 ): string | undefined {
   const ps = claims[p] ?? [];
   if (ps.length > 1) {
-    throw new Error("only one expectred");
+    console.warn("Excess", JSON.stringify(ps));
   }
   return ps.at(0);
 }
