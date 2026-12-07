@@ -1,6 +1,6 @@
-import type { EuroHuman, Portrait } from "@accomplishedh/shared";
-
 import { describe, expect, test } from "vitest";
+
+import type { EuroHuman, Portrait } from "@accomplishedh/shared";
 
 import { featuredCommand, fillout } from "./next/featured.command.js";
 
