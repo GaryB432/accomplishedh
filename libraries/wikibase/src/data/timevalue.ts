@@ -4,7 +4,7 @@ type PrecisionTime = {
 };
 
 export function isoFrom(datavalue: { value: PrecisionTime }): string {
-  const { time, precision } = datavalue.value;
+  const { precision, time } = datavalue.value;
 
   regularExpressionGate(time);
 
@@ -17,7 +17,7 @@ export function isoFrom(datavalue: { value: PrecisionTime }): string {
 }
 
 export function longDateFrom(datavalue: { value: PrecisionTime }): string {
-  const { time, precision } = datavalue.value;
+  const { precision, time } = datavalue.value;
 
   regularExpressionGate(time);
 
@@ -38,8 +38,8 @@ export function longDateFrom(datavalue: { value: PrecisionTime }): string {
   const d = precision < 11 ? 1 : Number(dparts.at(2));
 
   return Intl.DateTimeFormat("en-us", {
-    month: "long",
     day: precision > 10 ? "numeric" : undefined,
+    month: "long",
     timeZone: "UTC",
     year: "numeric",
   }).format(new Date(y, m - 1, d));

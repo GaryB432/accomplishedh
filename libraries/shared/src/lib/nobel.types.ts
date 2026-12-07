@@ -1,31 +1,31 @@
 export interface Affiliation {
   city: string;
-  country: string;
   name: string;
+  country: string;
 }
 
 export interface Laureate {
-  born: string;
-  bornCity?: string;
-  bornCountry: string;
-  bornCountryCode: string;
-  died: string;
-  diedCity?: string;
-  diedCountry?: string;
-  diedCountryCode?: string;
-  firstname: string;
-  gender: "female" | "male" | "org";
   id: string;
+  born: string;
+  died: string;
   prizes: Prize[];
   surname: string;
+  bornCity?: string;
+  diedCity?: string;
+  firstname: string;
+  bornCountry: string;
+  diedCountry?: string;
+  bornCountryCode: string;
+  diedCountryCode?: string;
+  gender: "female" | "male" | "org";
 }
 
 export interface Prize {
-  affiliations: Affiliation[];
-  category: string;
-  motivation: string;
-  portrait: "tbd";
-  share: string;
   url?: string;
   year: string;
+  share: string;
+  portrait: "tbd";
+  category: string;
+  motivation: string;
+  affiliations: Affiliation[];
 }

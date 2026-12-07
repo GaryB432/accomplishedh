@@ -1,5 +1,6 @@
 import type { EuroHuman } from "@accomplishedh/shared";
 
+import { environment } from "@environments/environment";
 import {
   addAnalytics,
   birthdayTitle,
@@ -9,7 +10,6 @@ import {
   socialUrls,
   Tipper,
 } from "@accomplishedh/web-ui";
-import { environment } from "@environments/environment";
 
 import { getFeatureds } from "./featured";
 import "./styles/popup.scss";

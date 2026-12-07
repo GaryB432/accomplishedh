@@ -1,8 +1,8 @@
 // https://www.lihaoyi.com/post/BuildyourownCommandLinewithANSIescapecodes.html
 
 interface OpenClose {
-  close: string;
   open: string;
+  close: string;
 }
 
 const white = {

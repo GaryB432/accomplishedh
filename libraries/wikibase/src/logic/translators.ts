@@ -1,7 +1,7 @@
 import type { ItemEntity, LanguageDictionary } from "../types.js";
 
-import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
 import { isoFrom } from "../data/timevalue.js";
+import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
 
 export function entityDateOfBirthIso(
   entity: Pick<ItemEntity, "claims">,

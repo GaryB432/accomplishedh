@@ -24,6 +24,7 @@
     "@types/xml": "^1.0.11",
     "@vitest/browser-playwright": "^4.1.2",
     "eslint": "^10.3.0",
+    "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-svelte": "^3.17.1",
     "globals": "^17.6.0",
     "natural": "^8.2.6",

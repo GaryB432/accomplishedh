@@ -1,7 +1,8 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
+import { setTimeout as sleep } from "node:timers/promises";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+
 import { classifier } from "./fows/classifier.mjs";
 
 const WIKIDATA_SPARQL_URL = "https://query.wikidata.org/sparql";
@@ -47,9 +48,9 @@ function compareEntities(a, b) {
 async function main(today) {
   today ??= new Date().toISOString();
   const fowDataset = {
-    schemaVersion,
     generatedAt: today,
     people: {},
+    schemaVersion,
   };
 
   const everybody = JSON.parse(
@@ -100,10 +101,10 @@ async function main(today) {
       .map(toFowEntry)
       .filter((fow) => fow.category !== "Ignore")
       .reduce((a, fow) => {
-        const { id, category, label, human } = fow;
+        const { category, human, id, label } = fow;
 
         a[human] ??= { fows: [] };
-        a[human].fows.push({ id, category, label });
+        a[human].fows.push({ category, id, label });
         return a;
       }, fowDataset.people);
 
@@ -178,7 +179,7 @@ function toFowEntry(row, index, array) {
   const id = fow ?? occupation;
   const label = fowLabel ?? occupationLabel;
 
-  return { id, category: classifier.classify(label), human, label };
+  return { category: classifier.classify(label), human, id, label };
 }
 
 void main();
