@@ -1,6 +1,6 @@
 export interface Region {
-  count: number;
   name: string;
+  count: number;
   wikipediaSegment: string;
 }
 

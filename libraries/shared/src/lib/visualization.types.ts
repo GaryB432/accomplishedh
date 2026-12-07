@@ -1,6 +1,6 @@
 export interface IDataTable {
-  cols: IDataColumn[];
   rows: IDataRow[];
+  cols: IDataColumn[];
 }
 interface IDataColumn {
   id: string;
