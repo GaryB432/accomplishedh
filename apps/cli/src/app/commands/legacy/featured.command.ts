@@ -24,13 +24,6 @@ export function fillout<T>(array: T[], limit: number): T[] {
   return darray.slice(0, limit);
 }
 
-export function portraitedOnly(all: EuroHuman[]): EuroHuman[] {
-  return all.filter(
-    (h) =>
-      h.portrait && "src" in h.portrait.img && h.portrait.img["src"] !== "",
-  );
-}
-
 const dataRoot = normalize(join(import.meta.dirname, "../../../", dataPath));
 
 const featuredsFileName = join(dataRoot, "featured.json");
@@ -40,8 +33,8 @@ export function featuredCommand({ opts, start }: CommandArgs): void {
     throw new Error("start should be ISO");
   }
 
-  if (existsSync(featuredsFileName)) {
-    throw new Error(`featured file already exists.`);
+  if (!opts.dryRun && existsSync(featuredsFileName)) {
+    throw new Error(`featured file: ${featuredsFileName} already exists.`);
   }
   const all = readAll();
   console.log(
@@ -49,7 +42,7 @@ export function featuredCommand({ opts, start }: CommandArgs): void {
     all.length,
   );
 
-  const portraited = shuffle(portraitedOnly(all));
+  const portraited = shuffle(all);
 
   const days = opts.days ?? 1;
   const hperday = opts.perday;
@@ -64,11 +57,11 @@ export function featuredCommand({ opts, start }: CommandArgs): void {
       const stamp = futureDate.slice(0, 10);
       console.log(
         colors.bgBlue(colors.white(stamp.slice(2, 10))),
-        colors.green(human.name),
-        colors.white(human.knownFor),
+        colors.green(human.id),
+        colors.white(human.name),
       );
-      const id = `${stamp}@${human.serial}`;
-      return { human: { id: human.id }, id, stamp };
+      const id = `${stamp}@${human.id}`;
+      return { human, id, stamp };
     },
   );
 
@@ -97,16 +90,9 @@ export function featuredCommand({ opts, start }: CommandArgs): void {
   } else {
     writeFileSync(
       featuredsFileName,
-      JSON.stringify(
-        featured
-          .map((f) => ({
-            ...f,
-            id: createHash("sha256").update(f.id).digest("hex"),
-          }))
-          .sort((a, b) => a.stamp.localeCompare(b.stamp)),
-        undefined,
-        2,
-      ),
+      `[\n${featured
+        .map((f) => `  [ "${f.human.id}", "${f.stamp}" ]`)
+        .join(",\n")}\n]\n`,
     );
   }
 }
