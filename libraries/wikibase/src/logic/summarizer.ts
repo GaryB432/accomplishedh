@@ -1,8 +1,8 @@
 import type { Snak } from "../types/snaks";
+import type { IDataFetcher } from "../data/Fetcher";
 import type { Claims, ItemEntity, SummarizedEntity } from "../types";
 
 import { longDateFrom } from "../data/timevalue";
-import { fetch_entity_labels } from "../public/wb";
 import { serialize } from "../data/globe-coordinate-value";
 
 const datatype_info_map = new Map([
@@ -41,7 +41,7 @@ const datatype_info_map = new Map([
 
 export async function summarize(
   entity: ItemEntity,
-  fetcher: typeof globalThis.fetch,
+  df: IDataFetcher,
 ): Promise<SummarizedEntity> {
   const subject: ItemEntity = { ...entity };
 
@@ -49,7 +49,7 @@ export async function summarize(
     throw new Error("missing claims");
   }
 
-  const entityLabelMap = await fetch_label_dictionary(subject.claims, fetcher);
+  const entityLabelMap = await fetch_label_dictionary(subject.claims, df);
   const dictionary = entityLabelMap ?? {};
 
   const subject_snaks = Object.values(subject.claims ?? {})
@@ -91,7 +91,8 @@ function byDataType(a: Snak, b: Snak): number {
 
 async function fetch_label_dictionary(
   claims: Claims,
-  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
+  // fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
+  df: IDataFetcher,
 ): Promise<Record<string, string>> {
   const givenSnaks = Object.values(claims)
     .map((c) => c.map<Snak>((d) => d.mainsnak))
@@ -119,7 +120,7 @@ async function fetch_label_dictionary(
     console.warn(`some were skipped ${lmn}`);
   }
 
-  return fetch_entity_labels(record_from(claimed_entities_qids), fetcher);
+  return df.fetchLabels(record_from(claimed_entities_qids));
 }
 
 function record_from(keys: string[]): Record<string, unknown> {

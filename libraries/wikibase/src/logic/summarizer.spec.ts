@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { summarize } from "./summarizer";
+import { DataFetcher } from "../data/Fetcher";
 import {
   WIKIDATA_PERSON_PROPERTIES as P,
   type ItemEntity,
@@ -14,6 +15,17 @@ import {
   otherClaims,
   schoolClaims,
 } from "../mocks/claims";
+
+const fakeFetcher = new DataFetcher(
+  (input) =>
+    new Promise((succeed) => {
+      if (typeof input === "string") {
+        const m = new URL(input);
+        const ids = new Set(m.searchParams.get("ids")?.split("|"));
+        succeed(new Response(JSON.stringify(createEntityResponse(ids))));
+      }
+    }),
+);
 
 describe("Summarizer", () => {
   test("summarize", async () => {
@@ -30,14 +42,7 @@ describe("Summarizer", () => {
         id: "UNUSED",
         type: "item",
       },
-      (input) =>
-        new Promise((succeed) => {
-          if (typeof input === "string") {
-            const m = new URL(input);
-            const ids = new Set(m.searchParams.get("ids")?.split("|"));
-            succeed(new Response(JSON.stringify(createEntityResponse(ids))));
-          }
-        }),
+      fakeFetcher,
     );
     expect(Object.keys(subject.claims!)).toContain(P.FIELD_OF_WORK);
     expect(subject.summary).toMatchInlineSnapshot(`
