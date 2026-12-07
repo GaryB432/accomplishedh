@@ -1,20 +1,7 @@
-import type {
-  EntityQid,
-  FowRootCategoryV1,
-} from "@accomplishedh/shared/lib/dto.types.js";
-
 import type { ItemEntity, LanguageDictionary } from "../types.js";
 
-import { isoFrom } from "../data/timevalue.js";
 import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
-
-/** @deprecated */
-const categories: Map<EntityQid, FowRootCategoryV1> = new Map([
-  ["Q36649", "Art"],
-  ["Q8242", "Lit"],
-  ["Q9730", "Music"],
-  ["Q336", "Science"],
-]); // TODO compute by reverse ROOTS
+import { isoFrom } from "../data/timevalue.js";
 
 export function entityDateOfBirthIso(
   entity: Pick<ItemEntity, "claims">,
@@ -54,15 +41,12 @@ export function asQid(value: string): `Q${number}` {
   return value as `Q${number}`;
 }
 
-/** @deprecated */
-export function extractValue(typedValue: { value: string }): string {
-  const popped = typedValue.value.split("/").pop();
-  if (!popped) {
-    throw new Error("no pop");
-  }
-  return popped;
-}
-
+/**
+ * returns the first value from a record of string arrays
+ * @param p the key of the property whose first value is returned
+ * @param claims the record of stinged claims
+ * @returns the first of the key's stringed values
+ */
 export function firstClaimString(
   p: string,
   claims: Record<string, string[]>,
