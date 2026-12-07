@@ -3,7 +3,6 @@ import { describe, expect, test } from "vitest";
 import {
   WIKIDATA_PERSON_PROPERTIES as P,
   type ItemEntity,
-  type Snak,
   type WikibaseResponse,
 } from "../types";
 
