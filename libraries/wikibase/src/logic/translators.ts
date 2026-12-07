@@ -57,3 +57,14 @@ export function firstClaimString(
   }
   return ps.at(0);
 }
+
+export function firstClaimString(
+  p: string,
+  claims: Record<string, string[]>,
+): string | undefined {
+  const ps = claims[p] ?? [];
+  if (ps.length > 1) {
+    console.warn("Excess", JSON.stringify(ps));
+  }
+  return ps.at(0);
+}
