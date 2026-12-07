@@ -5,7 +5,7 @@
   import ToggleButton from "$lib/components/ToggleButton.svelte";
   import SimpleClaimsPanel from "$lib/components/PersonSimpleClaims.svelte";
 
-  import type { ItemEntity } from "@accomplishedh/wikibase/types";
+  import type { ItemEntity } from "@accomplishedh/wikibase";
 
   import { firstAndOnly } from "@accomplishedh/shared";
   import { fetchEntities } from "@accomplishedh/wikibase/public/wb";

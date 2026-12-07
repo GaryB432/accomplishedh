@@ -1,6 +1,6 @@
 import { error } from "@sveltejs/kit";
 
-import type { PropertyEntity } from "@accomplishedh/wikibase/types";
+import type { PropertyEntity } from "@accomplishedh/wikibase";
 
 import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
 

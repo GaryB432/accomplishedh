@@ -2,11 +2,9 @@ import { page } from "vitest/browser";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-svelte";
 
-import type { Claims } from "@accomplishedh/wikibase/types";
+import type { Claims } from "@accomplishedh/wikibase";
 
 import SimpleClaims from "./PersonSimpleClaims.svelte";
-
-import { fetchLabelsOfInterest } from "@accomplishedh/wikibase/logic/summarizer";
 
 describe("PersonSimpleClaims.svelte", () => {
   const labs = new Map();
@@ -63,8 +61,6 @@ describe("PersonSimpleClaims.svelte", () => {
       type: "item",
     },
   };
-
-  // const labs = new Map<string, string>([["a", "ok a"]]);
 
   it("renders claims list", async () => {
     render(SimpleClaims, { claims, labs });
