@@ -1,6 +1,5 @@
 <script lang="ts">
   import {
-    firstClaimDate,
     firstClaimString,
     WIKIDATA_PERSON_PROPERTIES as P,
     type SummarizedEntity,
@@ -11,9 +10,9 @@
   let { summary } = $derived(entity);
   let { claims } = $derived(summary);
 
-  let dob = $derived(firstClaimDate(P.DATE_OF_BIRTH, claims));
+  let dob = $derived(firstClaimString(P.DATE_OF_BIRTH, claims));
   let pob = $derived(firstClaimString(P.PLACE_OF_BIRTH, claims));
-  let dod = $derived(firstClaimDate(P.DATE_OF_DEATH, claims));
+  let dod = $derived(firstClaimString(P.DATE_OF_DEATH, claims));
   let pod = $derived(firstClaimString(P.PLACE_OF_DEATH, claims));
   let cod = $derived(firstClaimString(P.CAUSE_OF_DEATH, claims));
   let mod = $derived(firstClaimString(P.MANNER_OF_DEATH, claims));

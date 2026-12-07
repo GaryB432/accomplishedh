@@ -73,11 +73,3 @@ export function firstClaimString(
   }
   return ps.at(0);
 }
-
-export function firstClaimDate(
-  p: string,
-  claims: Record<string, string[]>,
-): Date | undefined {
-  const ds = firstClaimString(p, claims);
-  return ds ? new Date(ds) : undefined;
-}
