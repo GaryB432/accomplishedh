@@ -1,54 +1,97 @@
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 
+import {
+  WIKIDATA_PERSON_PROPERTIES as P,
+  type ItemEntity,
+  type WikibaseResponse,
+} from "../types";
+
+import {
+  fieldClaims,
+  humanClaims,
+  imageClaims,
+  lifeDateClaims,
+  otherClaims,
+  schoolClaims,
+} from "../mocks/claims";
 import { summarize } from "./summarizer";
-import { fieldClaims } from "../mocks/claims";
-
-vi.mock("../data/api");
-
-function fetcherOfMen(input: RequestInfo | URL, init?: RequestInit) {
-  const entityData = {
-    Q10001: {
-      id: "Q10001",
-      labels: { en: { value: "ENTITY 10001" } },
-      type: "item",
-    },
-    Q10002: {
-      id: "Q10002",
-      type: "item",
-    },
-  };
-  return Promise.resolve(
-    new Response(JSON.stringify(entityData), {
-      headers: { "Content-Type": "application/json" },
-      status: 200,
-    }),
-  );
-}
 
 describe("Summarizer", () => {
   test("summarize", async () => {
-    // mockedApi.fetchEntities.mockResolvedValue(entityData);
     const subject = await summarize(
       {
         claims: {
           ...fieldClaims,
+          ...humanClaims,
+          ...imageClaims,
+          ...lifeDateClaims,
+          ...otherClaims,
+          ...schoolClaims,
         },
-        id: "",
+        id: "UNUSED",
         type: "item",
       },
-      fetcherOfMen,
+      (input) =>
+        new Promise((succeed) => {
+          if (typeof input === "string") {
+            const m = new URL(input);
+            const ids = new Set(m.searchParams.get("ids")?.split("|"));
+            succeed(new Response(JSON.stringify(createEntityResponse(ids))));
+          }
+        }),
     );
-    expect(Object.keys(subject.claims!)).toContain("P101");
-    expect(subject.summary).toEqual({
-      claims: {
-        P101: [
-          "wikibase-entityid?",
-          "wikibase-entityid?",
-          "wikibase-entityid?",
-          "wikibase-entityid?",
-        ],
-      },
-      fun: true,
-    });
+    expect(Object.keys(subject.claims!)).toContain(P.FIELD_OF_WORK);
+    expect(subject.summary).toMatchInlineSnapshot(`
+      {
+        "claims": {
+          "P101": [
+            "ENTITY Q18362",
+          ],
+          "P1280": [
+            "7912035",
+          ],
+          "P18": [
+            "Albert Einstein Head.jpg",
+            "Einstein 1921 by F Schmutzer - restoration.jpg",
+          ],
+          "P31": [
+            "ENTITY Q5",
+          ],
+          "P569": [
+            "March 14, 1879",
+          ],
+          "P570": [
+            "April 18, 1955",
+          ],
+          "P69": [
+            "ENTITY Q11942",
+            "ENTITY Q206702",
+          ],
+        },
+        "fun": true,
+      }
+    `);
   });
 });
+
+function createEntityResponse(ids: string[] | Set<string>): WikibaseResponse {
+  const entityMap = [...ids]
+    .map<ItemEntity>((id) => {
+      return {
+        id,
+        labels: { en: { value: `ENTITY ${id}` } },
+        type: "item",
+      };
+    })
+    .reduce(
+      (a, entity) => {
+        a[entity.id] = entity;
+        return a;
+      },
+      {} as Record<string, ItemEntity>,
+    );
+  return {
+    entities: entityMap,
+    success: 1,
+  };
+}

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { ItemEntity } from "@accomplishedh/wikibase/types";
+  import type { ItemEntity } from "@accomplishedh/wikibase";
 
-  import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase/types";
+  import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase";
 
   let { subject }: { subject: ItemEntity } = $props();
 

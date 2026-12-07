@@ -2,12 +2,14 @@
   import {
     WIKIDATA_PERSON_PROPERTIES as P,
     type SummarizedEntity,
-  } from "@accomplishedh/wikibase/types";
+  } from "@accomplishedh/wikibase";
 
   type Props = { entity: SummarizedEntity };
   let { entity }: Props = $props();
 
-  let awards_received = $derived(entity.summary.claims[P.AWARD_RECEIVED]!);
+  let awards_received = $derived(
+    entity.summary.claims[P.AWARD_RECEIVED] ?? ["Unavailable"],
+  );
 </script>
 
 <div class="wikidata-cap">Awards Received</div>

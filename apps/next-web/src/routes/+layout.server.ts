@@ -1,5 +1,5 @@
 import type { AccomplishedHuman } from "@accomplishedh/shared";
-import type { Entities, ItemId } from "@accomplishedh/wikibase/types";
+import type { Entities, ItemId } from "@accomplishedh/wikibase";
 
 import { toAccomplishedH } from "$lib/wikibase/utils";
 import featuredJsonData from "$lib/data/featured.json";
@@ -30,7 +30,7 @@ export const load = (async (ctx) => {
 async function grabDayFeatureds(
   featuredJson: FeaturedDTO[],
   date: string,
-  fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
+  fetcher: typeof globalThis.fetch,
 ): Promise<AccomplishedHuman[]> {
   const on = date.slice(0, 10);
 

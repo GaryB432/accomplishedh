@@ -1,8 +1,5 @@
 <script lang="ts">
-  import type {
-    CommonsResponse,
-    ItemEntity,
-  } from "@accomplishedh/wikibase/types";
+  import type { CommonsResponse, ItemEntity } from "@accomplishedh/wikibase";
 
   import { sleepyFetch } from "$lib";
   import { firstAndOnly } from "@accomplishedh/shared";

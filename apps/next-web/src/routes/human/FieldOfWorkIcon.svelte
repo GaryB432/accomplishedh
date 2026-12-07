@@ -1,12 +1,11 @@
 <script lang="ts">
-  import type { Entities, ItemEntity } from "@accomplishedh/wikibase/types";
-
-  import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
-  import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase/types";
-
   import { onMount } from "svelte";
 
+  import type { Entities, ItemEntity } from "@accomplishedh/wikibase";
+
   import { fromDictionary } from "$lib/wikibase/utils";
+  import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
+  import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase";
 
   let { subject }: { subject: ItemEntity } = $props();
 

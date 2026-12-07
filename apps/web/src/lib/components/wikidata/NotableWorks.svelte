@@ -1,23 +1,31 @@
 <script lang="ts">
-  import type { SummarizedEntity } from "@accomplishedh/wikibase/types";
+  import {
+    WIKIDATA_PERSON_PROPERTIES as P,
+    type SummarizedEntity,
+  } from "@accomplishedh/wikibase";
 
   interface Props {
     entity: SummarizedEntity;
   }
   let { entity }: Props = $props();
+
+  const subjectStringClaims = $derived(
+    entity.summary.claims[P.NOTABLE_WORK] ?? ["Unavailable"],
+  );
 </script>
 
 <h1>Notable Works</h1>
 
 <article>
-  <div>entity</div>
-  <div>{Object.keys(entity.summary.claims)}</div>
+  <div>
+    {subjectStringClaims.join(", ")}
+  </div>
 </article>
 
 <style>
   article {
     --some-color: rgba(0, 0, 0, 0.2);
-    display: grid;
+    /* display: grid; */
     grid-template-columns: 1fr 1fr;
     box-shadow:
       0 2px 2px 0 var(--some-color),

@@ -1,7 +1,8 @@
 <script lang="ts">
-  import type { Claims, SummarizedEntity } from "@accomplishedh/wikibase/types";
-
   import { browser } from "$app/environment";
+
+  import type { Claims, SummarizedEntity } from "@accomplishedh/wikibase";
+
   import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
 
   let { claims, labs }: { claims: Claims; labs: Map<string, string> } =
@@ -14,8 +15,8 @@
       ? summarize({ claims, id: "", type: "item" }, globalThis.fetch)
       : Promise.resolve({
           id: "",
-          type: "item",
           summary: { claims: { P101: ["tbd"] }, fun: true },
+          type: "item",
         } as SummarizedEntity),
   );
 
