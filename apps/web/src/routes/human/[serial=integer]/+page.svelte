@@ -34,13 +34,6 @@
 
   let { data }: Props = $props();
 
-  // let xwhole_entity_with_summary = $derived(
-  //   data.summary ?? {
-  //     id: "",
-  //     type: "item",
-  //     summary: { claims: {}, fun: true },
-  //   },
-  // );
   let labels = $derived(data.labels ?? {});
 
   let summarized = $derived<SummarizedEntity>(
@@ -50,18 +43,6 @@
       summary: { claims: {}, fun: true },
     },
   );
-
-  // let summaryzed: SummarizedEntity = {summary}
-
-  // let summary = $derived<Promise<SummarizedEntity>>(
-  //   data.human.entity
-  //     ? summarize(data.human.entity, globalThis.fetch)
-  //     : Promise.resolve({
-  //         id: "?",
-  //         type: "item",
-  //         summary: { claims: { P18: ["wtf"] }, fun: true },
-  //       }),
-  // );
 
   let osfProps: Property[] = $derived(
     ["adultbasic", "era"]
