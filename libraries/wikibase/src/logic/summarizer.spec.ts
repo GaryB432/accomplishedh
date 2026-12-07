@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
 
+import { summarize } from "./summarizer";
 import {
   WIKIDATA_PERSON_PROPERTIES as P,
   type ItemEntity,
   type WikibaseResponse,
 } from "../types";
-
 import {
   fieldClaims,
   humanClaims,
@@ -14,7 +14,6 @@ import {
   otherClaims,
   schoolClaims,
 } from "../mocks/claims";
-import { summarize } from "./summarizer";
 
 describe("Summarizer", () => {
   test("summarize", async () => {

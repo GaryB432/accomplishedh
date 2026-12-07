@@ -1,9 +1,9 @@
-import type { Claims, ItemEntity, SummarizedEntity } from "../types";
 import type { Snak } from "../types/snaks";
+import type { Claims, ItemEntity, SummarizedEntity } from "../types";
 
-import { serialize } from "../data/globe-coordinate-value";
 import { longDateFrom } from "../data/timevalue";
 import { fetch_entity_labels } from "../public/wb";
+import { serialize } from "../data/globe-coordinate-value";
 
 const datatype_info_map = new Map([
   ["commonsMedia", true],
