@@ -4,8 +4,8 @@ import { normalize } from "node:path";
 import { join } from "path/posix";
 import colors from "picocolors";
 
-import { dataPath, readAll } from "../data/wb/fs-reader.js";
-import { type CommandArgs } from "./featured.types.js";
+import { dataPath, readAll } from "../../data/wb/fs-reader.js";
+import { type CommandArgs } from "../featured.types.js";
 
 export function fillout<T>(array: T[], limit: number): T[] {
   const darray: T[] = [];
@@ -73,7 +73,7 @@ export function featuredCommand({ opts, start }: CommandArgs): void {
     "for information on refreshing.",
   ];
   console.log(
-    colors.bgGreenBright(
+    colors.bgGreen(
       colors.whiteBright("Add the following to your reminder system"),
     ),
   );

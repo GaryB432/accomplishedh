@@ -4,7 +4,6 @@ import { join, normalize } from "node:path";
 export const dataPath = "apps/next-web/src/lib/data";
 
 type EsteemedIndividual = {
-  field?: string | undefined;
   id: string;
   name: string;
 };
@@ -35,7 +34,7 @@ export function readAll(): EsteemedIndividual[] {
     ) as Array<{ wb: string; name: string }>;
     everybody = dto
       .map<EsteemedIndividual>((s) => {
-        return { id: s.wb, name: s.name, field: undefined };
+        return { id: s.wb, name: s.name };
       })
       .toSorted(localeCompareEsteemedIndividuals);
   }
