@@ -20,18 +20,9 @@
 
   let detailsod = $derived.by(() => {
     return dod
-      ? [longDate(dod), pod, cod, mod].filter((n) => n !== void 0).join(", ")
+      ? [dod, pod, cod, mod].filter((n) => n !== void 0).join(", ")
       : "Unavailable";
   });
-
-  function longDate(date: Date | undefined): string {
-    return Intl.DateTimeFormat("en-US", {
-      day: "numeric",
-      month: "long",
-      timeZone: "UTC",
-      year: "numeric",
-    }).format(date);
-  }
 </script>
 
 <div class="wikidata-cap">Lifespan</div>
@@ -39,7 +30,7 @@
   <h1>Born</h1>
   <div class="det">
     <div>
-      <span class="dob">{longDate(dob)}</span>
+      <span class="dob">{dob}</span>
       <span class="pob">{pob}</span>
     </div>
   </div>
