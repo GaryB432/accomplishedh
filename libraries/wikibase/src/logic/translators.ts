@@ -33,14 +33,6 @@ export function fromDictionary(
   return "dunno af";
 }
 
-export function asQid(value: string): `Q${number}` {
-  if (!/^Q\d+$/.test(value)) {
-    throw new Error(`Invalid field-of-work id: ${value}`);
-  }
-
-  return value as `Q${number}`;
-}
-
 /**
  * returns the first value from a record of string arrays
  * @param p the key of the property whose first value is returned
