@@ -43,9 +43,8 @@ async function grabDayFeatureds(
   let featuredEntities: Entities = {};
   if (featureds.length > 0) {
     try {
-      const jj = new DataFetcher(fetcher);
       featuredEntities =
-        (await jj.fetchEntities(
+        (await new DataFetcher(fetcher).fetchEntities(
           featureds.map<string>((f) => f.entity),
           ["labels", "descriptions", "claims"],
         )) ?? {};
