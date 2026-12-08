@@ -29,8 +29,7 @@
 
   let selectedSubject = $derived.by<Promise<ItemEntity | undefined>>(() => {
     if (selectedQid) {
-      const df = new DataFetcher(globalThis.fetch);
-      return df
+      return new DataFetcher(globalThis.fetch)
         .fetchEntities([selectedQid], ["claims", "labels"])
         .then((fetchedPersons) => {
           const subject = firstAndOnly(fetchedPersons);
