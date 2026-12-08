@@ -1,65 +1,30 @@
 import { type Portrait, type WikiHuman } from "@accomplishedh/shared";
 
-import type { CommonsPage, CommonsPages, CommonsResponse } from "../types.js";
-
-import { USER_AGENT } from "../constants.js";
-import { thumbnail_query_url } from "../data/urls.js";
+import type { CommonsPage } from "../types";
+import type { IDataFetcher } from "../data/Fetcher";
 
 export async function refreshPortraitThumbnails(
-  fetchr: typeof fetch,
+  df: IDataFetcher,
   humans: Pick<WikiHuman, "entity" | "portrait">[],
   width: number,
-  online: boolean,
 ): Promise<void> {
-  let reso: CommonsResponse = {
-    batchcomplete: "",
-    query: {
-      pages: humans.reduce((a, b) => {
-        a[b.entity!.id] = { ns: 0, pageid: 0, title: b.entity!.id };
-        return a;
-      }, {} as CommonsPages),
-    },
-  };
+  const filteredEntityIds = humans
+    .filter((h) => h.entity && h.entity.id)
+    .map((h) => h.entity!.id);
 
-  const turl = thumbnail_query_url(
-    humans.filter((h) => h.entity && h.entity.id).map((h) => h.entity!.id),
-    width,
+  const commonsPagesMap = await df.fetchCommonsPages(filteredEntityIds);
+
+  const pageMap = Object.values(commonsPagesMap).reduce(
+    (a, page) => {
+      a[page.title] = page;
+      return a;
+    },
+    {} as Record<string, CommonsPage>,
   );
 
-  if (online) {
-    const thumb_response = await fetchr(turl, {
-      headers: {
-        Accept: "application/json",
-        "User-Agent": USER_AGENT,
-      },
-    });
-    if (!thumb_response.ok) {
-      throw new Error(
-        `Unexpected response from ${turl} ${thumb_response.status} ${thumb_response.statusText}`,
-      );
-    }
-
-    reso = (await thumb_response.json()) as CommonsResponse;
-  }
-
-  if (reso.error) {
-    throw new Error("incovenient thumb response");
-  }
-
-  if (reso.batchcomplete === "") {
-    reso.query ??= { pages: {} };
-    const pageMap = Object.values(reso.query.pages).reduce<
-      Record<string, CommonsPage>
-    >((a, pg) => {
-      a[pg.title] = pg;
-      return a;
-    }, {});
-
-    humans.forEach((h) => {
-      const subjectThumbPage = pageMap[h.entity!.id];
-      h.portrait = freshNewPortrait(subjectThumbPage, width);
-    });
-  }
+  humans.forEach((h) => {
+    h.portrait = freshNewPortrait(pageMap[h.entity!.id], width);
+  });
 }
 
 function freshNewPortrait(
