@@ -5,10 +5,8 @@
   import ToggleButton from "$lib/components/ToggleButton.svelte";
   import SimpleClaimsPanel from "$lib/components/PersonSimpleClaims.svelte";
 
-  import type { ItemEntity } from "@accomplishedh/wikibase";
-
   import { firstAndOnly } from "@accomplishedh/shared";
-  import { fetchEntities } from "@accomplishedh/wikibase/public/wb";
+  import { DataFetcher, type ItemEntity } from "@accomplishedh/wikibase";
 
   import type { PageProps } from "./$types";
 
@@ -31,16 +29,14 @@
 
   let selectedSubject = $derived.by<Promise<ItemEntity | undefined>>(() => {
     if (selectedQid) {
-      return fetchEntities(
-        [selectedQid],
-        ["claims", "labels"],
-        globalThis.fetch,
-      ).then((fetchedPersons) => {
-        const subject = firstAndOnly(fetchedPersons);
-        if (subject?.type === "item") {
-          return subject;
-        }
-      });
+      return new DataFetcher(globalThis.fetch)
+        .fetchEntities([selectedQid], ["claims", "labels"])
+        .then((fetchedPersons) => {
+          const subject = firstAndOnly(fetchedPersons);
+          if (subject?.type === "item") {
+            return subject;
+          }
+        });
     }
     return Promise.resolve(undefined);
   });

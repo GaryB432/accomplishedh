@@ -151,15 +151,34 @@ describe("get Featured Human", () => {
   //   const readJSONSpy = vi.spyOn(utils, 'readJSONSync');
   //   const readArraySpy = vi.spyOn(utils, 'readArraySync');
 
-  test.skip("gets all featured humans", async () => {
+  test("gets all featured humans", async () => {
     const log = vi.spyOn(instance, "log").mockReturnValue();
     const subject = await data_svc.getFeaturedHumans(true);
     expect(subject).toEqual([
       {
         human: {
-          ...JIM,
-          entity: { id: "QJIM" },
-          serial: padSerialForKey(JIM.serial),
+          adultbasic: "",
+          adultregion: "",
+          death: "",
+          dob: "",
+          entity: {
+            id: "QJIM",
+            type: "item",
+          },
+          era: "",
+          id: "JIM-10000000999",
+          inventory: "",
+          knownFor: "",
+          name: "",
+          osfName: "",
+          portrait: {
+            img: {
+              src: "",
+            },
+          },
+          props: [],
+          serial: "000JIM",
+          yob: "",
         },
         id: "featured-0",
         stamp: "2222-02-22",
@@ -171,9 +190,28 @@ describe("get Featured Human", () => {
       },
       {
         human: {
-          ...BOB,
-          entity: { id: "QBOB" },
-          serial: padSerialForKey(BOB.serial),
+          adultbasic: "",
+          adultregion: "",
+          death: "",
+          dob: "",
+          entity: {
+            id: "QBOB",
+            type: "item",
+          },
+          era: "",
+          id: "BOB-20000000999",
+          inventory: "",
+          knownFor: "",
+          name: "",
+          osfName: "",
+          portrait: {
+            img: {
+              src: "",
+            },
+          },
+          props: [],
+          serial: "000BOB",
+          yob: "",
         },
         id: "featured-2",
         stamp: "2222-02-22",

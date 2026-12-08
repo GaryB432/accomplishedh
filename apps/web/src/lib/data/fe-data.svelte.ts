@@ -34,9 +34,7 @@ export class FeDataSvc {
   };
 
   private constructor(
-    private fetch: (
-      input: globalThis.Request | string | URL,
-    ) => Promise<globalThis.Response>,
+    private ffetch: typeof globalThis.fetch,
     private logger: Logger,
     private rootDir: string,
   ) {
@@ -45,11 +43,11 @@ export class FeDataSvc {
   }
 
   public static async create(
-    fetch: typeof globalThis.fetch,
+    ffetch: typeof globalThis.fetch,
     logger: Logger = new Logger(),
     rootDir = "/data",
   ): Promise<FeDataSvc> {
-    const instance = new FeDataSvc(fetch, logger, rootDir);
+    const instance = new FeDataSvc(ffetch, logger, rootDir);
     await instance.initialize();
     return instance;
   }
@@ -113,7 +111,7 @@ export class FeDataSvc {
       const shard_fn = join(this.rootDir, relative_path);
 
       if (!this.shardPathsDone.has(shard_fn)) {
-        const shardResponse = await this.fetch(shard_fn);
+        const shardResponse = await this.ffetch(shard_fn);
         const parsedWikiData = await shardResponse.json();
         const plain_old_hs = parsedWikiData as WikiHuman[];
 
@@ -135,7 +133,7 @@ export class FeDataSvc {
   }
 
   private async fetchArray<T>(fname: string): Promise<T[]> {
-    const response = await this.fetch(join(this.rootDir, fname));
+    const response = await this.ffetch(join(this.rootDir, fname));
     if (!response.ok) {
       throw new Error(response.statusText);
     }
@@ -145,7 +143,7 @@ export class FeDataSvc {
   private async fetchStringRecord(
     fname: string,
   ): Promise<Record<string, string>> {
-    const response = await this.fetch(join(this.rootDir, fname));
+    const response = await this.ffetch(join(this.rootDir, fname));
     if (!response.ok) {
       throw new Error(response.statusText);
     }

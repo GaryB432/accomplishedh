@@ -89,7 +89,7 @@ type CommonsBasicResponse = {
 };
 
 type CommonsCompleteResponse = CommonsBasicResponse & {
-  batchcomplete?: unknown;
+  batchcomplete?: "";
   continue?: never;
 };
 type CommonsContinueResponse = CommonsBasicResponse & {

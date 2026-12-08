@@ -11,4 +11,6 @@ export {
   type SummarizedEntity,
 } from "./types";
 
+export * from "./data/Fetcher";
+export * from "./logic/summarizer";
 export * from "./logic/translators";

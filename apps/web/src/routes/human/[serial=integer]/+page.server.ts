@@ -4,6 +4,7 @@ import { isGary } from "$lib/utils";
 import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 import { error, redirect } from "@sveltejs/kit";
 import type { Actions, PageServerLoad } from "./$types";
+import { DataFetcher } from "@accomplishedh/wikibase";
 
 export const load: PageServerLoad = async (ctx) => {
   const dataService = await FeDataSvc.create(ctx.fetch);
@@ -19,7 +20,7 @@ export const load: PageServerLoad = async (ctx) => {
   }
   const admin = isGary(ctx.locals);
 
-  await refreshPortraitThumbnails(ctx.fetch, [human], 220, true);
+  await refreshPortraitThumbnails(new DataFetcher(ctx.fetch), [human], 220);
 
   return {
     admin,

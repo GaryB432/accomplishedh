@@ -1,39 +1,56 @@
+import { batchify } from "@accomplishedh/shared";
+
 import type { WikibaseResponse } from "../types/responses";
 
-import { entities_get_url, type EntityPropertyName } from "./urls";
-import { USER_AGENT, type Entities, type EntityId } from "../types";
+import { fromDictionary } from "../logic/translators";
+import {
+  entities_get_url,
+  thumbnail_query_url,
+  type EntityPropertyName,
+} from "./urls";
+import {
+  USER_AGENT,
+  type CommonsPages,
+  type CommonsResponse,
+  type Entities,
+} from "../types";
 
-export class Fetcher {
-  private readonly fetcher: (
-    input: RequestInfo | URL,
-    init?: RequestInit,
-  ) => Promise<Response>;
-  constructor(
-    fetcher: (
-      input: RequestInfo | URL,
-      init?: RequestInit,
-    ) => Promise<Response>,
-  ) {
+const headers = {
+  Accept: "application/sparql-results+json",
+  "User-Agent": USER_AGENT,
+};
+
+export interface IDataFetcher {
+  fetchCommonsPages(
+    ids: Record<string, unknown> | string[],
+  ): Promise<CommonsPages>;
+  fetchLabels(
+    ids: Record<string, unknown> | string[],
+  ): Promise<Record<string, string>>;
+  fetchEntities(
+    ids: Record<string, unknown> | string[],
+    props: EntityPropertyName[],
+  ): Promise<Entities | undefined>;
+}
+
+export class DataFetcher implements IDataFetcher {
+  private readonly fetcher: typeof globalThis.fetch;
+  public constructor(fetcher: typeof globalThis.fetch) {
     this.fetcher = fetcher;
   }
-
   public async fetchEntities(
-    ids: EntityId[],
+    ids: Record<string, unknown> | string[],
     props: EntityPropertyName[],
-  ): Promise<Entities> {
-    if (ids.length === 0 || props.length === 0) {
+  ): Promise<Entities | undefined> {
+    const sids = Array.isArray(ids) ? ids : Object.keys(ids);
+    if (sids.length === 0 || props.length === 0) {
       console.log("do not get empty arrays");
       return {};
     }
     const entityUrl = entities_get_url({
-      ids,
+      ids: sids,
       props,
     });
-
-    const headers = {
-      Accept: "application/sparql-results+json",
-      "User-Agent": USER_AGENT,
-    };
 
     const response = await this.fetcher(entityUrl, { headers });
     const entityData = (await response.json()) as WikibaseResponse;
@@ -54,5 +71,40 @@ export class Fetcher {
       }
     }
     return {};
+  }
+
+  public async fetchCommonsPages(
+    ids: Record<string, unknown> | string[],
+  ): Promise<CommonsPages> {
+    const response = await this.fetcher(
+      thumbnail_query_url(Array.isArray(ids) ? ids : Object.keys(ids), 200),
+      { headers },
+    );
+
+    const resp = (await response.json()) as CommonsResponse;
+
+    if (resp.batchcomplete === "") {
+      return resp.query.pages;
+    } else {
+      console.error(resp.error);
+    }
+    return {};
+  }
+
+  public async fetchLabels(
+    ids: Record<string, unknown> | string[],
+  ): Promise<Record<string, string>> {
+    const label_record: Record<string, string> = {};
+    if ((Array.isArray(ids) ? ids : Object.keys(ids)).length > 0) {
+      const batches = batchify(Array.isArray(ids) ? ids : Object.keys(ids));
+      for (const batch of batches) {
+        const labeled_people = await this.fetchEntities(batch, ["labels"]);
+
+        for (const ent of Object.values(labeled_people ?? {})) {
+          label_record[ent.id] = fromDictionary(ent.labels);
+        }
+      }
+    }
+    return label_record;
   }
 }

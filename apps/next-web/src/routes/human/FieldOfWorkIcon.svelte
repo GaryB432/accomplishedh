@@ -4,7 +4,7 @@
   import type { Entities, ItemEntity } from "@accomplishedh/wikibase";
 
   import { fromDictionary } from "$lib/wikibase/utils";
-  import { Fetcher } from "@accomplishedh/wikibase/data/Fetcher";
+  import { DataFetcher } from "@accomplishedh/wikibase/data/Fetcher";
   import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase";
 
   let { subject }: { subject: ItemEntity } = $props();
@@ -22,14 +22,18 @@
   let labels = $state<Promise<Entities>>();
 
   onMount(() => {
-    const fetcher = new Fetcher(globalThis.fetch);
-    labels =
-      fowValues.length > 0
-        ? fetcher.fetchEntities(
-            fowValues.map((v) => v.value.id),
-            ["labels"],
-          )
-        : Promise.resolve({});
+    const fetcher = new DataFetcher(globalThis.fetch);
+
+    fetcher.fetchLabels(fowValues.map((v) => v.value.id)).then(
+      (l) => {
+        console.log(l);
+        // labels = fowValues.length > 0 ? newLocal : Promise.resolve({});
+      },
+      () => {
+        console.error("labels did not work out");
+      },
+    );
+    // const df = fetcher.fetchEntities(fowValues.map())
   });
 </script>
 

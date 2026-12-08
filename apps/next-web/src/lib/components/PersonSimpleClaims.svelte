@@ -1,9 +1,12 @@
 <script lang="ts">
   import { browser } from "$app/environment";
 
-  import type { Claims, SummarizedEntity } from "@accomplishedh/wikibase";
-
   import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
+  import {
+    DataFetcher,
+    type Claims,
+    type SummarizedEntity,
+  } from "@accomplishedh/wikibase";
 
   let { claims, labs }: { claims: Claims; labs: Map<string, string> } =
     $props();
@@ -12,7 +15,10 @@
 
   let summaryPromise = $derived(
     browser
-      ? summarize({ claims, id: "", type: "item" }, globalThis.fetch)
+      ? summarize(
+          { claims, id: "", type: "item" },
+          new DataFetcher(globalThis.fetch),
+        )
       : Promise.resolve({
           id: "",
           summary: { claims: { P101: ["tbd"] }, fun: true },
