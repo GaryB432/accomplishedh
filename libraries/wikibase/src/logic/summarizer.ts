@@ -5,52 +5,25 @@ import type { Claims, ItemEntity, SummarizedEntity } from "../types";
 import { longDateFrom } from "../data/timevalue";
 import { serialize } from "../data/globe-coordinate-value";
 
-// const propsOfInterest = new Set([
-//   p.AWARD_RECEIVED,
-//   p.BIBLIOGRAPHY,
-//   p.CAUSE_OF_DEATH,
-//   p.CHILD,
-//   p.COUNTRY_OF_CITIZENSHIP,
-//   p.DATE_OF_BIRTH,
-//   p.DATE_OF_DEATH,
-//   p.DOCTORAL_ADVISOR,
-//   p.DOCTORAL_STUDENT,
-//   p.EDUCATED_AT,
-//   p.EMPLOYER,
-//   p.FAMILY_NAME,
-//   p.FATHER,
-//   p.FIELD_OF_WORK,
-//   p.GENDER,
-//   p.GIVEN_NAME,
-//   p.HEIGHT,
-//   p.LANGUAGE_SPOKEN,
-//   p.MANNER_OF_DEATH,
-//   p.MEMBER_OF,
-//   p.MOTHER,
-//   p.NATIVE_LANGUAGE,
-//   p.NOTABLE_WORK,
-//   p.OCCUPATION,
-//   p.OFFICIAL_WEBSITE,
-//   p.ORCID_ID,
-//   p.PLACE_OF_BIRTH,
-//   p.PLACE_OF_DEATH,
-//   p.POLITICAL_PARTY,
-//   p.POSITION_HELD,
-//   p.RELIGION,
-//   p.RESIDENCE,
-//   p.SPOUSE,
-// ]);
-
 const datatype_info_map = new Map([
   ["commonsMedia", true],
+  ["entity-schema", false],
   ["external-id", true],
+  ["geo-shape", false],
   ["globe-coordinate", true],
+  ["math", false],
   ["monolingualtext", true],
+  ["musical-notation", false],
   ["quantity", true],
   ["string", true],
+  ["tabular-data", false],
   ["time", true],
   ["url", true],
+  ["wikibase-form", false],
   ["wikibase-item", true],
+  ["wikibase-lexeme", false],
+  ["wikibase-property", false],
+  ["wikibase-sense", false],
 ]);
 
 // const propertiesOfInterest = new Set([
@@ -135,7 +108,7 @@ async function fetch_label_dictionary(
     .flat();
 
   const wikibase_entity_snaks = givenSnaks.filter((s) =>
-    datatype_info_map.has(s.datatype),
+    datatype_info_map.get(s.datatype),
   );
 
   const snaks_of_interest = wikibase_entity_snaks;

@@ -12,6 +12,26 @@ type CommonsMediaSnak = StringSnak & {
   datatype: "commonsMedia";
 };
 
+type DataType =
+  | "commonsMedia"
+  | "entity-schema"
+  | "external-id"
+  | "geo-shape"
+  | "globe-coordinate"
+  | "math"
+  | "monolingualtext"
+  | "musical-notation"
+  | "quantity"
+  | "string"
+  | "tabular-data"
+  | "time"
+  | "url"
+  | "wikibase-form"
+  | "wikibase-item"
+  | "wikibase-lexeme"
+  | "wikibase-property"
+  | "wikibase-sense";
+
 type ExternalIdSnak = ValueTypeSnak & {
   datatype: "external-id";
   datavalue: {
@@ -73,6 +93,7 @@ type UrlSnak = StringSnak & {
   datatype: "url";
 };
 type ValueTypeSnak = {
+  datatype: DataType;
   property: string;
   snaktype: "value";
 };
