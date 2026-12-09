@@ -10,6 +10,7 @@ import {
 } from "./urls";
 import {
   USER_AGENT,
+  type CommonsPage,
   type CommonsPages,
   type CommonsResponse,
   type Entities,
@@ -76,14 +77,22 @@ export class DataFetcher implements IDataFetcher {
   public async fetchCommonsPages(
     ids: Record<string, unknown> | string[],
   ): Promise<CommonsPages> {
-    const response = await this.fetcher(
-      thumbnail_query_url(Array.isArray(ids) ? ids : Object.keys(ids), 200),
-      { headers },
-    );
+    const idList = Array.isArray(ids) ? ids : Object.keys(ids);
+    if (idList.length === 0) {
+      throw new Error("Fetching empty lists is not supported. Pre-filter.");
+    }
+    const response = await this.fetcher(thumbnail_query_url(idList, 200), {
+      headers,
+    });
 
     const resp = (await response.json()) as CommonsResponse;
 
     if (resp.batchcomplete === "") {
+      if (!resp.query) {
+        console.error(JSON.stringify({ ids, resp }, undefined, 2));
+        throw new Error("wb response had no query for pages");
+      }
+
       return resp.query.pages;
     } else {
       console.error(resp.error);
