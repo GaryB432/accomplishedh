@@ -3,6 +3,15 @@ type PrecisionTime = {
   time: string;
 };
 
+function regularExpressionGate(time: string) {
+  if (!time.match(/^[+-]\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/)) {
+    throw new Error(`cannot make "${time}" into an ISO date`, {
+      cause:
+        "value does not match the format of Time_datatype ref: https://www.wikidata.org/wiki/Help:Dates#Time_datatype",
+    });
+  }
+}
+
 export function isoFrom(datavalue: { value: PrecisionTime }): string {
   const { precision, time } = datavalue.value;
 
@@ -16,24 +25,11 @@ export function isoFrom(datavalue: { value: PrecisionTime }): string {
   return time.slice(1);
 }
 
-function regularExpressionGate(time: string) {
-  if (!time.match(/^[+-]\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/)) {
-    throw new Error(`cannot make "${time}" into an ISO date`, {
-      cause:
-        "value does not match the format of Time_datatype ref: https://www.wikidata.org/wiki/Help:Dates#Time_datatype",
-    });
-  }
-}
-
 export function longDateFrom(datavalue: { value: PrecisionTime }): string {
   const { precision, time } = datavalue.value;
 
-  if (!time.match(/^[+-]\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/)) {
-    throw new Error(`cannot make "${time}" into an ISO date`, {
-      cause:
-        "value does not match the format of Time_datatype ref: https://www.wikidata.org/wiki/Help:Dates#Time_datatype",
-    });
-  }
+  regularExpressionGate(time);
+
   const [datePart, timePart] = time.slice(1, -1).split("T");
 
   if (timePart !== "00:00:00") {
