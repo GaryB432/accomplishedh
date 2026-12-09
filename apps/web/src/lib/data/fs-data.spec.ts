@@ -151,7 +151,7 @@ describe("get Featured Human", () => {
   //   const readJSONSpy = vi.spyOn(utils, 'readJSONSync');
   //   const readArraySpy = vi.spyOn(utils, 'readArraySync');
 
-  test.skip("gets all featured humans", async () => {
+  test("gets all featured humans", async () => {
     const log = vi.spyOn(instance, "log").mockReturnValue();
     const subject = await data_svc.getFeaturedHumans(true);
     expect(subject).toEqual([
