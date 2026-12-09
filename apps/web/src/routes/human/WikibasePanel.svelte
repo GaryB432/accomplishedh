@@ -7,6 +7,7 @@
 
   import type { SummarizedEntity } from "@accomplishedh/wikibase";
   import Aliases from "./wikibase-entity/Aliases.svelte";
+  import { propertiesOfInterest } from "@accomplishedh/wikibase";
   import SiteLinks from "./wikibase-entity/SiteLinks.svelte";
 
   type Props = {
@@ -14,7 +15,26 @@
     labels: Record<string, string>;
   };
 
+  let limitProperties = $state(true);
+
   let { entity, labels }: Props = $props();
+  let claims = $derived(entity.summary.claims);
+  let interestingProps = $derived(
+    Object.entries(claims)
+      .filter(([prop]) => !limitProperties || propertiesOfInterest.has(prop))
+      .reduce(
+        (a, [prop, vals]) => {
+          a[prop] = vals;
+          return a;
+        },
+        {} as Record<string, string[]>,
+      ),
+  );
+
+  function toggleMore(event: MouseEvent) {
+    event.preventDefault();
+    limitProperties = !limitProperties;
+  }
 </script>
 
 <article>
@@ -145,9 +165,8 @@
   <Aliases {entity}></Aliases>
 
   <SiteLinks {entity}></SiteLinks>
-
   <div class="claims-box">
-    {#each Object.keys(entity.summary.claims) as wbid}
+    {#each Object.keys(interestingProps) as wbid}
       <div>
         <WikidataAnchor {wbid} text={labels[wbid]}></WikidataAnchor>
       </div>
@@ -156,6 +175,10 @@
       </div>
     {/each}
   </div>
+
+  <a href="#more" onclick={toggleMore} aria-expanded={!limitProperties}>
+    {limitProperties ? "More" : "Less"}
+  </a>
 </article>
 
 <style>
