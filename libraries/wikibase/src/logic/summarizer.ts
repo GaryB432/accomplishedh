@@ -26,28 +26,6 @@ const datatype_info_map = new Map([
   ["wikibase-sense", false],
 ]);
 
-// const propertiesOfInterest = new Set([
-//   P.AWARD_RECEIVED,
-//   P.CAUSE_OF_DEATH,
-//   P.COUNTRY_OF_CITIZENSHIP,
-//   P.DATE_OF_BIRTH,
-//   P.DATE_OF_DEATH,
-//   P.FAMILY_NAME,
-//   P.FIELD_OF_WORK,
-//   P.GENDER,
-//   P.GIVEN_NAME,
-//   P.IMAGE,
-//   P.LANGUAGE_SPOKEN,
-//   P.MANNER_OF_DEATH,
-//   P.NATIVE_LANGUAGE,
-//   P.NOTABLE_WORK,
-//   P.OCCUPATION,
-//   P.PLACE_OF_BIRTH,
-//   P.PLACE_OF_DEATH,
-//   P.POSITION_HELD,
-//   P.RESIDENCE,
-// ]);
-
 export async function summarize(
   entity: ItemEntity,
   df: IDataFetcher,

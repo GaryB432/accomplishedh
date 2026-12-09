@@ -2,19 +2,18 @@ import { batchify } from "@accomplishedh/shared";
 
 import type { WikibaseResponse } from "../types/responses";
 
+import { USER_AGENT } from "../constants";
 import { fromDictionary } from "../logic/translators";
+import {
+  type CommonsPages,
+  type CommonsResponse,
+  type Entities,
+} from "../types";
 import {
   entities_get_url,
   thumbnail_query_url,
   type EntityPropertyName,
 } from "./urls";
-import {
-  USER_AGENT,
-  type CommonsPage,
-  type CommonsPages,
-  type CommonsResponse,
-  type Entities,
-} from "../types";
 
 const headers = {
   Accept: "application/sparql-results+json",

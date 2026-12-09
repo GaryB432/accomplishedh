@@ -1,5 +1,5 @@
 export {
-  WIKIDATA_PERSON_PROPERTIES,
+  // WIKIDATA_PERSON_PROPERTIES,
   type Claims,
   type CommonsResponse,
   type Entities,
@@ -10,6 +10,8 @@ export {
   type Snak,
   type SummarizedEntity,
 } from "./types";
+
+export { WIKIDATA_PERSON_PROPERTIES, propertiesOfInterest } from "./constants";
 
 export * from "./data/Fetcher";
 export * from "./logic/summarizer";

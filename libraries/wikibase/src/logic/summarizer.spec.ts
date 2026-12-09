@@ -2,11 +2,8 @@ import { describe, expect, test } from "vitest";
 
 import { summarize } from "./summarizer";
 import { DataFetcher } from "../data/Fetcher";
-import {
-  WIKIDATA_PERSON_PROPERTIES as P,
-  type ItemEntity,
-  type WikibaseResponse,
-} from "../types";
+import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants";
+import { type ItemEntity, type WikibaseResponse } from "../types";
 import {
   fieldClaims,
   humanClaims,
