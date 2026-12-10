@@ -21,7 +21,7 @@ import {
 const snakTray: Snak[] = [
   {
     datatype: "commonsMedia",
-    datavalue: { type: "string", value: "a" },
+    datavalue: { type: "string", value: "commons media (a)" },
     property: "",
     snaktype: "value",
   },
@@ -33,7 +33,7 @@ const snakTray: Snak[] = [
   },
   {
     datatype: "external-id",
-    datavalue: { type: "string", value: "c" },
+    datavalue: { type: "string", value: "external id (c)" },
     property: "",
     snaktype: "value",
   },
@@ -47,7 +47,7 @@ const snakTray: Snak[] = [
     datatype: "globe-coordinate",
     datavalue: {
       type: "globecoordinate",
-      value: { latitude: 0, longitude: 0, precision: 0 },
+      value: { latitude: 1, longitude: 2, precision: 3 },
     },
     property: "",
     snaktype: "value",
@@ -78,7 +78,7 @@ const snakTray: Snak[] = [
   },
   {
     datatype: "string",
-    datavalue: { type: "string", value: "j" },
+    datavalue: { type: "string", value: "string (j)" },
     property: "",
     snaktype: "value",
   },
@@ -96,7 +96,6 @@ const snakTray: Snak[] = [
       value: {
         after: 0,
         before: 0,
-        calendarmodel: "http://www.wikidata.org/entity/Q1985727",
         precision: 11,
         time: "+1959-05-20T00:00:00Z",
         timezone: 0,
@@ -120,7 +119,7 @@ const snakTray: Snak[] = [
   // },
   {
     datatype: "url",
-    datavalue: { type: "string", value: "m" },
+    datavalue: { type: "string", value: "url (m)" },
     property: "",
     snaktype: "value",
   },
@@ -220,8 +219,14 @@ describe("Summarizer", () => {
     `);
   });
 
-  test("more", () => {
-    const labels: Record<string, string> = { o: "label for o" };
+  test("datatype tray", () => {
+    const labels: Record<string, string> = {
+      // a: "label for a",
+      c: "label for c",
+      o: "entity type (o)",
+      // j: "label for j",
+      // m: "label for m",
+    };
     for (const s of snakTray) {
       const q = stringify_snak_value(s, labels);
       expect(q).toMatchSnapshot();
