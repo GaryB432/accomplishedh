@@ -127,16 +127,15 @@ function snakkedEntityId(snak: Snak): string | undefined {
   return undefined;
 }
 
-function stringify_snak_value(
+export function stringify_snak_value(
   snak: Snak,
   labelDictionary: Record<string, string>,
 ): string {
   const { datatype, datavalue } = snak;
-  let stringed = JSON.stringify({ datatype, datavalue });
+  let stringed: string;
 
   switch (datatype) {
     case "commonsMedia": {
-      // TODO handle commonsMedia #224
       stringed = datavalue.value;
       break;
     }
@@ -147,13 +146,6 @@ function stringify_snak_value(
     case "globe-coordinate": {
       stringed =
         datavalue.type === "globecoordinate" ? serialize(datavalue) : "?";
-      break;
-    }
-    case "monolingualtext":
-    case "quantity":
-    case "wikibase-form":
-    case "wikibase-lexeme": {
-      // skip these from the get-go;
       break;
     }
     case "string": {
@@ -178,9 +170,24 @@ function stringify_snak_value(
       }
       break;
     }
+    // case "entity-schema":
+    // case "geo-shape":
+    // case "math":
+    // case "monolingualtext":
+    // case "musical-notation":
+    // case "quantity":
+    // case "tabular-data":
+    // case "wikibase-form":
+    // case "wikibase-lexeme":
+    // case "wikibase-property":
+    // case "wikibase-sense": {
+    //   // ignore these
+    //   break;
+    // }
+
     default: {
-      console.log(JSON.stringify({ t: datatype, UNHANDLED: snak }));
-      stringed = datatype.concat(" NO IDEA");
+      console.log(JSON.stringify({ datatype, UNHANDLED: snak }));
+      stringed = datatype.concat(" <- UNHANDLED");
       break;
     }
   }

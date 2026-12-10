@@ -1,5 +1,4 @@
 export {
-  // WIKIDATA_PERSON_PROPERTIES,
   type Claims,
   type CommonsResponse,
   type Entities,

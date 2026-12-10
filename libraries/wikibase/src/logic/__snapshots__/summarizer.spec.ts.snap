@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Summarizer > more 1`] = `"a"`;
+
+exports[`Summarizer > more 2`] = `"entity-schema <- UNHANDLED"`;
+
+exports[`Summarizer > more 3`] = `"c"`;
+
+exports[`Summarizer > more 4`] = `"geo-shape <- UNHANDLED"`;
+
+exports[`Summarizer > more 5`] = `"(0.0000,0.0000)"`;
+
+exports[`Summarizer > more 6`] = `"math <- UNHANDLED"`;
+
+exports[`Summarizer > more 7`] = `"monolingualtext <- UNHANDLED"`;
+
+exports[`Summarizer > more 8`] = `"musical-notation <- UNHANDLED"`;
+
+exports[`Summarizer > more 9`] = `"quantity <- UNHANDLED"`;
+
+exports[`Summarizer > more 10`] = `"j"`;
+
+exports[`Summarizer > more 11`] = `"tabular-data <- UNHANDLED"`;
+
+exports[`Summarizer > more 12`] = `"May 20, 1959"`;
+
+exports[`Summarizer > more 13`] = `"m"`;
+
+exports[`Summarizer > more 14`] = `"wikibase-form <- UNHANDLED"`;
+
+exports[`Summarizer > more 15`] = `"label for o"`;
+
+exports[`Summarizer > more 16`] = `"wikibase-lexeme <- UNHANDLED"`;
+
+exports[`Summarizer > more 17`] = `"wikibase-property <- UNHANDLED"`;
+
+exports[`Summarizer > more 18`] = `"wikibase-sense <- UNHANDLED"`;

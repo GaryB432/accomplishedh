@@ -1,9 +1,14 @@
 import { describe, expect, test } from "vitest";
 
-import { summarize } from "./summarizer";
 import { DataFetcher } from "../data/Fetcher";
+import { summarize, stringify_snak_value } from "./summarizer";
 import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants";
-import { type ItemEntity, type WikibaseResponse } from "../types";
+import {
+  type ItemEntity,
+  type LanguageDictionary,
+  type Snak,
+  type WikibaseResponse,
+} from "../types";
 import {
   fieldClaims,
   humanClaims,
@@ -12,6 +17,147 @@ import {
   otherClaims,
   schoolClaims,
 } from "../mocks/claims";
+
+const snakTray: Snak[] = [
+  {
+    datatype: "commonsMedia",
+    datavalue: { type: "string", value: "a" },
+    property: "",
+    snaktype: "value",
+  },
+  {
+    datatype: "entity-schema",
+    datavalue: { type: "string", value: "b" },
+    property: "",
+    snaktype: "value",
+  },
+  {
+    datatype: "external-id",
+    datavalue: { type: "string", value: "c" },
+    property: "",
+    snaktype: "value",
+  },
+  {
+    datatype: "geo-shape",
+    datavalue: { type: "string", value: "d" },
+    property: "",
+    snaktype: "value",
+  },
+  {
+    datatype: "globe-coordinate",
+    datavalue: {
+      type: "globecoordinate",
+      value: { latitude: 0, longitude: 0, precision: 0 },
+    },
+    property: "",
+    snaktype: "value",
+  },
+  {
+    datatype: "math",
+    datavalue: { type: "string", value: "f" },
+    property: "",
+    snaktype: "value",
+  },
+  {
+    datatype: "monolingualtext",
+    datavalue: { type: "monolingualtext", value: { language: "", text: "" } },
+    property: "",
+    snaktype: "value",
+  },
+  {
+    datatype: "musical-notation",
+    datavalue: { type: "string", value: "h" },
+    property: "",
+    snaktype: "value",
+  },
+  {
+    datatype: "quantity",
+    datavalue: { type: "quantity", value: { amount: "42", unit: "meaning" } },
+    property: "",
+    snaktype: "value",
+  },
+  {
+    datatype: "string",
+    datavalue: { type: "string", value: "j" },
+    property: "",
+    snaktype: "value",
+  },
+  {
+    datatype: "tabular-data",
+    datavalue: { type: "string", value: "k" },
+    property: "",
+    snaktype: "value",
+  },
+
+  {
+    datatype: "time",
+    datavalue: {
+      type: "time",
+      value: {
+        after: 0,
+        before: 0,
+        calendarmodel: "http://www.wikidata.org/entity/Q1985727",
+        precision: 11,
+        time: "+1959-05-20T00:00:00Z",
+        timezone: 0,
+      },
+    },
+    property: "P585",
+    snaktype: "value",
+  },
+  // {
+  //   datatype: "time",
+  //   datavalue: {
+  //     time: "+1947-00-00T00:00:00Z",
+  //     timezone: 0,
+  //     before: 0,
+  //     after: 0,
+  //     precision: 9,
+  //     calendarmodel: "http://www.wikidata.org/entity/Q1985727",
+  //   },
+  //   property: "",
+  //   snaktype: "value",
+  // },
+  {
+    datatype: "url",
+    datavalue: { type: "string", value: "m" },
+    property: "",
+    snaktype: "value",
+  },
+  {
+    datatype: "wikibase-form",
+    datavalue: { type: "string", value: "n" },
+    property: "",
+    snaktype: "value",
+  },
+  {
+    datatype: "wikibase-item",
+    datavalue: {
+      type: "wikibase-entityid",
+      value: { "entity-type": "", id: "o" },
+    },
+    property: "",
+    snaktype: "value",
+  },
+  {
+    datatype: "wikibase-lexeme",
+    datavalue: { type: "string", value: "p" },
+    property: "",
+    snaktype: "value",
+  },
+  {
+    datatype: "wikibase-property",
+    datavalue: { type: "string", value: "q" },
+    property: "",
+    snaktype: "value",
+  },
+  {
+    datatype: "wikibase-sense",
+    datavalue: { type: "string", value: "r" },
+    property: "",
+    snaktype: "value",
+  },
+];
 
 const fakeFetcher = new DataFetcher(
   (input) =>
@@ -72,6 +218,15 @@ describe("Summarizer", () => {
         "fun": true,
       }
     `);
+  });
+
+  test("more", () => {
+    const labels: Record<string, string> = { o: "label for o" };
+    for (const s of snakTray) {
+      const q = stringify_snak_value(s, labels);
+      expect(q).toMatchSnapshot();
+      // const f = summarize()
+    }
   });
 });
 
