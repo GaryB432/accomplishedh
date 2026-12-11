@@ -27,7 +27,7 @@ const snakTray: Snak[] = [
   },
   {
     datatype: "entity-schema",
-    datavalue: { type: "string", value: "b" },
+    datavalue: { type: "string", value: "entity schema (b)" },
     property: "",
     snaktype: "value",
   },
@@ -39,7 +39,7 @@ const snakTray: Snak[] = [
   },
   {
     datatype: "geo-shape",
-    datavalue: { type: "string", value: "d" },
+    datavalue: { type: "string", value: "geo shape (d)" },
     property: "",
     snaktype: "value",
   },
@@ -54,19 +54,19 @@ const snakTray: Snak[] = [
   },
   {
     datatype: "math",
-    datavalue: { type: "string", value: "f" },
+    datavalue: { type: "string", value: "math (f)" },
     property: "",
     snaktype: "value",
   },
   {
     datatype: "monolingualtext",
-    datavalue: { type: "monolingualtext", value: { language: "", text: "" } },
+    datavalue: { type: "monolingualtext", value: { language: "fr", text: "adieu" } },
     property: "",
     snaktype: "value",
   },
   {
     datatype: "musical-notation",
-    datavalue: { type: "string", value: "h" },
+    datavalue: { type: "string", value: "musical notation (h)" },
     property: "",
     snaktype: "value",
   },
@@ -84,7 +84,7 @@ const snakTray: Snak[] = [
   },
   {
     datatype: "tabular-data",
-    datavalue: { type: "string", value: "k" },
+    datavalue: { type: "string", value: "tablular data (k)" },
     property: "",
     snaktype: "value",
   },
@@ -101,7 +101,7 @@ const snakTray: Snak[] = [
         timezone: 0,
       },
     },
-    property: "P585",
+    property: "",
     snaktype: "value",
   },
   // {
@@ -140,19 +140,19 @@ const snakTray: Snak[] = [
   },
   {
     datatype: "wikibase-lexeme",
-    datavalue: { type: "string", value: "p" },
+    datavalue: { type: "string", value: "wikibase lexeme (p)" },
     property: "",
     snaktype: "value",
   },
   {
     datatype: "wikibase-property",
-    datavalue: { type: "string", value: "q" },
+    datavalue: { type: "string", value: "wikibase property (q)" },
     property: "",
     snaktype: "value",
   },
   {
     datatype: "wikibase-sense",
-    datavalue: { type: "string", value: "r" },
+    datavalue: { type: "string", value: "wikibase sense (r)" },
     property: "",
     snaktype: "value",
   },

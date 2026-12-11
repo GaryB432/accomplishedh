@@ -131,63 +131,39 @@ export function stringify_snak_value(
   snak: Snak,
   labelDictionary: Record<string, string>,
 ): string {
-  const { datatype, datavalue } = snak;
   let stringed: string;
 
-  switch (datatype) {
-    case "commonsMedia": {
-      stringed = datavalue.value;
+  switch (snak.datavalue.type) {
+    case "globecoordinate": {
+      stringed = serialize(snak.datavalue) ?? "?";
       break;
     }
-    case "external-id": {
-      stringed = datavalue.value;
+    case "monolingualtext": {
+      stringed = JSON.stringify(snak);
       break;
     }
-    case "globe-coordinate": {
-      stringed =
-        datavalue.type === "globecoordinate" ? serialize(datavalue) : "?";
+    case "quantity": {
+      const { amount, unit } = snak.datavalue.value;
+      stringed = [amount, unit].join(" ");
       break;
     }
     case "string": {
-      stringed = datavalue.value;
+      stringed = snak.datavalue.value;
       break;
     }
     case "time": {
-      stringed = datavalue.type === "time" ? longDateFrom(datavalue) : "?";
+      stringed = longDateFrom(snak.datavalue) ?? "?";
       break;
     }
-    case "url": {
-      stringed = datavalue.value;
+    case "wikibase-entityid": {
+      const { id } = snak.datavalue.value;
+      const label = labelDictionary[id];
+      stringed = label ?? id.concat(" without label");
       break;
     }
-    case "wikibase-item": {
-      if (datavalue.type === "wikibase-entityid") {
-        stringed =
-          labelDictionary[datavalue.value.id] ??
-          datavalue.value.id.concat(" without label");
-      } else {
-        stringed = datavalue.value;
-      }
-      break;
-    }
-    // case "entity-schema":
-    // case "geo-shape":
-    // case "math":
-    // case "monolingualtext":
-    // case "musical-notation":
-    // case "quantity":
-    // case "tabular-data":
-    // case "wikibase-form":
-    // case "wikibase-lexeme":
-    // case "wikibase-property":
-    // case "wikibase-sense": {
-    //   // ignore these
-    //   break;
-    // }
-
     default: {
-      console.log(JSON.stringify({ datatype, UNHANDLED: snak }));
-      stringed = datatype.concat(" <- UNHANDLED");
+      console.log(JSON.stringify({ snak, UNHANDLED: snak.datatype }));
+      stringed = snak.datatype.concat(" <- UNHANDLED");
       break;
     }
   }

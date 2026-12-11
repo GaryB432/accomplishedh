@@ -2,7 +2,7 @@ export type Snak =
   | CommonsMediaSnak
   | ExternalIdSnak
   | GlobeCoordinateSnak
-  | MonolinqualTextSnak
+  | MonolingualTextSnak
   | QuantitySnak
   | StringSnak
   | TimeSnak
@@ -32,37 +32,56 @@ type DataType =
   | "wikibase-property"
   | "wikibase-sense";
 
+type WikibaseEntityIdValue = {
+  type: "wikibase-entityid";
+  value: {
+    "entity-type": string;
+    id: string;
+    "numeric-id"?: number;
+  };
+};
+
+type StringValue = { type: "string"; value: string };
+type GlobecoordinateValue = {
+  type: "globecoordinate";
+  value: {
+    latitude: number;
+    longitude: number;
+    precision: number;
+  };
+};
+type MonolingualTextValue = { type: "monolingualtext"; value: unknown };
+type QuantityValue = {
+  type: "quantity";
+  value: { amount: string; unit: string };
+};
+type TimeValue = {
+  type: "time";
+  value: {
+    after?: number;
+    before?: number;
+    calendarmodel?: "http://www.wikidata.org/entity/Q1985727";
+    precision: number;
+    time: string;
+    timezone?: number;
+  };
+};
+
 type ExternalIdSnak = ValueTypeSnak & {
   datatype: "external-id";
-  datavalue: {
-    type: "string";
-    value: string;
-  };
+  datavalue: StringValue;
 };
 type GlobeCoordinateSnak = ValueTypeSnak & {
   datatype: "globe-coordinate";
-  datavalue: {
-    type: "globecoordinate";
-    value: {
-      latitude: number;
-      longitude: number;
-      precision: number;
-    };
-  };
+  datavalue: GlobecoordinateValue;
 };
-type MonolinqualTextSnak = (SomeValueTypeSnak | ValueTypeSnak) & {
+type MonolingualTextSnak = (SomeValueTypeSnak | ValueTypeSnak) & {
   datatype: "monolingualtext";
-  datavalue?: {
-    type: "monolingualtext";
-    value: { language: string; text: string };
-  };
+  datavalue: MonolingualTextValue;
 };
 type QuantitySnak = ValueTypeSnak & {
   datatype: "quantity";
-  datavalue: {
-    type: "quantity";
-    value: { amount: string; unit: string };
-  };
+  datavalue: QuantityValue;
 };
 type SomeValueTypeSnak = {
   property: string;
@@ -70,24 +89,11 @@ type SomeValueTypeSnak = {
 };
 type StringSnak = ValueTypeSnak & {
   datatype: string;
-  datavalue: {
-    type: "string";
-    value: string;
-  };
+  datavalue: StringValue;
 };
 type TimeSnak = ValueTypeSnak & {
   datatype: "time";
-  datavalue: {
-    type: "time";
-    value: {
-      after?: number;
-      before?: number;
-      calendarmodel?: "http://www.wikidata.org/entity/Q1985727";
-      precision: number;
-      time: string;
-      timezone?: number;
-    };
-  };
+  datavalue: TimeValue;
 };
 type UrlSnak = StringSnak & {
   datatype: "url";
@@ -99,12 +105,5 @@ type ValueTypeSnak = {
 };
 type WikibaseItemSnak = ValueTypeSnak & {
   datatype: "wikibase-item";
-  datavalue: {
-    type: "wikibase-entityid";
-    value: {
-      "entity-type": string;
-      id: string;
-      "numeric-id"?: number;
-    };
-  };
+  datavalue: WikibaseEntityIdValue;
 };
