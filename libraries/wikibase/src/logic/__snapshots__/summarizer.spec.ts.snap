@@ -1,37 +1,37 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Summarizer > datatype tray 1`] = `"commons media (a)"`;
+exports[`Summarizer > datatype tray 1`] = `"commons media specimen"`;
 
-exports[`Summarizer > datatype tray 2`] = `"entity schema (b)"`;
+exports[`Summarizer > datatype tray 2`] = `"entity schema specimen"`;
 
-exports[`Summarizer > datatype tray 3`] = `"external id (c)"`;
+exports[`Summarizer > datatype tray 3`] = `"external id specimen"`;
 
-exports[`Summarizer > datatype tray 4`] = `"geo shape (d)"`;
+exports[`Summarizer > datatype tray 4`] = `"geo shape specimen"`;
 
 exports[`Summarizer > datatype tray 5`] = `"(1.0000,2.0000)"`;
 
-exports[`Summarizer > datatype tray 6`] = `"math (f)"`;
+exports[`Summarizer > datatype tray 6`] = `"math specimen"`;
 
-exports[`Summarizer > datatype tray 7`] = `"{"datatype":"monolingualtext","datavalue":{"type":"monolingualtext","value":{"language":"fr","text":"adieu"}},"property":"","snaktype":"value"}"`;
+exports[`Summarizer > datatype tray 7`] = `"{"datatype":"monolingualtext","datavalue":{"type":"monolingualtext","value":{"language":"fr","text":"adieu"}},"property":"G","snaktype":"value"}"`;
 
-exports[`Summarizer > datatype tray 8`] = `"musical notation (h)"`;
+exports[`Summarizer > datatype tray 8`] = `"musical notation specimen"`;
 
 exports[`Summarizer > datatype tray 9`] = `"42 meaning"`;
 
-exports[`Summarizer > datatype tray 10`] = `"string (j)"`;
+exports[`Summarizer > datatype tray 10`] = `"string specimen"`;
 
-exports[`Summarizer > datatype tray 11`] = `"tablular data (k)"`;
+exports[`Summarizer > datatype tray 11`] = `"tablular data specimen"`;
 
 exports[`Summarizer > datatype tray 12`] = `"May 20, 1959"`;
 
-exports[`Summarizer > datatype tray 13`] = `"url (m)"`;
+exports[`Summarizer > datatype tray 13`] = `"url specimen"`;
 
-exports[`Summarizer > datatype tray 14`] = `"n"`;
+exports[`Summarizer > datatype tray 14`] = `"wikibase form specimen"`;
 
-exports[`Summarizer > datatype tray 15`] = `"entity type (o)"`;
+exports[`Summarizer > datatype tray 15`] = `"wikibase entity specimen"`;
 
-exports[`Summarizer > datatype tray 16`] = `"wikibase lexeme (p)"`;
+exports[`Summarizer > datatype tray 16`] = `"wikibase lexeme specimen"`;
 
-exports[`Summarizer > datatype tray 17`] = `"wikibase property (q)"`;
+exports[`Summarizer > datatype tray 17`] = `"wikibase property specimen"`;
 
-exports[`Summarizer > datatype tray 18`] = `"wikibase sense (r)"`;
+exports[`Summarizer > datatype tray 18`] = `"wikibase sense specimen"`;
