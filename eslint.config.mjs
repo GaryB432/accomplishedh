@@ -32,6 +32,13 @@ export default defineConfig([
     files: ["**/*.{ts,mts,cts}"],
     rules: {
       "@typescript-eslint/explicit-module-boundary-types": "warn",
+      "@typescript-eslint/no-deprecated": "error",
+    },
+  },
+  {
+    files: ["**/*.spec.{ts,mts,cts}"],
+    rules: {
+      "@typescript-eslint/no-deprecated": "warn",
     },
   },
   {
