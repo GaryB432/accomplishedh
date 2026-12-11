@@ -12,10 +12,6 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
     throw new Error("now must be ISO Date");
   }
 
-  if (!opts.listOnly) {
-    console.error("only listOnly is supported in this version");
-    return;
-  }
   console.log(
     colors.bgBlue(
       colors.white(
@@ -41,12 +37,13 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
     }));
 
   const bar = new ProgressBar({ max: botdPeople.length });
-  let i = 0;
+  let postCount = 0;
 
   for (const botdp of botdPeople) {
     while (true) {
       console.log(colors.cyan(`${botdp.name} ${botdp.yob}`));
-      console.log(bar.show(i + 1) + "\n");
+      console.log(bar.show(postCount + 1) + "\n");
+      botdp.knownFor = "a ".concat(new Date().valueOf().toString());
 
       const { enhancedText, raw, valid } = checkForTweet(botdp);
       console.log(enhancedText);
@@ -58,27 +55,28 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
       if (!valid) {
         console.log(
           `${colors.bgYellowBright(
-            colors.black("Fix and answer N to retry:"),
+            colors.black(
+              opts.listOnly ? "Not sharable" : "Fix and answer N to retry:",
+            ),
           )} ${colors.yellowBright(humanUrl(botdp))}`,
         );
       }
 
-      if (!opts.listOnly) {
+      if (opts.listOnly) {
+        break;
+      } else {
         await copyToClipboard(raw);
         console.log();
         const posted = await askIfPosted();
         console.log();
         if (posted) {
-          i++;
+          postCount++;
           break;
         }
-      } else {
-        i++;
-        break;
       }
     }
   }
-  console.log(colors.cyanBright(` ${today} ${botdPeople.length} posted `));
+  console.log(colors.cyanBright(` ${today} ${postCount} posted `));
 }
 
 async function askIfPosted(): Promise<boolean> {
