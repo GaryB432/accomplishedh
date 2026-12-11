@@ -1,8 +1,8 @@
 import js from "@eslint/js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
-import { defineConfig } from "eslint/config";
 import perfectionist from "eslint-plugin-perfectionist";
+import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
   tseslint.configs.recommendedTypeChecked,
@@ -73,16 +73,5 @@ export default defineConfig([
       },
     },
   },
-  {
-    ignores: [
-      // "**/node_modules/**",
-      "**/dist/**",
-      // "**/build/**",
-      // "**/.svelte-kit/**",
-      // "**/.vercel/**",
-      // "**/coverage/**",
-      // "**/tmp/**",
-      // "**/libraries/wikibase/src/mocks/**",
-    ],
-  },
+  globalIgnores(["**/commands/legacy/", "**/dist/"]),
 ]);
