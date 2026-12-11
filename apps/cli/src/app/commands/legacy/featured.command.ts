@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-deprecated */
 import colors from "picocolors";
 import { join } from "path/posix";
 import { normalize } from "node:path";

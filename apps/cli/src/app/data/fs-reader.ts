@@ -10,6 +10,7 @@ const dataRoot = normalize(join(import.meta.dirname, "../../../", dataPath));
 let everybody: EuroHuman[] | undefined;
 let idBySerial: Record<string, string> | undefined;
 
+/** @deprecated */
 export function readAll(): EuroHuman[] {
   if (!everybody) {
     everybody = [];
@@ -26,6 +27,7 @@ export function readAll(): EuroHuman[] {
   return everybody;
 }
 
+/** @deprecated */
 export function readById(id: string): EuroHuman | undefined {
   const all = readAll();
   return all.filter((h) => h.id === id)[0];
