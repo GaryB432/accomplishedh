@@ -15,3 +15,4 @@ export { WIKIDATA_PERSON_PROPERTIES, propertiesOfInterest } from "./constants";
 export * from "./data/Fetcher";
 export * from "./logic/summarizer";
 export * from "./logic/translators";
+export * as timevalue from "./data/timevalue";
