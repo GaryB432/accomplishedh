@@ -3,9 +3,9 @@ import { confirm } from "@inquirer/prompts";
 
 import { checkForTweet, humanUrl } from "@accomplishedh/social-media";
 
-import { ProgressBar } from "../ProgressBar.js";
-import { type CommandArgs } from "./botd.types.js";
-import { readAll, readById } from "../data/fs-reader.js";
+import { ProgressBar } from "../../ProgressBar";
+import { type CommandArgs } from "../botd.types";
+import { readAll, readById } from "../../data/fs-reader";
 
 export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
   if (!today || today.length !== 10) {

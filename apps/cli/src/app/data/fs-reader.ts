@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-deprecated */
+
 import { join, normalize } from "node:path/posix";
 import { readdirSync, readFileSync } from "node:fs";
 
