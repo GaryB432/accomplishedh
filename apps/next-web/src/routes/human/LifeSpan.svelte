@@ -1,9 +1,12 @@
 <script lang="ts">
+  import { onMount } from "svelte";
+
   import type { ItemEntity, Snak } from "@accomplishedh/wikibase";
 
+  import { DataFetcher } from "@accomplishedh/wikibase/data/Fetcher";
   import {
     WIKIDATA_PERSON_PROPERTIES as P,
-    timevalue,
+    stringify_snak_value,
   } from "@accomplishedh/wikibase";
 
   let { subject }: { subject: ItemEntity } = $props();
@@ -19,8 +22,6 @@
 
   let claims = $derived(subject.claims ?? {});
 
-  // let asdf = [...props_of_interest].reduce((a,b)=>{return a ;})
-
   let lifesnaks = $derived(
     Object.values(claims)
       .flat()
@@ -28,62 +29,78 @@
       .filter((s) => props_of_interest.has(s.property)),
   );
 
-  function pd(s: Snak | undefined): string | undefined {
-    if (s?.datavalue?.type === "time") {
-      const f = timevalue.longDateFrom(s.datavalue);
-      return f;
+  let someLabels = $state<Record<string, string>>({});
+
+  function getValueOfSnak(
+    s: Snak | undefined,
+    labels?: Record<string, string>,
+  ) {
+    return s ? stringify_snak_value(s, labels) : undefined;
+  }
+
+  function assemble(
+    time: Snak | undefined,
+    place: Snak | undefined,
+    cause?: Snak,
+    manner?: Snak,
+  ): string {
+    if (time) {
+      const f = getValueOfSnak(time);
+      if (place && place.datavalue.type === "wikibase-entityid") {
+        const ppp = getValueOfSnak(place, someLabels);
+        const hhh = getValueOfSnak(cause, someLabels);
+        const mmm = getValueOfSnak(manner, someLabels);
+        return [f, ppp, hhh, mmm].filter((str) => str !== void 0).join(", ");
+      }
     }
-    return undefined;
+    return "unknown";
   }
 
   let dob = $derived(lifesnaks.find((s) => s.property === P.DATE_OF_BIRTH));
   let dod = $derived(lifesnaks.find((s) => s.property === P.DATE_OF_DEATH));
+  let pob = $derived(lifesnaks.find((s) => s.property === P.PLACE_OF_BIRTH));
+  let pod = $derived(lifesnaks.find((s) => s.property === P.PLACE_OF_DEATH));
+  let cod = $derived(lifesnaks.find((s) => s.property === P.CAUSE_OF_DEATH));
+  let mod = $derived(lifesnaks.find((s) => s.property === P.MANNER_OF_DEATH));
 
-  let dobs = $derived(pd(dob) ?? "??");
-  let dods = $derived(pd(dod) ?? "??");
+  let dobs = $derived.by(() => {
+    return assemble(dob, pob);
+  });
+  let dods = $derived.by(() => {
+    return assemble(dod, pod, cod, mod);
+  });
 
-  // let snsc = $derived(lifesnaks.map(s=>stringify_snak_value(s)));
-
-  // let my_props = $derived(
-  //   new Set(
-  //     subject
-  //       ? Object.keys(subject.claims ?? {}).toSorted(
-  //           (a, b) => numberPart(a) - numberPart(b),
-  //         )
-  //       : [],
-  //   ),
-  // );
-
-  // let info = $derived({ birth: {}, death: {} });
-
-  // let lifespan_properties = $derived(
-  //   new Set(props_of_interest).intersection(new Set(my_props)),
-  // );
-
-  // function numberPart(propKey: string): number {
-  //   return propKey.startsWith("P") ? parseInt(propKey.slice(1), 10) : NaN;
-  // }
-
-  // let description = $derived(fromDictionary(subject.descriptions));  let message = $state("coming soon you bet");
+  onMount(() => {
+    new DataFetcher(globalThis.fetch)
+      .fetchLabels(
+        [pob, pod, cod, mod]
+          .map((s) =>
+            s && s.datavalue.type === "wikibase-entityid"
+              ? s.datavalue.value.id
+              : "",
+          )
+          .filter((s) => s !== ""),
+      )
+      .then(
+        (ls) => {
+          someLabels = ls;
+        },
+        () => {},
+      );
+  });
 </script>
 
 <article>
   <div>
-    {dobs}
+    {#await dobs then binfo}
+      {binfo}
+    {/await}
   </div>
   <div>
-    {dods}
+    {#await dods then dinfo}
+      {dinfo}
+    {/await}
   </div>
-
-  <!-- 
-
-  {#each lifesnaks as sn}
-    <p>
-      {JSON.stringify(sn)}
-    </p>
-  {/each}
-
- -->
 </article>
 
 <style>
@@ -92,10 +109,7 @@
     box-shadow:
       0 2px 2px 0 var(--some-color),
       0 12px 22px 0 var(--some-color);
-    max-width: 30ch;
     outline: 1px solid var(--some-color);
-    overflow: hidden;
     padding: 0.5em;
-    text-align: center;
   }
 </style>

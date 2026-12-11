@@ -129,9 +129,11 @@ function snakkedEntityId(snak: Snak): string | undefined {
 
 export function stringify_snak_value(
   snak: Snak,
-  labelDictionary: Record<string, string>,
+  labels?: Record<string, string>,
 ): string {
   let stringed: string;
+
+  // labels ??= {};
 
   switch (snak.datavalue.type) {
     case "globecoordinate": {
@@ -157,7 +159,8 @@ export function stringify_snak_value(
     }
     case "wikibase-entityid": {
       const { id } = snak.datavalue.value;
-      const label = labelDictionary[id];
+      const dict = labels ?? { [id]: id.concat(" missing label") };
+      const label = dict[id];
       stringed = label ?? id.concat(" without label");
       break;
     }
