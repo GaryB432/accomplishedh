@@ -31,7 +31,7 @@ prog
     "Skips posts.json and lists post bodies to console for copy/paste",
   )
   .action(async (today: string, opts: SharedOptions) => {
-    const { botdCommand } = await import("./app/commands/legacy/botd.command");
+    const { botdCommand } = await import("./app/commands/next/botd.command");
     void (await botdCommand({ opts, today } as BotdArgs));
   });
 
