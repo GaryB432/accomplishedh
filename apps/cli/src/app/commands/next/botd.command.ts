@@ -1,6 +1,8 @@
 import colors from "picocolors";
 import { confirm } from "@inquirer/prompts";
 
+import type { Portrait } from "@accomplishedh/shared";
+
 import { checkForTweet, humanUrl } from "@accomplishedh/social-media";
 
 import { ProgressBar } from "../../ProgressBar";
@@ -29,12 +31,7 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
     .filter((h) => {
       return h.dob.slice(5, 10) === todayMonthDay;
     })
-    .map((h) => ({
-      ...h,
-      inventory: ["Lit.West", "Science"],
-      knownFor: "a person esteemed for uknown reasons",
-      yob: h.dob.slice(0, 4),
-    }));
+    .map((h) => enrichPersonData(h));
 
   const bar = new ProgressBar({ max: botdPeople.length });
   let postCount = 0;
@@ -77,6 +74,30 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
     }
   }
   console.log(colors.cyanBright(` ${today} ${postCount} posted `));
+}
+
+function enrichPersonData(h: {
+  dob: string;
+  id: string;
+  name: string;
+  serial: string | undefined;
+  portrait: Portrait;
+}): {
+  inventory: string[];
+  knownFor: string;
+  yob: string;
+  dob: string;
+  id: string;
+  name: string;
+  serial: string | undefined;
+  portrait: Portrait;
+} {
+  return {
+    ...h,
+    inventory: ["Lit.West", "Science"],
+    knownFor: "a person esteemed for uknown reasons",
+    yob: h.dob.slice(0, 4),
+  };
 }
 
 async function askIfPosted(): Promise<boolean> {

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join, normalize } from "node:path";
 
-import type { Portrait } from "@accomplishedh/shared";
+import type { EsteemedIndividual } from "../../shared";
 
 export const dataPath = "apps/next-web/src/lib/data";
 
@@ -12,25 +12,17 @@ type UserDetails = {
 };
 
 export function toEsteemedIndividual(s: UserDetails): EsteemedIndividual {
-  const serial = "-1";
+  // const serial = "-1";
   const portrait = { img: { src: "tbd" } };
 
   const esteemedIndividual = {
     ...s,
     id: s.wb,
     portrait,
-    serial,
+    serial: undefined,
   };
   return esteemedIndividual;
 }
-
-type EsteemedIndividual = {
-  dob: string;
-  id: string;
-  name: string;
-  serial: string;
-  portrait: Portrait;
-};
 
 export const dataRoot = normalize(
   join(import.meta.dirname, "../../..", dataPath),
