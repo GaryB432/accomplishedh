@@ -3,6 +3,7 @@
 
   import type { ItemEntity, Snak } from "@accomplishedh/wikibase";
 
+  import { onlyDefined } from "@accomplishedh/shared";
   import { DataFetcher } from "@accomplishedh/wikibase/data/Fetcher";
   import {
     WIKIDATA_PERSON_PROPERTIES as P,
@@ -50,7 +51,7 @@
         const ppp = getValueOfSnak(place, someLabels);
         const hhh = getValueOfSnak(cause, someLabels);
         const mmm = getValueOfSnak(manner, someLabels);
-        return [f, ppp, hhh, mmm].filter((str) => str !== void 0).join(", ");
+        return onlyDefined([f, ppp, hhh, mmm]).join(", ");
       }
     }
     return "unknown";

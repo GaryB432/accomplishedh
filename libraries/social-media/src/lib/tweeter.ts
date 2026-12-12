@@ -1,5 +1,7 @@
 import type { FowRootCategoryV1 } from "@accomplishedh/shared/lib/dto.types";
 
+import { onlyDefined } from "@accomplishedh/shared";
+
 import { coolors } from "./style-functions.js";
 
 const twitter = {
@@ -40,10 +42,6 @@ type CheckedTweet = {
   raw: string;
   valid: boolean;
 };
-
-function onlyDefined<T>(a: Array<T | undefined>): Array<T> {
-  return a.filter((s) => s !== void 0);
-}
 
 export function checkForTweet(human: LaudedIndividual): CheckedTweet {
   const inventories = (

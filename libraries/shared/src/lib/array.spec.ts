@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { split } from "./array";
+import { onlyDefined, split } from "./array";
 
 describe("Array", () => {
   test("splits", () => {
@@ -12,5 +12,19 @@ describe("Array", () => {
       [5, 6, 7, 8, 9],
       [10, 11],
     ]);
+  });
+
+  test("splits", () => {
+    const anser = onlyDefined([
+      undefined,
+      void 0,
+      "A",
+      undefined,
+      "B",
+      6,
+      undefined,
+    ]);
+    expect(anser.some((f) => f === void 0)).toBeFalsy();
+    expect(anser.length).toEqual(3);
   });
 });

@@ -16,7 +16,7 @@
   import Share from "$lib/components/Share.svelte";
   import { flags } from "$lib/states/flags.svelte";
 
-  import type { Property } from "@accomplishedh/shared";
+  import { onlyDefined, type Property } from "@accomplishedh/shared";
   import {
     type SummarizedEntity,
     type ItemEntity,
@@ -45,13 +45,13 @@
   );
 
   let osfProps: Property[] = $derived(
-    ["adultbasic", "era"]
-      .map<Property>((propName, seq) => {
+    onlyDefined(
+      ["adultbasic", "era"].map<Property>((propName, seq) => {
         const h = data.human as unknown as Record<string, string>;
         const value = h[propName];
         return { name: propName, seq, source: "osf", value };
-      })
-      .filter((f) => f.value !== void 0),
+      }),
+    ),
   );
 
   let kfbox: HTMLInputElement | undefined = $state();
