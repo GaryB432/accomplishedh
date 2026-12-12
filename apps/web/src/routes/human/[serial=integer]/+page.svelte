@@ -107,19 +107,6 @@
 
   let image = $derived(ogImage(data.human.portrait));
 
-  // let { claims } = $derived(entity);
-  // let imgClaims = $derived(claims ? claims[P.IMAGE] : []);
-
-  // let portraitsPromise = $derived(
-  //   Promise.all(
-  //     browser && imgClaims
-  //       ? imgClaims.map(async (claim) => {
-  //           return await ΘgetPortraitFromClaim(claim, fetch);
-  //         })
-  //       : []
-  //   )
-  // );
-
   let dialog: HTMLDialogElement | null = $state(null);
 
   function isClean(text: string): boolean {

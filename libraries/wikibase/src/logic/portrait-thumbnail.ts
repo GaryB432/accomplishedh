@@ -12,19 +12,24 @@ export async function refreshPortraitThumbnails(
     .filter((h) => h.entity && h.entity.id)
     .map((h) => h.entity!.id);
 
-  const commonsPagesMap = await df.fetchCommonsPages(filteredEntityIds);
+  if (filteredEntityIds.length > 0) {
+    const commonsPagesMap = await df.fetchCommonsPages(filteredEntityIds);
 
-  const pageMap = Object.values(commonsPagesMap).reduce(
-    (a, page) => {
-      a[page.title] = page;
-      return a;
-    },
-    {} as Record<string, CommonsPage>,
-  );
+    const pageMap = Object.values(commonsPagesMap).reduce(
+      (a, page) => {
+        a[page.title] = page;
+        return a;
+      },
+      {} as Record<string, CommonsPage>,
+    );
 
-  humans.forEach((h) => {
-    h.portrait = freshNewPortrait(pageMap[h.entity!.id], width);
-  });
+    humans.forEach((h) => {
+      h.portrait = freshNewPortrait(pageMap[h.entity!.id], width);
+    });
+  } else {
+    console.error(JSON.stringify(humans.at(0)?.entity, undefined, 2));
+    console.error("no entities here");
+  }
 }
 
 function freshNewPortrait(

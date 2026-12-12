@@ -7,37 +7,24 @@ import { serialize } from "../data/globe-coordinate-value";
 
 const datatype_info_map = new Map([
   ["commonsMedia", true],
+  ["entity-schema", false],
   ["external-id", true],
+  ["geo-shape", false],
   ["globe-coordinate", true],
+  ["math", false],
   ["monolingualtext", true],
+  ["musical-notation", false],
   ["quantity", true],
   ["string", true],
+  ["tabular-data", false],
   ["time", true],
   ["url", true],
+  ["wikibase-form", false],
   ["wikibase-item", true],
+  ["wikibase-lexeme", false],
+  ["wikibase-property", false],
+  ["wikibase-sense", false],
 ]);
-
-// const propertiesOfInterest = new Set([
-//   P.AWARD_RECEIVED,
-//   P.CAUSE_OF_DEATH,
-//   P.COUNTRY_OF_CITIZENSHIP,
-//   P.DATE_OF_BIRTH,
-//   P.DATE_OF_DEATH,
-//   P.FAMILY_NAME,
-//   P.FIELD_OF_WORK,
-//   P.GENDER,
-//   P.GIVEN_NAME,
-//   P.IMAGE,
-//   P.LANGUAGE_SPOKEN,
-//   P.MANNER_OF_DEATH,
-//   P.NATIVE_LANGUAGE,
-//   P.NOTABLE_WORK,
-//   P.OCCUPATION,
-//   P.PLACE_OF_BIRTH,
-//   P.PLACE_OF_DEATH,
-//   P.POSITION_HELD,
-//   P.RESIDENCE,
-// ]);
 
 export async function summarize(
   entity: ItemEntity,
@@ -99,7 +86,7 @@ async function fetch_label_dictionary(
     .flat();
 
   const wikibase_entity_snaks = givenSnaks.filter((s) =>
-    datatype_info_map.has(s.datatype),
+    datatype_info_map.get(s.datatype),
   );
 
   const snaks_of_interest = wikibase_entity_snaks;
@@ -140,60 +127,46 @@ function snakkedEntityId(snak: Snak): string | undefined {
   return undefined;
 }
 
-function stringify_snak_value(
+export function stringify_snak_value(
   snak: Snak,
-  labelDictionary: Record<string, string>,
+  labels?: Record<string, string>,
 ): string {
-  const { datatype, datavalue } = snak;
-  let stringed = JSON.stringify({ datatype, datavalue });
+  let stringed: string;
 
-  switch (datatype) {
-    case "commonsMedia": {
-      // TODO handle commonsMedia #224
-      stringed = datavalue.value;
+  // labels ??= {};
+
+  switch (snak.datavalue.type) {
+    case "globecoordinate": {
+      stringed = serialize(snak.datavalue) ?? "?";
       break;
     }
-    case "external-id": {
-      stringed = datavalue.value;
+    case "monolingualtext": {
+      stringed = JSON.stringify(snak);
       break;
     }
-    case "globe-coordinate": {
-      stringed =
-        datavalue.type === "globecoordinate" ? serialize(datavalue) : "?";
-      break;
-    }
-    case "monolingualtext":
-    case "quantity":
-    case "wikibase-form":
-    case "wikibase-lexeme": {
-      // skip these from the get-go;
+    case "quantity": {
+      const { amount, unit } = snak.datavalue.value;
+      stringed = [amount, unit].join(" ");
       break;
     }
     case "string": {
-      stringed = datavalue.value;
+      stringed = snak.datavalue.value;
       break;
     }
     case "time": {
-      stringed = datavalue.type === "time" ? longDateFrom(datavalue) : "?";
+      stringed = longDateFrom(snak.datavalue) ?? "?";
       break;
     }
-    case "url": {
-      stringed = datavalue.value;
-      break;
-    }
-    case "wikibase-item": {
-      if (datavalue.type === "wikibase-entityid") {
-        stringed =
-          labelDictionary[datavalue.value.id] ??
-          datavalue.value.id.concat(" without label");
-      } else {
-        stringed = datavalue.value;
-      }
+    case "wikibase-entityid": {
+      const { id } = snak.datavalue.value;
+      const dict = labels ?? { [id]: id.concat(" missing label") };
+      const label = dict[id];
+      stringed = label ?? id.concat(" without label");
       break;
     }
     default: {
-      console.log(JSON.stringify({ t: datatype, UNHANDLED: snak }));
-      stringed = datatype.concat(" NO IDEA");
+      console.log(JSON.stringify({ snak, UNHANDLED: snak.datatype }));
+      stringed = snak.datatype.concat(" <- UNHANDLED");
       break;
     }
   }

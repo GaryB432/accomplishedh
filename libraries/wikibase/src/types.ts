@@ -162,5 +162,3 @@ type Summary = {
   };
 };
 export type SummarizedEntity = ItemEntity & Summary;
-
-export * from "./constants";

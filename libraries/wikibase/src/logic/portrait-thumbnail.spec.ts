@@ -2,10 +2,10 @@ import { describe, expect, test } from "vitest";
 
 import { type WikiHuman } from "@accomplishedh/shared";
 
+import { USER_AGENT } from "../constants";
 import { DataFetcher } from "../data/Fetcher";
 import { refreshPortraitThumbnails } from "./portrait-thumbnail";
 import {
-  USER_AGENT,
   type CommonsPage,
   type CommonsPages,
   type CommonsResponse,
