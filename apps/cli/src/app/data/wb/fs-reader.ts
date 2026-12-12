@@ -1,11 +1,35 @@
 import { readFileSync } from "node:fs";
 import { join, normalize } from "node:path";
 
+import type { Portrait } from "@accomplishedh/shared";
+
 export const dataPath = "apps/next-web/src/lib/data";
 
+type UserDetails = {
+  wb: string;
+  dob: string;
+  name: string;
+};
+
+export function toEsteemedIndividual(s: UserDetails): EsteemedIndividual {
+  const serial = "-1";
+  const portrait = { img: { src: "tbd" } };
+
+  const esteemedIndividual = {
+    ...s,
+    id: s.wb,
+    portrait,
+    serial,
+  };
+  return esteemedIndividual;
+}
+
 type EsteemedIndividual = {
+  dob: string;
   id: string;
   name: string;
+  serial: string;
+  portrait: Portrait;
 };
 
 export const dataRoot = normalize(
@@ -13,36 +37,15 @@ export const dataRoot = normalize(
 );
 
 let everybody: EsteemedIndividual[] | undefined;
-let idBySerial: Record<string, string> | undefined;
-
-const localeCompareEsteemedIndividuals = (
-  a: EsteemedIndividual,
-  b: EsteemedIndividual,
-): number => {
-  const normalizeEntityId = (entityId: string) => {
-    if (!entityId.startsWith("Q")) throw new Error("do not");
-
-    return "Q" + entityId.slice(1).padStart(9, "0");
-  };
-  return normalizeEntityId(a.id).localeCompare(normalizeEntityId(b.id));
-};
 
 export function readAll(): EsteemedIndividual[] {
   if (!everybody) {
     const dto = JSON.parse(
       readFileSync(join(dataRoot, "identifiers.json"), "utf-8"),
-    ) as Array<{ wb: string; name: string }>;
-    everybody = dto
-      .map<EsteemedIndividual>((s) => {
-        return { id: s.wb, name: s.name };
-      })
-      .toSorted(localeCompareEsteemedIndividuals);
+    ) as Array<UserDetails>;
+    everybody = dto.map<EsteemedIndividual>((s) => {
+      return toEsteemedIndividual(s);
+    });
   }
   return everybody;
-}
-
-export function readById(_id: string): EsteemedIndividual | undefined {
-  throw new Error("not supported");
-  // const all = readAll();
-  // return all[0];
 }

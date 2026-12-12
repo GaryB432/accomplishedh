@@ -1,8 +1,4 @@
-/* eslint-disable no-useless-assignment */
-import {
-  type EuroHuman,
-  highlightDefiniteArticle,
-} from "@accomplishedh/shared";
+import { highlightDefiniteArticle, type Portrait } from "@accomplishedh/shared";
 
 import { coolors } from "./style-functions.js";
 
@@ -14,6 +10,22 @@ const twitter = {
       validRangeEnd: Math.min(280, t.length) - 1,
     };
   },
+};
+
+type LaudedIndividual = {
+  id: string;
+  // dob: string;
+  // era: string;
+  yob: string;
+  name: string;
+  // death: string;
+  serial: string | undefined;
+  // osfName: string;
+  knownFor: string;
+  // adultbasic: string;
+  // portrait: Portrait;
+  // adultregion: string;
+  inventory: string | string[];
 };
 
 const htags: Record<string, string> = {
@@ -29,9 +41,7 @@ type CheckedTweet = {
   valid: boolean;
 };
 
-export function checkForTweet(
-  human: Pick<EuroHuman, "inventory" | "knownFor" | "name" | "serial" | "yob">,
-): CheckedTweet {
+export function checkForTweet(human: LaudedIndividual): CheckedTweet {
   const inventories = Array.isArray(human.inventory)
     ? human.inventory
     : [human.inventory];
@@ -47,7 +57,7 @@ export function checkForTweet(
 
   let enhancedText = coolors.good(text);
 
-  let valid = true;
+  let valid: boolean;
 
   const hda = highlightDefiniteArticle(human.knownFor);
 
@@ -83,14 +93,16 @@ export function checkForTweet(
   return { enhancedText, raw, valid };
 }
 
-export function humanUrl(human: Pick<EuroHuman, "serial">): string {
-  return `https://humanaccomplishment.com/human/${human.serial}`;
+export function humanUrl(human: LaudedIndividual): string {
+  return human.serial
+    ? `https://humanaccomplishment.com/human/${human.serial}`
+    : `https://accomplishedh-next-web.vercel.app/human/${human.id}`;
 }
 
 function checkForFootnotes(text: string): CheckedTweet {
   const parts: string[] = [];
   let ctext = text;
-  let match: null | RegExpMatchArray = null;
+  let match: null | RegExpMatchArray;
   do {
     match = ctext.match(/\s*\[\d+\]/);
     if (match) {

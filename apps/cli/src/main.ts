@@ -1,8 +1,8 @@
 import { cac } from "cac";
 
-import type { SharedOptions } from "./app/shared.js";
-import type { CommandArgs as BotdArgs } from "./app/commands/botd.types.js";
-import type { CommandArgs as FeaturedArgs } from "./app/commands/featured.types.js";
+import type { SharedOptions } from "./app/shared";
+import type { CommandArgs as BotdArgs } from "./app/commands/botd.types";
+import type { CommandArgs as FeaturedArgs } from "./app/commands/featured.types";
 
 const prog = cac("ha");
 
@@ -17,7 +17,7 @@ prog
   .option("-d, --dry-run", "Do not write changes to disk")
   .action(async (start: string, opts: SharedOptions) => {
     const { featuredCommand } =
-      await import("./app/commands/next/featured.command.js");
+      await import("./app/commands/next/featured.command");
     featuredCommand({ opts, start } as FeaturedArgs);
   });
 
@@ -31,7 +31,7 @@ prog
     "Skips posts.json and lists post bodies to console for copy/paste",
   )
   .action(async (today: string, opts: SharedOptions) => {
-    const { botdCommand } = await import("./app/commands/botd.command.js");
+    const { botdCommand } = await import("./app/commands/next/botd.command");
     void (await botdCommand({ opts, today } as BotdArgs));
   });
 

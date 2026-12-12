@@ -3,19 +3,15 @@ import { confirm } from "@inquirer/prompts";
 
 import { checkForTweet, humanUrl } from "@accomplishedh/social-media";
 
-import { ProgressBar } from "../ProgressBar.js";
-import { type CommandArgs } from "./botd.types.js";
-import { readAll, readById } from "../data/fs-reader.js";
+import { ProgressBar } from "../../ProgressBar";
+import { type CommandArgs } from "../botd.types";
+import { readAll } from "../../data/wb/fs-reader";
 
 export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
   if (!today || today.length !== 10) {
     throw new Error("now must be ISO Date");
   }
 
-  if (!opts.listOnly) {
-    console.error("only listOnly is supported in this version");
-    return;
-  }
   console.log(
     colors.bgBlue(
       colors.white(
@@ -26,48 +22,61 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
   console.log(colors.gray("https://www.facebook.com/AccomplishedH"));
 
   const everybody = readAll();
-  const botdEuros = everybody.filter((h) => h.dob === today.slice(5, 10));
 
-  const bar = new ProgressBar({ max: botdEuros.length });
-  let i = 0;
+  const todayMonthDay = today.slice(5, 10);
 
-  for (const botdh of botdEuros) {
+  const botdPeople = everybody
+    .filter((h) => {
+      return h.dob.slice(5, 10) === todayMonthDay;
+    })
+    .map((h) => ({
+      ...h,
+      inventory: ["Lit.West", "Science"],
+      knownFor: "a person esteemed for uknown reasons",
+      yob: h.dob.slice(0, 4),
+    }));
+
+  const bar = new ProgressBar({ max: botdPeople.length });
+  let postCount = 0;
+
+  for (const botdp of botdPeople) {
     while (true) {
-      const human = readById(botdh.id)!;
-      console.log(colors.cyan(`${human.name} ${human.yob}`));
-      console.log(bar.show(i + 1) + "\n");
+      console.log(colors.cyan(`${botdp.name} ${botdp.yob}`));
+      console.log(bar.show(postCount + 1) + "\n");
+      botdp.knownFor = "a ".concat(new Date().valueOf().toString());
 
-      const { enhancedText, raw, valid } = checkForTweet(human);
+      const { enhancedText, raw, valid } = checkForTweet(botdp);
       console.log(enhancedText);
 
-      if (!("src" in human.portrait.img)) {
+      if (!("src" in botdp.portrait.img)) {
         console.log(colors.yellowBright("Note: No portrait src"));
       }
 
       if (!valid) {
         console.log(
           `${colors.bgYellowBright(
-            colors.black("Fix and answer N to retry:"),
-          )} ${colors.yellowBright(humanUrl(human))}`,
+            colors.black(
+              opts.listOnly ? "Not sharable" : "Fix and answer N to retry:",
+            ),
+          )} ${colors.yellowBright(humanUrl(botdp))}`,
         );
       }
 
-      if (!opts.listOnly) {
+      if (opts.listOnly) {
+        break;
+      } else {
         await copyToClipboard(raw);
         console.log();
         const posted = await askIfPosted();
         console.log();
         if (posted) {
-          i++;
+          postCount++;
           break;
         }
-      } else {
-        i++;
-        break;
       }
     }
   }
-  console.log(colors.cyanBright(` ${today} ${botdEuros.length} posted `));
+  console.log(colors.cyanBright(` ${today} ${postCount} posted `));
 }
 
 async function askIfPosted(): Promise<boolean> {
