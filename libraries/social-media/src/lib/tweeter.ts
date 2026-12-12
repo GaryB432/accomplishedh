@@ -1,4 +1,6 @@
-import { highlightDefiniteArticle, type Portrait } from "@accomplishedh/shared";
+import type { FowRootCategoryV1 } from "@accomplishedh/shared/lib/dto.types";
+
+import { highlightDefiniteArticle } from "@accomplishedh/shared";
 
 import { coolors } from "./style-functions.js";
 
@@ -28,10 +30,10 @@ type LaudedIndividual = {
   inventory: string | string[];
 };
 
-const htags: Record<string, string> = {
-  "Art.West": "#art",
-  "Lit.West": "#literature",
-  "Music.West": "#music",
+const htags: Record<FowRootCategoryV1, string> = {
+  Art: "#art",
+  Lit: "#literature",
+  Music: "#music",
   Science: "#science",
 };
 
@@ -42,9 +44,9 @@ type CheckedTweet = {
 };
 
 export function checkForTweet(human: LaudedIndividual): CheckedTweet {
-  const inventories = Array.isArray(human.inventory)
-    ? human.inventory
-    : [human.inventory];
+  const inventories = (
+    Array.isArray(human.inventory) ? human.inventory : [human.inventory]
+  ) as FowRootCategoryV1[];
 
   const tags = [
     "#botd",

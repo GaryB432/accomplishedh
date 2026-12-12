@@ -3,13 +3,17 @@ import { confirm } from "@inquirer/prompts";
 
 import { firstAndOnly } from "@accomplishedh/shared";
 import { checkForTweet, humanUrl } from "@accomplishedh/social-media";
-import { DataFetcher, type IDataFetcher } from "@accomplishedh/wikibase";
+import {
+  DataFetcher,
+  type IDataFetcher,
+  type ItemEntity,
+} from "@accomplishedh/wikibase";
 
 import type { EsteemedIndividual } from "../../shared";
 
 import { ProgressBar } from "../../ProgressBar";
 import { type CommandArgs } from "../botd.types";
-import { readAll } from "../../data/wb/fs-reader";
+import { readFows, readAll } from "../../data/wb/fs-reader";
 
 type EnrichedPerson = EsteemedIndividual & {
   inventory: string[];
@@ -20,6 +24,13 @@ type EnrichedPerson = EsteemedIndividual & {
 const CI = false;
 
 const omdf = new DataFetcher(globalThis.fetch);
+
+const fows = new Map(
+  Object.entries(readFows()).map(([qid, fowDetail]) => [
+    qid,
+    [...new Set(fowDetail.fows.map((f) => f.category))],
+  ]),
+);
 
 export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
   if (!today || today.length !== 10) {
@@ -92,35 +103,34 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
 }
 
 async function enrichPersonData(
-  h: EsteemedIndividual,
+  subject: EsteemedIndividual,
   df: IDataFetcher,
 ): Promise<EnrichedPerson> {
   if (CI) {
     return {
-      ...h,
+      ...subject,
       inventory: ["Lit.West", "Science"],
       knownFor: "a person esteemed for continuous integration",
-      yob: h.dob.slice(0, 4),
+      yob: subject.dob.slice(0, 4),
     };
   }
-  const m = await df.fetchEntities([h.id], ["labels", "descriptions", "info"]);
-  if (!m) {
-    throw new Error("no entity");
-  }
+  const maybeEntities = await df.fetchEntities(
+    [subject.id],
+    ["labels", "descriptions", "info"],
+  );
 
-  const entity = firstAndOnly(m);
+  const entity = firstAndOnly(maybeEntities) as ItemEntity;
 
-  if (entity?.type === "item") {
-    // const summarized = await summarize(entity, df);
+  const inventory = fows.get(entity.id) ?? [];
 
-    console.log(JSON.stringify({ entity }, undefined, 2));
-  }
-  return {
-    ...h,
-    inventory: ["Lit.West", "Science"],
+  const personProfile = {
+    ...subject,
+    inventory,
     knownFor: "a person esteemed for uknown reasons",
-    yob: h.dob.slice(0, 4),
+    yob: subject.dob.slice(0, 4),
   };
+  console.log(JSON.stringify({ personProfile }, undefined, 2));
+  return personProfile;
 }
 
 async function askIfPosted(): Promise<boolean> {

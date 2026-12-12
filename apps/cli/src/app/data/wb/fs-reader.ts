@@ -1,6 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join, normalize } from "node:path";
 
+import type {
+  FieldsOfWorkDatasetV1,
+  FieldsOfWorkSummaryV1,
+} from "@accomplishedh/shared/lib/dto.types";
+
 import type { EsteemedIndividual } from "../../shared";
 
 export const dataPath = "apps/next-web/src/lib/data";
@@ -12,7 +17,6 @@ type UserDetails = {
 };
 
 export function toEsteemedIndividual(s: UserDetails): EsteemedIndividual {
-  // const serial = "-1";
   const portrait = { img: { src: "tbd" } };
 
   const esteemedIndividual = {
@@ -30,6 +34,11 @@ export const dataRoot = normalize(
 );
 
 let everybody: EsteemedIndividual[] | undefined;
+let fowData: FieldsOfWorkDatasetV1 = {
+  generatedAt: "",
+  people: { Q89: { fows: [] } },
+  schemaVersion: 1,
+};
 
 export function readAll(): EsteemedIndividual[] {
   if (!everybody) {
@@ -41,4 +50,13 @@ export function readAll(): EsteemedIndividual[] {
     });
   }
   return everybody;
+}
+
+export function readFows(): Record<string, FieldsOfWorkSummaryV1> {
+  const f = readFileSync(
+    join(dataRoot, "wikibase/fields-of-work.json"),
+    "utf-8",
+  );
+  fowData = JSON.parse(f) as FieldsOfWorkDatasetV1;
+  return fowData.people;
 }
