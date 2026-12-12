@@ -36,6 +36,7 @@ describe("Tweeter", () => {
     const { enhancedText, raw, valid } = checkForTweet({
       ...martin,
       knownFor: "a fine gentleman",
+      serial: undefined,
     });
     expect(valid).toBeTruthy();
     expect(raw).toEqual(
@@ -49,6 +50,7 @@ describe("Tweeter", () => {
     const { enhancedText, raw, valid } = checkForTweet({
       ...martin,
       knownFor: "just BS",
+      serial: undefined,
     });
     expect(valid).toBeFalsy();
     expect(raw).toEqual(
@@ -64,6 +66,7 @@ describe("Tweeter", () => {
       ...martin,
       knownFor:
         "a Lorem, ipsum dolor sit amet consectetur adipisicing elit. Tempore at repellendus nemo laborum voluptas, nesciunt veniam obcaecati suscipit inventore exercitationem tempora vitae odit alias necessitatibus. Cum voluptates autem corrupti repudiandae! Now is the time for all good men to come to the aid of their country!",
+      serial: undefined,
     });
     expect(valid).toBeFalsy();
     expect(raw).toEqual(
@@ -78,6 +81,7 @@ describe("Tweeter", () => {
     const { enhancedText, raw, valid } = checkForTweet({
       ...martin,
       knownFor: "a figure [1] in the world",
+      serial: undefined,
     });
     expect(raw).toEqual(
       "Born this day 1851. a figure [1] in the world #botd #humans #science #humanaccomplishment https://accomplishedh-next-web.vercel.app/human/Q25539274",
@@ -95,10 +99,10 @@ describe("Tweeter", () => {
     });
     expect(valid).toBeFalsy();
     expect(raw).toEqual(
-      "Born this day 1851. an important figure[1] in the world of unit testing[205] #botd #humans #science #humanaccomplishment https://accomplishedh-next-web.vercel.app/human/Q25539274",
+      "Born this day 1851. an important figure[1] in the world of unit testing[205] #botd #humans #science #humanaccomplishment https://humanaccomplishment.com/human/631",
     );
     expect(enhancedText).toEqual(
-      "g[Born this day 1851. an important figure]w[[1]]g[ in the world of unit testing]w[[205]]g[ #botd #humans #science #humanaccomplishment https://accomplishedh-next-web.vercel.app/human/Q25539274]",
+      "g[Born this day 1851. an important figure]w[[1]]g[ in the world of unit testing]w[[205]]g[ #botd #humans #science #humanaccomplishment https://humanaccomplishment.com/human/631]",
     );
   });
 });

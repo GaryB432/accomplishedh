@@ -94,9 +94,9 @@ export function checkForTweet(human: LaudedIndividual): CheckedTweet {
 }
 
 export function humanUrl(human: LaudedIndividual): string {
-  return human.id
-    ? `https://accomplishedh-next-web.vercel.app/human/${human.id}`
-    : `https://humanaccomplishment.com/human/${human.serial}`;
+  return human.serial
+    ? `https://humanaccomplishment.com/human/${human.serial}`
+    : `https://accomplishedh-next-web.vercel.app/human/${human.id}`;
 }
 
 function checkForFootnotes(text: string): CheckedTweet {
