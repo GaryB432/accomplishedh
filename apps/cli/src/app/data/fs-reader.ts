@@ -1,6 +1,7 @@
-import { type EuroHuman } from "@accomplishedh/shared";
-import { readdirSync, readFileSync } from "node:fs";
 import { join, normalize } from "node:path/posix";
+import { readdirSync, readFileSync } from "node:fs";
+
+import { type EuroHuman } from "@accomplishedh/shared";
 
 export const dataPath = "apps/web/static/data";
 

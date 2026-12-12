@@ -17,9 +17,13 @@
   import { flags } from "$lib/states/flags.svelte";
 
   import type { Property } from "@accomplishedh/shared";
-  import { type Entity } from "@accomplishedh/wikibase";
+  import {
+    type SummarizedEntity,
+    type ItemEntity,
+  } from "@accomplishedh/wikibase";
 
   import { imageSearchUrl, ogImage, socialMediaDescription } from "../helpers";
+  import HumanPreviewLink from "../HumanPreviewLink.svelte";
   import ReasonatorLink from "../ReasonatorLink.svelte";
   import WikibasePanel from "../WikibasePanel.svelte";
   import type { PageData } from "./$types";
@@ -29,6 +33,16 @@
   }
 
   let { data }: Props = $props();
+
+  let labels = $derived(data.labels ?? {});
+
+  let summarized = $derived<SummarizedEntity>(
+    data.summarized ?? {
+      id: "",
+      type: "item",
+      summary: { claims: {}, fun: true },
+    },
+  );
 
   let osfProps: Property[] = $derived(
     ["adultbasic", "era"]
@@ -66,7 +80,7 @@
     `//en.wikipedia.org/wiki?curid=${data.human.sr!.pageid}`,
   );
 
-  let entity: Entity = $derived(
+  let entity: ItemEntity = $derived(
     data.human.entity
       ? { ...data.human.entity, type: "item" }
       : { id: "", type: "item" },
@@ -93,19 +107,6 @@
 
   let image = $derived(ogImage(data.human.portrait));
 
-  // let { claims } = $derived(entity);
-  // let imgClaims = $derived(claims ? claims[P.IMAGE] : []);
-
-  // let portraitsPromise = $derived(
-  //   Promise.all(
-  //     browser && imgClaims
-  //       ? imgClaims.map(async (claim) => {
-  //           return await ΘgetPortraitFromClaim(claim, fetch);
-  //         })
-  //       : []
-  //   )
-  // );
-
   let dialog: HTMLDialogElement | null = $state(null);
 
   function isClean(text: string): boolean {
@@ -115,12 +116,6 @@
     const footnoteRegex = /\s*\[\d+\]/g;
     return text.replaceAll(footnoteRegex, "").trim();
   }
-  let entityOnNextWeb = $derived(
-    new URL(
-      ["human", entity.id].join("/"),
-      "https://accomplishedh-next-web.vercel.app/",
-    ),
-  );
 </script>
 
 <svelte:window
@@ -151,11 +146,7 @@
   <div class="header">
     <div class="hn">{name}</div>
     <div class="re">
-      <a
-        rel="external nofollow noopener noreferrer"
-        target="_blank"
-        href={entityOnNextWeb.href}>Preview Next Web</a
-      >
+      <HumanPreviewLink {entity}></HumanPreviewLink>
       <ReasonatorLink {entity}></ReasonatorLink>
     </div>
   </div>
@@ -237,10 +228,8 @@
         </li>
       </ul>
     </div>
-    {#if flags.wikibaseFeatures}
-      {#if entity}
-        <WikibasePanel entity={{ ...entity, type: "item" }}></WikibasePanel>
-      {/if}
+    {#if flags.wikibaseFeatures && summarized}
+      <WikibasePanel entity={summarized} {labels}></WikibasePanel>
     {:else}
       <PropsBox propz={derivedProps}></PropsBox>
     {/if}
@@ -366,15 +355,19 @@
         type="button"
         onclick={() => {
           dialog!.showModal();
-        }}>UPDATE</button
+        }}
       >
+        UPDATE
+      </button>
       <button
         type="button"
         aria-label="close"
         onclick={() => {
           showAdminPanel = false;
-        }}>&times;</button
+        }}
       >
+        &times;
+      </button>
     </div>
     <div>
       {id}
@@ -567,14 +560,6 @@
     display: flex;
     align-items: center;
     font-size: 11px;
-    & > a {
-      border: 0.2em solid var(--primary-color);
-      font-weight: bold;
-      padding: 0.5em;
-      text-decoration: none;
-      color: var(--primary-color);
-      border-radius: 1em;
-    }
   }
 
   .see-also {

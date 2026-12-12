@@ -1,93 +1,71 @@
-import { batchify } from "@accomplishedh/shared";
-import * as wbApi from "../data/api";
-import { serialize } from "../data/globe-coordinate-value";
-import { isoFrom } from "../data/timevalue";
-import type { Entity, EntityId } from "../types";
 import type { Snak } from "../types/snaks";
-import { fromDictionary } from "./translators";
+import type { IDataFetcher } from "../data/Fetcher";
+import type { Claims, ItemEntity, SummarizedEntity } from "../types";
 
-/** @deprecated */
-export type SummarizedEntities = Record<EntityId, SummarizedEntity>;
-
-/** @deprecated */
-export type SummarizedEntity = Entity & Summary;
-
-export type Summary = {
-  summary: {
-    claims: Record<string, string[]>;
-    fun: boolean;
-  };
-};
+import { longDateFrom } from "../data/timevalue";
+import { serialize } from "../data/globe-coordinate-value";
 
 const datatype_info_map = new Map([
   ["commonsMedia", true],
+  ["entity-schema", false],
+  ["external-id", true],
+  ["geo-shape", false],
   ["globe-coordinate", true],
+  ["math", false],
   ["monolingualtext", true],
+  ["musical-notation", false],
   ["quantity", true],
   ["string", true],
+  ["tabular-data", false],
   ["time", true],
   ["url", true],
+  ["wikibase-form", false],
   ["wikibase-item", true],
+  ["wikibase-lexeme", false],
+  ["wikibase-property", false],
+  ["wikibase-sense", false],
 ]);
 
-/**
- * Get WikiData labels for a record of identifiers
- *
- * @param id_record an object whose keys are the wikidata IDs to apply
- * @returns an object whose entries are the english labels for the wikidata items
- * @deprecated
- */
-export async function labelify(
-  id_record: Record<string, unknown>,
-): Promise<Record<string, string>> {
-  const label_record: Record<string, string> = {};
-  const batches = batchify(Object.keys(id_record));
-  for (const batch of batches) {
-    const labeled_people = await wbApi.fetchEntities(batch, ["labels"]);
+export async function summarize(
+  entity: ItemEntity,
+  df: IDataFetcher,
+): Promise<SummarizedEntity> {
+  const subject: ItemEntity = { ...entity };
 
-    for (const ent of Object.values(labeled_people)) {
-      label_record[ent.id] = fromDictionary(ent.labels); // .concat('@@');
-    }
+  if (!subject.claims) {
+    throw new Error("missing claims");
   }
-  return label_record;
-}
 
-/** @deprecated */
-export async function summarize(entity: Entity): Promise<SummarizedEntity> {
-  const subject = { ...entity };
-  // const summary = { fun: false, claims: { coming: 'soon' } };
-
-  // console.log(JSON.stringify(subject, undefined, 8));
-
-  //
-
-  const dictionary =
-    (await fetch_label_dictionary_for_claimed_entities(subject)) ?? {};
-
-  // const claims = entity.claims ?? {};
+  const entityLabelMap = await fetch_label_dictionary(subject.claims, df);
+  const dictionary = entityLabelMap ?? {};
 
   const subject_snaks = Object.values(subject.claims ?? {})
-    .map((c) =>
-      c.filter((q) => q.mainsnak.snaktype === "value").map((d) => d.mainsnak),
+    .map((subjectClaimsArray) =>
+      subjectClaimsArray
+        .filter(
+          (q) => q.mainsnak.snaktype === "value",
+          //  &&
+          //   propertiesOfInterest.has(q.mainsnak.property),
+        )
+        .map((d) => d.mainsnak),
     )
     .flat()
     .sort(byDataType);
 
-  const property_dictionary_2b = subject_snaks.reduce(
-    (a, b) => {
-      let p = a[b.property];
-      if (!p) {
-        p = [];
-        a[b.property] = p;
+  const property_dictionary = subject_snaks.reduce(
+    (a, snak) => {
+      let propStrings = a[snak.property];
+      if (!propStrings) {
+        propStrings = [];
+        a[snak.property] = propStrings;
       }
-      const v = stringify_snak_value(b, dictionary);
-      p.push(v);
+      propStrings.push(stringify_snak_value(snak, dictionary));
       return a;
     },
     {} as Record<string, string[]>,
   );
 
-  const claims = property_dictionary_2b;
+  const claims = property_dictionary;
 
   return { ...subject, summary: { claims, fun: true } };
 }
@@ -98,32 +76,38 @@ function byDataType(a: Snak, b: Snak): number {
     : 0;
 }
 
-async function fetch_label_dictionary_for_claimed_entities(
-  entity: Entity,
+async function fetch_label_dictionary(
+  claims: Claims,
+  // fetcher: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>,
+  df: IDataFetcher,
 ): Promise<Record<string, string>> {
-  const claims = entity.claims ?? {};
+  const givenSnaks = Object.values(claims)
+    .map((c) => c.map<Snak>((d) => d.mainsnak))
+    .flat();
 
-  const subject_snaks = Object.values(claims)
-    .map((c) => c.map((d) => d.mainsnak))
-    .flat()
-    .filter(hasSupportedDataType)
-    .filter((f) => f.snaktype === "value");
-
-  const wikibase_entity_snaks = subject_snaks.filter(
-    (s) => s.datavalue?.type === "wikibase-entityid",
+  const wikibase_entity_snaks = givenSnaks.filter((s) =>
+    datatype_info_map.get(s.datatype),
   );
 
   const snaks_of_interest = wikibase_entity_snaks;
 
   const claimed_entities_qids = snaks_of_interest
-    .map(snakkedEntityId)
+    .map<string | undefined>(snakkedEntityId)
     .filter((qid) => qid !== void 0);
 
-  return labelify(record_from(claimed_entities_qids));
-}
+  const skippedProperties = new Set(
+    givenSnaks.map((s) => s.property),
+  ).difference(new Set(snaks_of_interest.map((s) => s.property)));
 
-function hasSupportedDataType(snak: Snak): boolean {
-  return datatype_info_map.has(snak.datatype);
+  if (skippedProperties.size > 0) {
+    const lmn = [...skippedProperties].join(", ");
+    console.log(
+      JSON.stringify({ givenSnaks, snaks_of_interest }, undefined, 2),
+    );
+    console.warn(`some were skipped ${lmn}`);
+  }
+
+  return df.fetchLabels(record_from(claimed_entities_qids));
 }
 
 function record_from(keys: string[]): Record<string, unknown> {
@@ -143,59 +127,46 @@ function snakkedEntityId(snak: Snak): string | undefined {
   return undefined;
 }
 
-function stringify_snak_value(
+export function stringify_snak_value(
   snak: Snak,
-  labelDictionary: Record<string, string>,
+  labels?: Record<string, string>,
 ): string {
-  const { datatype, datavalue } = snak;
-  let stringed = JSON.stringify({ datatype, datavalue });
+  let stringed: string;
 
-  switch (datatype) {
-    case "commonsMedia": {
-      // TODO handle commonsMedia #224
-      stringed = datavalue.value;
+  // labels ??= {};
+
+  switch (snak.datavalue.type) {
+    case "globecoordinate": {
+      stringed = serialize(snak.datavalue) ?? "?";
       break;
     }
-    case "external-id": {
-      stringed = datavalue.value;
+    case "monolingualtext": {
+      stringed = JSON.stringify(snak);
       break;
     }
-    case "globe-coordinate": {
-      stringed =
-        datavalue.type === "globecoordinate" ? serialize(datavalue) : "?";
-      break;
-    }
-    case "monolingualtext":
-    case "quantity":
-    case "wikibase-form":
-    case "wikibase-lexeme": {
-      // skip these from the get-go;
+    case "quantity": {
+      const { amount, unit } = snak.datavalue.value;
+      stringed = [amount, unit].join(" ");
       break;
     }
     case "string": {
-      stringed = datavalue.value;
+      stringed = snak.datavalue.value;
       break;
     }
     case "time": {
-      stringed = datavalue.type === "time" ? isoFrom(datavalue) : "?";
+      stringed = longDateFrom(snak.datavalue) ?? "?";
       break;
     }
-    case "url": {
-      stringed = datavalue.value;
-      break;
-    }
-    case "wikibase-item": {
-      if (datavalue.type === "wikibase-entityid") {
-        stringed =
-          labelDictionary[datavalue.value.id] ?? datavalue.type.concat("?");
-      } else {
-        stringed = datavalue.value;
-      }
+    case "wikibase-entityid": {
+      const { id } = snak.datavalue.value;
+      const dict = labels ?? { [id]: id.concat(" missing label") };
+      const label = dict[id];
+      stringed = label ?? id.concat(" without label");
       break;
     }
     default: {
-      console.log(JSON.stringify({ t: datatype, UNHANDLED: snak }));
-      stringed = datatype.concat(" NO IDEA");
+      console.log(JSON.stringify({ snak, UNHANDLED: snak.datatype }));
+      stringed = snak.datatype.concat(" <- UNHANDLED");
       break;
     }
   }

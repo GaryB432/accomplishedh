@@ -1,21 +1,21 @@
 import { describe, expect, test } from "vitest";
 
-import type { Claims, Entities, Entity } from "../types";
 import type { Snak } from "../types/snaks";
+import type { Claims, Entities, ItemEntity } from "../types";
 
-import { humanClaims, otherClaims, schoolClaims } from "../mocks/claims";
 import { isInstanceOfHuman } from "./filters";
+import { humanClaims, otherClaims, schoolClaims } from "../mocks/claims";
 
 function filterHumans(flens: Entities): Entities {
   return Object.values(flens)
-    .filter((h) => isInstanceOfHuman(h))
+    .filter((h) => h.type === "item" && isInstanceOfHuman(h))
     .reduce((a, b) => {
       a[b.id] = b;
       return a;
     }, {} as Entities);
 }
 
-const Q420: Entity = {
+const Q420: ItemEntity = {
   id: "Q420",
   labels: { blah: { value: "no english" } },
   type: "item",

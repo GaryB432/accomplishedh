@@ -11,21 +11,22 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
+        uses: actions/checkout@v7
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v6
         with:
           # Disabled automatic install so we can handle Dependabot logic
           run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: "pnpm"
 
       # Fix Dependabot lockfiles before running pnpm install
       - name: Fix Dependabot Metadata Mismatch
@@ -48,10 +49,10 @@ jobs:
         run: pnpm --filter=@accomplishedh/cli run e2e:smoke
 
       - name: Lint
-        run: pnpm --recursive run lint
+        run: TIMING=all pnpm exec eslint .
 
       - name: Build
         run: pnpm --recursive run build
 
       - name: Test
-        run: pnpx playwright install --with-deps && pnpm --recursive run test
+        run: pnpm --filter=@accomplishedh/next-web exec playwright install && pnpm --recursive run test

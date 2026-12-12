@@ -1,41 +1,83 @@
 <script lang="ts">
-  import { fetchEntities } from "$lib/wikibase/api";
-  import { firstAndOnly } from "@accomplishedh/shared";
+  import { browser } from "$app/environment";
 
-  let { qid }: { qid?: string } = $props();
+  import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
+  import {
+    DataFetcher,
+    type Claims,
+    type SummarizedEntity,
+  } from "@accomplishedh/wikibase";
 
-  const summary = $derived(summarizeQid());
+  let { claims, labs }: { claims: Claims; labs: Map<string, string> } =
+    $props();
 
-  type SummarizedEntity = { summary: { claims: Record<string, string[]> } };
-  function summarize(_entity: Item): PromiseLike<SummarizedEntity> {
-    return Promise.resolve({
-      summary: { claims: { P101: ["P101", "so soon"] } },
-    });
-  }
+  // const labs: Map<string, string> = new Map();
 
-  async function summarizeQid(): Promise<SummarizedEntity> {
-    const sub = await fetchEntities(
-      globalThis.fetch,
-      [qid ?? ""],
-      ["claims", "labels"],
-    );
-    return summarize(firstAndOnly(sub)!);
-  }
+  let summaryPromise = $derived(
+    browser
+      ? summarize(
+          { claims, id: "", type: "item" },
+          new DataFetcher(globalThis.fetch),
+        )
+      : Promise.resolve({
+          id: "",
+          summary: { claims: { P101: ["tbd"] }, fun: true },
+          type: "item",
+        } as SummarizedEntity),
+  );
 
-  import type { Item } from "@accomplishedh/wikibase/types";
+  const _c: Claims = {
+    P373: [
+      {
+        id: "Q000009$dd7f461b-4cae",
+        mainsnak: {
+          datatype: "string",
+          datavalue: { type: "string", value: "Q000009" },
+          property: "P373",
+          snaktype: "value",
+        },
+        rank: "normal",
+        type: "statement",
+      },
+      {
+        id: "Q000009$f35d8f8f",
+        mainsnak: {
+          datatype: "commonsMedia",
+          datavalue: { type: "string", value: "Q000009.jpg" },
+          property: "P1801",
+          snaktype: "value",
+        },
+        rank: "normal",
+        type: "statement",
+      },
+      {
+        id: "Q438769$f73b6493",
+        mainsnak: {
+          datatype: "commonsMedia",
+          datavalue: { type: "string", value: "Q000009-1425.jpg" },
+          property: "P1801",
+          snaktype: "value",
+        },
+        rank: "normal",
+        type: "statement",
+      },
+    ],
+  };
 </script>
 
-<article class="sidebar">
-  {#if qid}
-    {#await summary}
-      <p class="status">Retrieving {qid}</p>
+<!-- 
+
+
+  {#if claims}
+    {#await summaryPromise}
+      <p class="status">Retrieving claims</p>
     {:then summ}
       {#if summ}
-        <div class="claims">
+        <div class="claims" data-testid="nnnnnnnnnnnnnnnnn-claims-list">
           {#each Object.entries(summ.summary.claims) as [pkey, strs] (pkey)}
             <div class="claim-row">
-              <p class="claim-key">{pkey}</p>
-              <p class="claim-value">{strs.join(" and ")}</p>
+              <p class="claim-key">{labs.get(pkey)}</p> 
+              <p class="claim-value">{strs.join(", ")}</p>
             </div>
           {/each}
         </div>
@@ -44,24 +86,46 @@
   {:else}
     <p class="status">Select a person node to view details.</p>
   {/if}
+
+
+   -->
+
+<article class="sidebar">
+  {#await summaryPromise}
+    please wait for a bit
+  {:then summ}
+    <div class="claims" data-testid="claims-list">
+      {#each Object.entries(summ.summary.claims) as [pkey, strs] (pkey)}
+        <div class="claim-row">
+          <p class="claim-key">{labs.get(pkey)}</p>
+          <p class="claim-value">{strs.join(", ")}</p>
+        </div>
+      {/each}
+
+      P373 Q000009P1801 Q000009.jpg, Q000009-1425.jpgXXXX
+    </div>
+  {/await}
+  <p>{JSON.stringify(claims)}</p>
+  <!-- <p>{JSON.stringify(labs)}</p> -->
 </article>
 
 <style>
   .sidebar {
-    height: 100%;
+    flex: 1;
     min-height: 0;
+    min-width: 0;
     margin: 0;
     padding: 0.75rem;
     overflow-y: auto;
     display: block;
   }
-
+  /* 
   .status {
     margin: 0;
     color: color-mix(in srgb, var(--text), transparent 35%);
     font-size: 0.95rem;
   }
-
+ */
   .claims {
     display: grid;
     gap: 0.6rem;

@@ -1,10 +1,11 @@
-import { checkForTweet, humanUrl } from "@accomplishedh/social-media";
-import { confirm } from "@inquirer/prompts";
 import colors from "picocolors";
+import { confirm } from "@inquirer/prompts";
 
-import { readAll, readById } from "../data/fs-reader.js";
+import { checkForTweet, humanUrl } from "@accomplishedh/social-media";
+
 import { ProgressBar } from "../ProgressBar.js";
 import { type CommandArgs } from "./botd.types.js";
+import { readAll, readById } from "../data/fs-reader.js";
 
 export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
   if (!today || today.length !== 10) {
