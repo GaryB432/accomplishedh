@@ -13,7 +13,10 @@ export async function refreshPortraitThumbnails(
     .map((h) => h.entity!.id);
 
   if (filteredEntityIds.length > 0) {
-    const commonsPagesMap = await df.fetchCommonsPages(filteredEntityIds);
+    const commonsPagesMap = await df.fetchCommonsPages(
+      filteredEntityIds,
+      width,
+    );
 
     const pageMap = Object.values(commonsPagesMap).reduce(
       (a, page) => {

@@ -6,7 +6,10 @@ import { error } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 
 export const GET: RequestHandler = async (ctx) => {
-  const width = parseInt(ctx.url.searchParams.get("thumbnail_width") ?? "110");
+  const width = parseInt(
+    ctx.url.searchParams.get("thumbnail_width") ?? "110",
+    10,
+  );
   const dataService = await FeDataSvc.create(ctx.fetch);
   const fullISO =
     ctx.params.iso === "today" ? ctx.locals.todayISO : ctx.params.iso;
