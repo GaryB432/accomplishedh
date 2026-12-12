@@ -1,6 +1,5 @@
-import type { FowRootCategoryV1 } from "@accomplishedh/shared/lib/dto.types";
-
 import { onlyDefined } from "@accomplishedh/shared";
+import { DTO, type EsteemedIndividual } from "@accomplishedh/shared";
 
 import { coolors } from "./style-functions.js";
 
@@ -14,23 +13,7 @@ const twitter = {
   },
 };
 
-type LaudedIndividual = {
-  id: string;
-  // dob: string;
-  // era: string;
-  yob: string;
-  name: string;
-  // death: string;
-  serial: string | undefined;
-  // osfName: string;
-  knownFor: string;
-  // adultbasic: string;
-  // portrait: Portrait;
-  // adultregion: string;
-  inventory: string | string[];
-};
-
-const htags: Record<FowRootCategoryV1, string> = {
+const htags: Record<DTO.FowRootCategoryV1, string> = {
   Art: "#art",
   Lit: "#literature",
   Music: "#music",
@@ -43,21 +26,22 @@ type CheckedTweet = {
   valid: boolean;
 };
 
-export function checkForTweet(human: LaudedIndividual): CheckedTweet {
-  const inventories = (
-    Array.isArray(human.inventory) ? human.inventory : [human.inventory]
-  ) as FowRootCategoryV1[];
+export function checkForTweet(human: EsteemedIndividual): CheckedTweet {
+  const { inventory } = human;
 
   const tags = [
     "#botd",
     "#humans",
-    ...onlyDefined(inventories.map((inv) => htags[inv])),
+    ...onlyDefined(inventory.map((inv) => htags[inv])),
     "#humanaccomplishment",
   ];
   const preamble = `Born this day ${human.yob}.`;
-  const text = [preamble, human.knownFor, ...tags, humanUrl(human)]
-    .filter((j) => !!j)
-    .join(" ");
+  const text = onlyDefined([
+    preamble,
+    human.knownFor,
+    ...tags,
+    humanUrl(human),
+  ]).join(" ");
 
   let enhancedText = coolors.good(text);
 
@@ -97,10 +81,10 @@ export function checkForTweet(human: LaudedIndividual): CheckedTweet {
   return { enhancedText, raw, valid };
 }
 
-export function humanUrl(human: LaudedIndividual): string {
+export function humanUrl(human: EsteemedIndividual): string {
   return human.serial
     ? `https://humanaccomplishment.com/human/${human.serial}`
-    : `https://accomplishedh-next-web.vercel.app/human/${human.id}`;
+    : `https://accomplishedh-next-web.vercel.app/human/${human.wb.id}`;
 }
 
 function checkForFootnotes(text: string): CheckedTweet {

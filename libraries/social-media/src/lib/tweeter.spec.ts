@@ -1,5 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 
+import type { EsteemedIndividual } from "@accomplishedh/shared";
+
 import { checkForTweet, humanUrl } from "./tweeter";
 
 vi.mock("./style-functions", () => {
@@ -11,12 +13,18 @@ vi.mock("./style-functions", () => {
   };
 });
 
-const martin = {
-  id: "Q25539274",
-  inventory: "Science",
+const martin: EsteemedIndividual = {
+  bullshit: false,
+  dob: "",
+  images: [],
+  inventory: ["Science"],
   knownFor: "One of the founders of virology",
   name: "Martinus Beijerinck",
   serial: "631",
+  wb: {
+    id: "Q25539274",
+    type: "item",
+  },
   yob: "1851",
 };
 
@@ -49,7 +57,7 @@ describe("Tweeter", () => {
   test("checkForTweet bad article", () => {
     const { enhancedText, raw, valid } = checkForTweet({
       ...martin,
-      inventory: ["Testing", "Science"],
+      inventory: ["Science"],
       knownFor: "just BS",
       serial: undefined,
     });
