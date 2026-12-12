@@ -40,10 +40,10 @@ const datatype_info_map = new Map([
 // ]);
 
 export async function summarize(
-  entity: ItemEntity,
+  entity: Pick<ItemEntity, "id" | "type" | "claims">,
   df: IDataFetcher,
 ): Promise<SummarizedEntity> {
-  const subject: ItemEntity = { ...entity };
+  const subject = { ...entity };
 
   if (!subject.claims) {
     throw new Error("missing claims");

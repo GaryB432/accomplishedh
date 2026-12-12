@@ -16,8 +16,9 @@ export function toEsteemedIndividual(s: UserDetails): EsteemedIndividual {
   const portrait = { img: { src: "tbd" } };
 
   const esteemedIndividual = {
-    ...s,
+    dob: s.dob,
     id: s.wb,
+    name: s.name,
     portrait,
     serial: undefined,
   };
