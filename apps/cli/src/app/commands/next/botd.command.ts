@@ -5,6 +5,7 @@ import { firstAndOnly } from "@accomplishedh/shared";
 import { checkForTweet, humanUrl } from "@accomplishedh/social-media";
 import {
   DataFetcher,
+  fromDictionary,
   type IDataFetcher,
   type ItemEntity,
 } from "@accomplishedh/wikibase";
@@ -109,7 +110,7 @@ async function enrichPersonData(
   if (CI) {
     return {
       ...subject,
-      inventory: ["Lit.West", "Science"],
+      inventory: ["Lit", "Science"],
       knownFor: "a person esteemed for continuous integration",
       yob: subject.dob.slice(0, 4),
     };
@@ -123,13 +124,18 @@ async function enrichPersonData(
 
   const inventory = fows.get(entity.id) ?? [];
 
+  const knownFor = [
+    fromDictionary(entity.descriptions),
+    fromDictionary(entity.labels),
+  ].join(" ");
+
   const personProfile = {
     ...subject,
     inventory,
-    knownFor: "a person esteemed for uknown reasons",
+    knownFor,
     yob: subject.dob.slice(0, 4),
   };
-  console.log(JSON.stringify({ personProfile }, undefined, 2));
+  // console.log(JSON.stringify({ personProfile }, undefined, 2));
   return personProfile;
 }
 
