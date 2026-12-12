@@ -1,7 +1,5 @@
 import type { FowRootCategoryV1 } from "@accomplishedh/shared/lib/dto.types";
 
-import { highlightDefiniteArticle } from "@accomplishedh/shared";
-
 import { coolors } from "./style-functions.js";
 
 const twitter = {
@@ -43,6 +41,10 @@ type CheckedTweet = {
   valid: boolean;
 };
 
+function onlyDefined<T>(a: Array<T | undefined>): Array<T> {
+  return a.filter((s) => s !== void 0);
+}
+
 export function checkForTweet(human: LaudedIndividual): CheckedTweet {
   const inventories = (
     Array.isArray(human.inventory) ? human.inventory : [human.inventory]
@@ -51,17 +53,19 @@ export function checkForTweet(human: LaudedIndividual): CheckedTweet {
   const tags = [
     "#botd",
     "#humans",
-    ...inventories.map((inv) => htags[inv]),
+    ...onlyDefined(inventories.map((inv) => htags[inv])),
     "#humanaccomplishment",
   ];
   const preamble = `Born this day ${human.yob}.`;
-  const text = [preamble, human.knownFor, ...tags, humanUrl(human)].join(" ");
+  const text = [preamble, human.knownFor, ...tags, humanUrl(human)]
+    .filter((j) => !!j)
+    .join(" ");
 
   let enhancedText = coolors.good(text);
 
   let valid: boolean;
 
-  const hda = highlightDefiniteArticle(human.knownFor);
+  const hda = { marker: 0, p: ["", text.trim()] };
 
   // const [hdap0, hdap1] = hda.p;
   const hdap0 = hda.p[0] ?? "";

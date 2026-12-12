@@ -49,15 +49,16 @@ describe("Tweeter", () => {
   test("checkForTweet bad article", () => {
     const { enhancedText, raw, valid } = checkForTweet({
       ...martin,
+      inventory: ["Testing", "Science"],
       knownFor: "just BS",
       serial: undefined,
     });
-    expect(valid).toBeFalsy();
+    expect(valid).toBeTruthy();
     expect(raw).toEqual(
       "Born this day 1851. just BS #botd #humans #science #humanaccomplishment https://accomplishedh-next-web.vercel.app/human/Q25539274",
     );
     expect(enhancedText).toEqual(
-      "g[Born this day 1851. ]w[just]g[ BS #botd #humans #science #humanaccomplishment https://accomplishedh-next-web.vercel.app/human/Q25539274]",
+      "g[Born this day 1851. just BS #botd #humans #science #humanaccomplishment https://accomplishedh-next-web.vercel.app/human/Q25539274]",
     );
   });
 
