@@ -21,12 +21,13 @@ const headers = {
 };
 
 export interface IDataFetcher {
-  fetchCommonsPages(
-    ids: Record<string, unknown> | string[],
-  ): Promise<CommonsPages>;
   fetchLabels(
     ids: Record<string, unknown> | string[],
   ): Promise<Record<string, string>>;
+  fetchCommonsPages(
+    ids: Record<string, unknown> | string[],
+    width?: number,
+  ): Promise<CommonsPages>;
   fetchEntities(
     ids: Record<string, unknown> | string[],
     props: EntityPropertyName[],
@@ -75,12 +76,13 @@ export class DataFetcher implements IDataFetcher {
 
   public async fetchCommonsPages(
     ids: Record<string, unknown> | string[],
+    width = 200,
   ): Promise<CommonsPages> {
     const idList = Array.isArray(ids) ? ids : Object.keys(ids);
     if (idList.length === 0) {
       throw new Error("Fetching empty lists is not supported. Pre-filter.");
     }
-    const response = await this.fetcher(thumbnail_query_url(idList, 200), {
+    const response = await this.fetcher(thumbnail_query_url(idList, width), {
       headers,
     });
 
