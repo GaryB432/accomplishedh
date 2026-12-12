@@ -16,8 +16,7 @@ prog
   })
   .option("-d, --dry-run", "Do not write changes to disk")
   .action(async (start: string, opts: SharedOptions) => {
-    const { featuredCommand } =
-      await import("./app/commands/next/featured.command");
+    const { featuredCommand } = await import("./app/commands/featured.command");
     featuredCommand({ opts, start } as FeaturedArgs);
   });
 
@@ -31,7 +30,7 @@ prog
     "Skips posts.json and lists post bodies to console for copy/paste",
   )
   .action(async (today: string, opts: SharedOptions) => {
-    const { botdCommand } = await import("./app/commands/next/botd.command");
+    const { botdCommand } = await import("./app/commands/botd.command");
     void (await botdCommand({ opts, today } as BotdArgs));
   });
 

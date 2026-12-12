@@ -1,8 +1,10 @@
 import colors from "picocolors";
 import { confirm } from "@inquirer/prompts";
 
-import { firstAndOnly } from "@accomplishedh/shared";
+import type { FowRootCategoryV1 } from "@accomplishedh/shared/lib/dto.types";
+
 import { checkForTweet, humanUrl } from "@accomplishedh/social-media";
+import { firstAndOnly, type EsteemedIndividual } from "@accomplishedh/shared";
 import {
   DataFetcher,
   fromDictionary,
@@ -10,11 +12,9 @@ import {
   type ItemEntity,
 } from "@accomplishedh/wikibase";
 
-import type { EsteemedIndividual } from "../../shared";
-
-import { ProgressBar } from "../../ProgressBar";
-import { type CommandArgs } from "../botd.types";
-import { readFows, readAll } from "../../data/wb/fs-reader";
+import { ProgressBar } from "../ProgressBar";
+import { type CommandArgs } from "./botd.types";
+import { readFows, readAll } from "../data/wb/fs-reader";
 
 type EnrichedPerson = EsteemedIndividual & {
   inventory: string[];
@@ -24,14 +24,7 @@ type EnrichedPerson = EsteemedIndividual & {
 
 const CI = false;
 
-const omdf = new DataFetcher(globalThis.fetch);
-
-const fows = new Map(
-  Object.entries(readFows()).map(([qid, fowDetail]) => [
-    qid,
-    [...new Set(fowDetail.fows.map((f) => f.category))],
-  ]),
-);
+let allFows: Map<string, FowRootCategoryV1[]>;
 
 export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
   if (!today || today.length !== 10) {
@@ -49,6 +42,13 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
 
   const everybody = readAll();
 
+  allFows = new Map(
+    Object.entries(readFows()).map(([qid, fowDetail]) => [
+      qid,
+      [...new Set(fowDetail.fows.map((f) => f.category))],
+    ]),
+  );
+
   const todayMonthDay = today.slice(5, 10);
 
   const botdPeople = everybody.filter((h) => {
@@ -58,6 +58,8 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
 
   const bar = new ProgressBar({ max: botdPeople.length });
   let postCount = 0;
+
+  const omdf = new DataFetcher(globalThis.fetch);
 
   for (const botdp of botdPeople) {
     while (true) {
@@ -71,10 +73,6 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
 
       const { enhancedText, raw, valid } = checkForTweet(enriched);
       console.log(enhancedText);
-
-      if (!("src" in enriched.portrait.img)) {
-        console.log(colors.yellowBright("Note: No portrait src"));
-      }
 
       if (!valid) {
         console.log(
@@ -116,27 +114,25 @@ async function enrichPersonData(
     };
   }
   const maybeEntities = await df.fetchEntities(
-    [subject.id],
+    [subject.wb.id],
     ["labels", "descriptions", "info"],
   );
 
   const entity = firstAndOnly(maybeEntities) as ItemEntity;
 
-  const inventory = fows.get(entity.id) ?? [];
+  const inventory = allFows.get(entity.id) ?? [];
 
   const knownFor = [
     fromDictionary(entity.descriptions),
     fromDictionary(entity.labels),
   ].join(" ");
 
-  const personProfile = {
+  return {
     ...subject,
     inventory,
     knownFor,
     yob: subject.dob.slice(0, 4),
   };
-  // console.log(JSON.stringify({ personProfile }, undefined, 2));
-  return personProfile;
 }
 
 async function askIfPosted(): Promise<boolean> {
