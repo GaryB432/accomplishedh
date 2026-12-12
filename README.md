@@ -109,3 +109,9 @@ wikibase --> shared
 web-ui --> shared
 
 ```
+
+## Wikidata
+
+[List of all data types available - Wikidata](https://www.wikidata.org/wiki/Special:ListDatatypes)
+
+[Help:Data type - Wikidata](https://www.wikidata.org/wiki/Help:Data_type)

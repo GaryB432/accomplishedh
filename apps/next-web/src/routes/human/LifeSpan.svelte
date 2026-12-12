@@ -1,44 +1,106 @@
 <script lang="ts">
-  import type { ItemEntity } from "@accomplishedh/wikibase";
+  import { onMount } from "svelte";
 
-  import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase";
+  import type { ItemEntity, Snak } from "@accomplishedh/wikibase";
+
+  import { DataFetcher } from "@accomplishedh/wikibase/data/Fetcher";
+  import {
+    WIKIDATA_PERSON_PROPERTIES as P,
+    stringify_snak_value,
+  } from "@accomplishedh/wikibase";
 
   let { subject }: { subject: ItemEntity } = $props();
 
   let props_of_interest = new Set([
-    p.DATE_OF_BIRTH,
-    p.DATE_OF_DEATH,
-    p.PLACE_OF_BIRTH,
-    p.PLACE_OF_BIRTH,
-    p.PLACE_OF_DEATH,
-    p.PLACE_OF_DEATH,
+    P.DATE_OF_BIRTH,
+    P.DATE_OF_DEATH,
+    P.PLACE_OF_BIRTH,
+    P.PLACE_OF_DEATH,
+    P.MANNER_OF_DEATH,
+    P.CAUSE_OF_DEATH,
   ]);
 
-  let my_props = $derived(
-    new Set(
-      subject
-        ? Object.keys(subject.claims ?? {}).toSorted(
-            (a, b) => numberPart(a) - numberPart(b),
-          )
-        : [],
-    ),
+  let claims = $derived(subject.claims ?? {});
+
+  let lifesnaks = $derived(
+    Object.values(claims)
+      .flat()
+      .map((c) => c.mainsnak)
+      .filter((s) => props_of_interest.has(s.property)),
   );
 
-  // let info = $derived({ birth: {}, death: {} });
+  let someLabels = $state<Record<string, string>>({});
 
-  let lifespan_properties = $derived(
-    new Set(props_of_interest).intersection(new Set(my_props)),
-  );
-
-  function numberPart(propKey: string): number {
-    return propKey.startsWith("P") ? parseInt(propKey.slice(1), 10) : NaN;
+  function getValueOfSnak(
+    s: Snak | undefined,
+    labels?: Record<string, string>,
+  ) {
+    return s ? stringify_snak_value(s, labels) : undefined;
   }
 
-  // let description = $derived(fromDictionary(subject.descriptions));  let message = $state("coming soon you bet");
+  function assemble(
+    time: Snak | undefined,
+    place: Snak | undefined,
+    cause?: Snak,
+    manner?: Snak,
+  ): string {
+    if (time) {
+      const f = getValueOfSnak(time);
+      if (place && place.datavalue.type === "wikibase-entityid") {
+        const ppp = getValueOfSnak(place, someLabels);
+        const hhh = getValueOfSnak(cause, someLabels);
+        const mmm = getValueOfSnak(manner, someLabels);
+        return [f, ppp, hhh, mmm].filter((str) => str !== void 0).join(", ");
+      }
+    }
+    return "unknown";
+  }
+
+  let dob = $derived(lifesnaks.find((s) => s.property === P.DATE_OF_BIRTH));
+  let dod = $derived(lifesnaks.find((s) => s.property === P.DATE_OF_DEATH));
+  let pob = $derived(lifesnaks.find((s) => s.property === P.PLACE_OF_BIRTH));
+  let pod = $derived(lifesnaks.find((s) => s.property === P.PLACE_OF_DEATH));
+  let cod = $derived(lifesnaks.find((s) => s.property === P.CAUSE_OF_DEATH));
+  let mod = $derived(lifesnaks.find((s) => s.property === P.MANNER_OF_DEATH));
+
+  let dobs = $derived.by(() => {
+    return assemble(dob, pob);
+  });
+  let dods = $derived.by(() => {
+    return assemble(dod, pod, cod, mod);
+  });
+
+  onMount(() => {
+    new DataFetcher(globalThis.fetch)
+      .fetchLabels(
+        [pob, pod, cod, mod]
+          .map((s) =>
+            s && s.datavalue.type === "wikibase-entityid"
+              ? s.datavalue.value.id
+              : "",
+          )
+          .filter((s) => s !== ""),
+      )
+      .then(
+        (ls) => {
+          someLabels = ls;
+        },
+        () => {},
+      );
+  });
 </script>
 
 <article>
-  {lifespan_properties.size}
+  <div>
+    {#await dobs then binfo}
+      {binfo}
+    {/await}
+  </div>
+  <div>
+    {#await dods then dinfo}
+      {dinfo}
+    {/await}
+  </div>
 </article>
 
 <style>
@@ -47,10 +109,7 @@
     box-shadow:
       0 2px 2px 0 var(--some-color),
       0 12px 22px 0 var(--some-color);
-    max-width: 30ch;
     outline: 1px solid var(--some-color);
-    overflow: hidden;
     padding: 0.5em;
-    text-align: center;
   }
 </style>
