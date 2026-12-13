@@ -1,22 +1,10 @@
-import type {
-  EntityQid,
-  FieldOfWorkEntryV1,
-  FowRootCategoryV1,
-} from "@accomplishedh/shared/lib/dto.types.js";
-import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
-import { isoFrom } from "../data/timevalue.js";
-import type { Binding, Entity, LanguageDictionary } from "../types.js";
+import type { ItemEntity, LanguageDictionary } from "../types.js";
 
-/** @deprecated */
-const categories: Map<EntityQid, FowRootCategoryV1> = new Map([
-  ["Q36649", "Art"],
-  ["Q8242", "Lit"],
-  ["Q9730", "Music"],
-  ["Q336", "Science"],
-]); // TODO compute by reverse ROOTS
+import { isoFrom } from "../data/timevalue.js";
+import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
 
 export function entityDateOfBirthIso(
-  entity: Pick<Entity, "claims">,
+  entity: Pick<ItemEntity, "claims">,
 ): string | undefined {
   const claims = entity.claims ?? {};
   if (claims[P.DATE_OF_BIRTH]) {
@@ -42,46 +30,23 @@ export function fromDictionary(
       return term.value ?? "no language value";
     }
   }
-  return "dunno af";
+
+  return "no label dictionary";
 }
 
-/** @deprecated */
-export function toFowEntry(
-  row: Record<string, Binding>,
-  index?: number,
-  array?: Record<string, Binding>[],
-): FieldOfWorkEntryV1 & { human: EntityQid } {
-  const human = asQid(extractValue(row["human"]!));
-  const id = asQid(extractValue(row["fow"]!));
-  const label = row["fowLabel"]!.value;
-
-  const category = getFowRootCategory(row["root"]!);
-
-  return { id, category, human, label };
-}
-
-export function asQid(value: string): `Q${number}` {
-  if (!/^Q\d+$/.test(value)) {
-    throw new Error(`Invalid field-of-work id: ${value}`);
+/**
+ * returns the first value from a record of string arrays
+ * @param p the key of the property whose first value is returned
+ * @param claims the record of stinged claims
+ * @returns the first of the key's stringed values
+ */
+export function firstClaimString(
+  p: string,
+  claims: Record<string, string[]>,
+): string | undefined {
+  const ps = claims[p] ?? [];
+  if (ps.length > 1) {
+    console.warn("Excess", JSON.stringify(ps));
   }
-
-  return value as `Q${number}`;
-}
-
-/** @deprecated */
-export function extractValue(typedValue: { value: string }): string {
-  const popped = typedValue.value.split("/").pop();
-  if (!popped) {
-    throw new Error("no pop");
-  }
-  return popped;
-}
-
-const missing: EntityQid[] = [];
-
-/** @deprecated */
-function getFowRootCategory(arg0: Binding): FowRootCategoryV1 {
-  const df = categories.get(asQid(extractValue(arg0)));
-
-  return df!;
+  return ps.at(0);
 }

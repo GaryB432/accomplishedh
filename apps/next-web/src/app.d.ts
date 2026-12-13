@@ -4,8 +4,8 @@ declare global {
   namespace App {
     // interface Error {}
     interface Locals {
-      todayISO: string;
       userid: string;
+      todayISO: string;
     }
     // interface PageData {}
     // interface PageState {}
@@ -13,8 +13,8 @@ declare global {
   }
   interface CSSStyleDeclaration {
     anchorName?: string;
-    positionAnchor?: string;
     positionArea?: string;
+    positionAnchor?: string;
   }
 }
 

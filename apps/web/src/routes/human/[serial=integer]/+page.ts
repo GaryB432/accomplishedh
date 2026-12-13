@@ -1,26 +1,42 @@
 import { firstAndOnly } from "@accomplishedh/shared";
-import {
-  entities_get_url,
-  type WikibaseResponse,
-} from "@accomplishedh/wikibase";
-
+import type { SummarizedEntity } from "@accomplishedh/wikibase";
+import { DataFetcher } from "@accomplishedh/wikibase";
+import { summarize } from "@accomplishedh/wikibase";
 import type { PageLoad } from "./$types";
 
 export const load = (async ({ data, fetch }) => {
-  // TODO make sure this is defined and remove the check
-  if (data.human.entity?.id) {
-    const fetched = await fetch(
-      entities_get_url({
-        ids: [data.human.entity!.id],
-        props: ["labels", "aliases", "claims", "sitelinks/urls"],
-      }),
-    );
-    const wb_response = (await fetched.json()) as WikibaseResponse;
+  const df = new DataFetcher(fetch);
+  let summarized: SummarizedEntity | undefined;
+  let labels: Record<string, string> | undefined;
 
-    if (wb_response.success) {
-      data.human.entity = firstAndOnly(wb_response.entities);
+  if (data.human.entity?.id) {
+    const entities = await df.fetchEntities(
+      [data.human.entity!.id],
+      ["labels", "aliases", "claims", "sitelinks/urls"],
+    );
+    const entity = firstAndOnly(entities);
+    if (entity && entity.type === "item") {
+      data.human.entity = entity;
+      summarized = await summarize(entity, new DataFetcher(fetch));
+      if (entity.type === "item") {
+        if (entity.claims) {
+          labels = await df.fetchLabels(
+            Object.values(entity.claims)
+              .flat()
+              .map((c) => c.mainsnak)
+              .reduce(
+                (a, b) => {
+                  a[b.property] = b.property.concat("_");
+                  return a;
+                },
+                {} as Record<string, string>,
+              ),
+          );
+        } else {
+          console.warn(`${entity.id} has no claims`);
+        }
+      }
     }
-    if (wb_response.warnings) console.log(wb_response.warnings);
   }
-  return { ...data };
+  return { ...data, summarized, labels };
 }) satisfies PageLoad;

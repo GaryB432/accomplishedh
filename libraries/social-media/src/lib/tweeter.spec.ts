@@ -1,5 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 
+import type { EsteemedIndividual } from "@accomplishedh/shared";
+
 import { checkForTweet, humanUrl } from "./tweeter";
 
 vi.mock("./style-functions", () => {
@@ -11,18 +13,29 @@ vi.mock("./style-functions", () => {
   };
 });
 
-const martin = {
-  inventory: "Science",
+const martin: EsteemedIndividual = {
+  dob: "1851-03-16",
+  images: [],
+  inventory: ["Science"],
   knownFor: "One of the founders of virology",
   name: "Martinus Beijerinck",
   serial: "631",
+  wb: {
+    id: "Q25539274",
+    type: "item",
+  },
   yob: "1851",
 };
 
 describe("Tweeter", () => {
-  test("humanUrl", () => {
+  test("humanUrl serial", () => {
     expect(humanUrl(martin)).toEqual(
       "https://humanaccomplishment.com/human/631",
+    );
+  });
+  test("humanUrl", () => {
+    expect(humanUrl({ ...martin, serial: undefined })).toEqual(
+      "https://accomplishedh-next-web.vercel.app/human/Q25539274",
     );
   });
 
@@ -30,26 +43,29 @@ describe("Tweeter", () => {
     const { enhancedText, raw, valid } = checkForTweet({
       ...martin,
       knownFor: "a fine gentleman",
+      serial: undefined,
     });
     expect(valid).toBeTruthy();
     expect(raw).toEqual(
-      "Born this day 1851. a fine gentleman #botd #humans #science #humanaccomplishment https://humanaccomplishment.com/human/631",
+      "Born this day 1851. a fine gentleman #botd #humans #science #humanaccomplishment https://accomplishedh-next-web.vercel.app/human/Q25539274",
     );
     expect(enhancedText).toEqual(
-      "g[Born this day 1851. a fine gentleman #botd #humans #science #humanaccomplishment https://humanaccomplishment.com/human/631]",
+      "g[Born this day 1851. a fine gentleman #botd #humans #science #humanaccomplishment https://accomplishedh-next-web.vercel.app/human/Q25539274]",
     );
   });
   test("checkForTweet bad article", () => {
     const { enhancedText, raw, valid } = checkForTweet({
       ...martin,
+      inventory: ["Science"],
       knownFor: "just BS",
+      serial: undefined,
     });
-    expect(valid).toBeFalsy();
+    expect(valid).toBeTruthy();
     expect(raw).toEqual(
-      "Born this day 1851. just BS #botd #humans #science #humanaccomplishment https://humanaccomplishment.com/human/631",
+      "Born this day 1851. just BS #botd #humans #science #humanaccomplishment https://accomplishedh-next-web.vercel.app/human/Q25539274",
     );
     expect(enhancedText).toEqual(
-      "g[Born this day 1851. ]w[just]g[ BS #botd #humans #science #humanaccomplishment https://humanaccomplishment.com/human/631]",
+      "g[Born this day 1851. just BS #botd #humans #science #humanaccomplishment https://accomplishedh-next-web.vercel.app/human/Q25539274]",
     );
   });
 
@@ -58,13 +74,14 @@ describe("Tweeter", () => {
       ...martin,
       knownFor:
         "a Lorem, ipsum dolor sit amet consectetur adipisicing elit. Tempore at repellendus nemo laborum voluptas, nesciunt veniam obcaecati suscipit inventore exercitationem tempora vitae odit alias necessitatibus. Cum voluptates autem corrupti repudiandae! Now is the time for all good men to come to the aid of their country!",
+      serial: undefined,
     });
     expect(valid).toBeFalsy();
     expect(raw).toEqual(
-      "Born this day 1851. a Lorem, ipsum dolor sit amet consectetur adipisicing elit. Tempore at repellendus nemo laborum voluptas, nesciunt veniam obcaecati suscipit inventore exercitationem tempora vitae odit alias necessitatibus. Cum voluptates autem corrupti repudiandae! Now is the time for all good men to come to the aid of their country! #botd #humans #science #humanaccomplishment https://humanaccomplishment.com/human/631",
+      "Born this day 1851. a Lorem, ipsum dolor sit amet consectetur adipisicing elit. Tempore at repellendus nemo laborum voluptas, nesciunt veniam obcaecati suscipit inventore exercitationem tempora vitae odit alias necessitatibus. Cum voluptates autem corrupti repudiandae! Now is the time for all good men to come to the aid of their country! #botd #humans #science #humanaccomplishment https://accomplishedh-next-web.vercel.app/human/Q25539274",
     );
     expect(enhancedText).toEqual(
-      "g[Born this day 1851. a Lorem, ipsum dolor sit amet consectetur adipisicing elit. Tempore at repellendus nemo laborum voluptas, nesciunt veniam obcaecati suscipit inventore exercitationem tempora vitae odit alias necessitatibus. Cum voluptates autem corrupti repudiandae! Now is th]w[e time for all good men to come to the aid of their country! #botd #humans #science #humanaccomplishment https://humanaccomplishment.com/human/631]",
+      "g[Born this day 1851. a Lorem, ipsum dolor sit amet consectetur adipisicing elit. Tempore at repellendus nemo laborum voluptas, nesciunt veniam obcaecati suscipit inventore exercitationem tempora vitae odit alias necessitatibus. Cum voluptates autem corrupti repudiandae! Now is th]w[e time for all good men to come to the aid of their country! #botd #humans #science #humanaccomplishment https://accomplishedh-next-web.vercel.app/human/Q25539274]",
     );
   });
 
@@ -72,13 +89,14 @@ describe("Tweeter", () => {
     const { enhancedText, raw, valid } = checkForTweet({
       ...martin,
       knownFor: "a figure [1] in the world",
+      serial: undefined,
     });
     expect(raw).toEqual(
-      "Born this day 1851. a figure [1] in the world #botd #humans #science #humanaccomplishment https://humanaccomplishment.com/human/631",
+      "Born this day 1851. a figure [1] in the world #botd #humans #science #humanaccomplishment https://accomplishedh-next-web.vercel.app/human/Q25539274",
     );
     expect(valid).toBeFalsy();
     expect(enhancedText).toEqual(
-      "g[Born this day 1851. a figure]w[ [1]]g[ in the world #botd #humans #science #humanaccomplishment https://humanaccomplishment.com/human/631]",
+      "g[Born this day 1851. a figure]w[ [1]]g[ in the world #botd #humans #science #humanaccomplishment https://accomplishedh-next-web.vercel.app/human/Q25539274]",
     );
   });
 

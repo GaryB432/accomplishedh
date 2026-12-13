@@ -18,8 +18,21 @@ type ContinueResponse = BasicResponse & {
 };
 
 interface ImageInfo {
-  descriptionshorturl: string;
+  url: string;
+  size: number;
+  width: number;
+  height: number;
+  thumburl: string;
+  mime: "image/jpeg";
+  thumbwidth: number;
+  thumbheight: number;
   descriptionurl: string;
+  descriptionshorturl: string;
+  responsiveUrls: ResponsiveUrls;
+  metadata?: {
+    name: "MEDIAWIKI_EXIF_VERSION";
+    value: number;
+  }[];
   extmetadata: Record<
     string,
     {
@@ -28,38 +41,25 @@ interface ImageInfo {
       value: number | string;
     }
   >;
-  height: number;
-  metadata?: {
-    name: "MEDIAWIKI_EXIF_VERSION";
-    value: number;
-  }[];
-  mime: "image/jpeg";
-  responsiveUrls: ResponsiveUrls;
-  size: number;
-  thumbheight: number;
-  thumburl: string;
-  thumbwidth: number;
-  url: string;
-  width: number;
 }
 
 interface NormalizedEntity {
-  from: string;
   to: string;
+  from: string;
 }
 
 interface Page {
+  ns: number;
+  title: string;
+  pageid: number;
   imageinfo?: ImageInfo[];
   imagerepository: string;
-  ns: number;
-  pageid: number;
-  title: string;
 }
 
 type Pages = Record<string, Page>;
 
 interface Query {
-  normalized?: NormalizedEntity[];
   pages: Pages;
+  normalized?: NormalizedEntity[];
 }
 type ResponsiveUrls = Record<string, string>;

@@ -75,7 +75,7 @@ describe("fancy ProgressBar", () => {
     expect(pb10.show(3)).toEqual("G[██]Y[█]W[▓▓▓▓▓▓▓]");
     expect(pb10.show(6)).toEqual("G[█████]Y[█]W[▓▓▓▓]");
     expect(pb10.show(10)).toEqual("G[█████████]Y[█]W[]");
-    expect(() => pb10.show(0)).toThrowError(RangeError);
-    expect(() => pb10.show(11)).toThrowError(RangeError);
+    expect(() => pb10.show(0)).toThrow(RangeError);
+    expect(() => pb10.show(11)).toThrow(RangeError);
   });
 });

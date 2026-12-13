@@ -4,7 +4,7 @@ exports[`Cytoscape > large 1`] = `
 [
   {
     "data": {
-      "id": "Q433773",
+      "id": "Q187258",
       "more": "stuff",
       "type": "person",
     },
@@ -19,8 +19,8 @@ exports[`Cytoscape > large 1`] = `
   },
   {
     "data": {
-      "id": "Q433773→Q333",
-      "source": "Q433773",
+      "id": "Q187258→Q333",
+      "source": "Q187258",
       "target": "Q333",
     },
   },
@@ -29,27 +29,6 @@ exports[`Cytoscape > large 1`] = `
       "id": "SCIENCE",
       "label": "Science",
       "type": "cat",
-    },
-  },
-  {
-    "data": {
-      "id": "Q333→SCIENCE",
-      "source": "Q333",
-      "target": "SCIENCE",
-    },
-  },
-  {
-    "data": {
-      "id": "Q364505",
-      "more": "stuff",
-      "type": "person",
-    },
-  },
-  {
-    "data": {
-      "id": "Q364505→Q333",
-      "source": "Q364505",
-      "target": "Q333",
     },
   },
   {
@@ -85,48 +64,6 @@ exports[`Cytoscape > large 1`] = `
     "data": {
       "id": "Q12483→SCIENCE",
       "source": "Q12483",
-      "target": "SCIENCE",
-    },
-  },
-  {
-    "data": {
-      "id": "Q187258",
-      "more": "stuff",
-      "type": "person",
-    },
-  },
-  {
-    "data": {
-      "id": "Q187258→Q333",
-      "source": "Q187258",
-      "target": "Q333",
-    },
-  },
-  {
-    "data": {
-      "id": "Q333→SCIENCE",
-      "source": "Q333",
-      "target": "SCIENCE",
-    },
-  },
-  {
-    "data": {
-      "id": "Q81130",
-      "more": "stuff",
-      "type": "person",
-    },
-  },
-  {
-    "data": {
-      "id": "Q81130→Q333",
-      "source": "Q81130",
-      "target": "Q333",
-    },
-  },
-  {
-    "data": {
-      "id": "Q333→SCIENCE",
-      "source": "Q333",
       "target": "SCIENCE",
     },
   },
@@ -192,6 +129,69 @@ exports[`Cytoscape > large 1`] = `
     "data": {
       "id": "Q4→SCIENCE",
       "source": "Q4",
+      "target": "SCIENCE",
+    },
+  },
+  {
+    "data": {
+      "id": "Q364505",
+      "more": "stuff",
+      "type": "person",
+    },
+  },
+  {
+    "data": {
+      "id": "Q364505→Q333",
+      "source": "Q364505",
+      "target": "Q333",
+    },
+  },
+  {
+    "data": {
+      "id": "Q333→SCIENCE",
+      "source": "Q333",
+      "target": "SCIENCE",
+    },
+  },
+  {
+    "data": {
+      "id": "Q433773",
+      "more": "stuff",
+      "type": "person",
+    },
+  },
+  {
+    "data": {
+      "id": "Q433773→Q333",
+      "source": "Q433773",
+      "target": "Q333",
+    },
+  },
+  {
+    "data": {
+      "id": "Q333→SCIENCE",
+      "source": "Q333",
+      "target": "SCIENCE",
+    },
+  },
+  {
+    "data": {
+      "id": "Q81130",
+      "more": "stuff",
+      "type": "person",
+    },
+  },
+  {
+    "data": {
+      "id": "Q81130→Q333",
+      "source": "Q81130",
+      "target": "Q333",
+    },
+  },
+  {
+    "data": {
+      "id": "Q333→SCIENCE",
+      "source": "Q333",
       "target": "SCIENCE",
     },
   },

@@ -1,48 +1,43 @@
-import { type WikiHuman } from "@accomplishedh/shared";
 import { describe, expect, test } from "vitest";
 
-import type {
-  CommonsPage,
-  CommonsPages,
-  CommonsResponse,
-  ItemId,
-} from "../types";
+import { type WikiHuman } from "@accomplishedh/shared";
 
+import { USER_AGENT } from "../constants";
+import { DataFetcher } from "../data/Fetcher";
 import { refreshPortraitThumbnails } from "./portrait-thumbnail";
+import {
+  type CommonsPage,
+  type CommonsPages,
+  type CommonsResponse,
+  type ItemId,
+} from "../types";
 
 const couplaQids = ["Q9847", "Q7840"];
 
-function fetch(
+function rfetch(
   input: Request | string | URL,
   init?: RequestInit,
 ): Promise<Response> {
-  if (typeof input === "string") {
-    const u = URL.parse(input);
-    const v = u?.searchParams.get("titles");
-    if (v == couplaQids.join("|")) {
+  const headers = new Headers(init?.headers);
+  if (
+    headers.get("Accept") === "application/sparql-results+json" &&
+    headers.get("User-Agent") === USER_AGENT
+  ) {
+    if (typeof input === "string") {
+      if (
+        URL.parse(input)?.searchParams.get("titles") !== couplaQids.join("|")
+      ) {
+        throw new Error("test is not set up properly");
+      }
+
       return Promise.resolve(
         new Response(JSON.stringify(commonsPagesResponse(couplaQids))),
       );
     }
   }
+
   return Promise.reject(new Error("404 on the 86"));
 }
-
-const pages = couplaQids.reduce((a, id) => {
-  const f: CommonsPage = {
-    ns: 0,
-    pageid: 0,
-    thumbnail: {
-      height: 20,
-      source: "//soon.com/".concat(id),
-      width: 15,
-    },
-    title: "unused",
-  };
-
-  a[id] = { ...f };
-  return a;
-}, {} as CommonsPages);
 
 describe("PortraitThumbnail", () => {
   test("refreshes thumbnails", async () => {
@@ -54,7 +49,7 @@ describe("PortraitThumbnail", () => {
         },
       };
     });
-    await refreshPortraitThumbnails(fetch, subjects, 220, true);
+    await refreshPortraitThumbnails(new DataFetcher(rfetch), subjects, 220);
     expect(subjects).toMatchInlineSnapshot(`
       [
         {
