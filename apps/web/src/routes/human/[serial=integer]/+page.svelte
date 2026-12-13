@@ -16,8 +16,11 @@
   import Share from "$lib/components/Share.svelte";
   import { flags } from "$lib/states/flags.svelte";
 
-  import type { Property } from "@accomplishedh/shared";
-  import { type Entity } from "@accomplishedh/wikibase";
+  import { onlyDefined, type Property } from "@accomplishedh/shared";
+  import {
+    type SummarizedEntity,
+    type ItemEntity,
+  } from "@accomplishedh/wikibase";
 
   import { imageSearchUrl, ogImage, socialMediaDescription } from "../helpers";
   import HumanPreviewLink from "../HumanPreviewLink.svelte";
@@ -31,14 +34,24 @@
 
   let { data }: Props = $props();
 
+  let labels = $derived(data.labels ?? {});
+
+  let summarized = $derived<SummarizedEntity>(
+    data.summarized ?? {
+      id: "",
+      type: "item",
+      summary: { claims: {}, fun: true },
+    },
+  );
+
   let osfProps: Property[] = $derived(
-    ["adultbasic", "era"]
-      .map<Property>((propName, seq) => {
+    onlyDefined(
+      ["adultbasic", "era"].map<Property>((propName, seq) => {
         const h = data.human as unknown as Record<string, string>;
         const value = h[propName];
         return { name: propName, seq, source: "osf", value };
-      })
-      .filter((f) => f.value !== void 0),
+      }),
+    ),
   );
 
   let kfbox: HTMLInputElement | undefined = $state();
@@ -67,7 +80,7 @@
     `//en.wikipedia.org/wiki?curid=${data.human.sr!.pageid}`,
   );
 
-  let entity: Entity = $derived(
+  let entity: ItemEntity = $derived(
     data.human.entity
       ? { ...data.human.entity, type: "item" }
       : { id: "", type: "item" },
@@ -93,19 +106,6 @@
   let imgSearchHref = $derived(imageSearchUrl(data.human));
 
   let image = $derived(ogImage(data.human.portrait));
-
-  // let { claims } = $derived(entity);
-  // let imgClaims = $derived(claims ? claims[P.IMAGE] : []);
-
-  // let portraitsPromise = $derived(
-  //   Promise.all(
-  //     browser && imgClaims
-  //       ? imgClaims.map(async (claim) => {
-  //           return await ΘgetPortraitFromClaim(claim, fetch);
-  //         })
-  //       : []
-  //   )
-  // );
 
   let dialog: HTMLDialogElement | null = $state(null);
 
@@ -228,10 +228,8 @@
         </li>
       </ul>
     </div>
-    {#if flags.wikibaseFeatures}
-      {#if entity}
-        <WikibasePanel entity={{ ...entity, type: "item" }}></WikibasePanel>
-      {/if}
+    {#if flags.wikibaseFeatures && summarized}
+      <WikibasePanel entity={summarized} {labels}></WikibasePanel>
     {:else}
       <PropsBox propz={derivedProps}></PropsBox>
     {/if}

@@ -4,31 +4,31 @@ export type Claim = {
   mainsnak: Snak;
   qualifiers?: unknown;
   "qualifiers-order"?: string[];
-  rank: string;
+  rank?: string;
   references?: unknown;
   type: "statement";
 };
 export type Claims = Record<string, Claim[]>;
 export interface CommonsPage {
-  imageinfo?: CommonsImageInfo[];
-  imagerepository?: string;
   ns: number;
+  title: string;
   pageid: number;
   pageimage?: string;
+  imagerepository?: string;
+  imageinfo?: CommonsImageInfo[];
   thumbnail?: {
     height: number;
     source: string;
     width: number;
   };
-  title: string;
 }
 export type CommonsPages = Record<string, CommonsPage>;
 export type CommonsResponse = CommonsCompleteResponse | CommonsContinueResponse;
 export type Entities = Record<EntityId, Entity>;
-export type Entity = Item;
+type Entity = ItemEntity | PropertyEntity;
 
 export type EntityId = string;
-export type Item = {
+export type ItemEntity = {
   aliases?: Record<string, { language?: string; value: string }[]>;
   claims?: Claims;
   descriptions?: LanguageDictionary;
@@ -40,6 +40,21 @@ export type Item = {
   >;
   title?: string;
   type: "item";
+};
+
+export type PropertyEntity = {
+  datatype:
+    | "commonsMedia"
+    | "globe-coordinate"
+    | "monolingualtext"
+    | "quantity"
+    | "string"
+    | "time"
+    | "url"
+    | "wikibase-item";
+  labels?: LanguageDictionary;
+  id: string;
+  type: "property";
 };
 
 export type {
@@ -62,8 +77,8 @@ export type WikibaseConfig = {
 };
 
 interface Commons {
-  from: string;
   to: string;
+  from: string;
 }
 
 type CommonsBasicResponse = {
@@ -74,7 +89,7 @@ type CommonsBasicResponse = {
 };
 
 type CommonsCompleteResponse = CommonsBasicResponse & {
-  batchcomplete?: unknown;
+  batchcomplete?: "";
   continue?: never;
 };
 type CommonsContinueResponse = CommonsBasicResponse & {
@@ -86,27 +101,27 @@ type CommonsContinueResponse = CommonsBasicResponse & {
 };
 
 interface CommonsImageInfo {
-  descriptionshorturl: string;
-  descriptionurl: string;
-  extmetadata: Partial<ExtMetadata>;
+  url: string;
+  size: number;
+  width: number;
   height: number;
+  thumburl: string;
+  mime: "image/jpeg";
+  thumbwidth: number;
+  thumbheight: number;
+  descriptionurl: string;
+  descriptionshorturl: string;
+  extmetadata: Partial<ExtMetadata>;
+  responsiveUrls: CommonsResponsiveUrls;
   metadata?: {
     name: "MEDIAWIKI_EXIF_VERSION";
     value: number;
   }[];
-  mime: "image/jpeg";
-  responsiveUrls: CommonsResponsiveUrls;
-  size: number;
-  thumbheight: number;
-  thumburl: string;
-  thumbwidth: number;
-  url: string;
-  width: number;
 }
 
 interface CommonsQuery {
-  normalized?: Commons[];
   pages: CommonsPages;
+  normalized?: Commons[];
 }
 
 type CommonsResponsiveUrls = Record<number, string>;
@@ -139,3 +154,11 @@ type ExtMetadataProperty = {
     | "mediawiki-metadata";
   value: number | string;
 };
+
+type Summary = {
+  summary: {
+    claims: Record<string, string[]>;
+    fun: boolean;
+  };
+};
+export type SummarizedEntity = ItemEntity & Summary;

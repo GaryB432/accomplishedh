@@ -1,13 +1,15 @@
 <script lang="ts">
-  import Headshot from "$lib/components/Headshot.svelte";
-  import SimpleClaimsPanel from "$lib/components/PersonSimpleClaims.svelte";
-  import ToggleButton from "$lib/components/ToggleButton.svelte";
-  import { fetchEntities } from "$lib/wikibase/api";
-  import { firstAndOnly } from "@accomplishedh/shared";
-  import type { Item } from "@accomplishedh/wikibase/types";
-  import cytoscape, { type NodeSingular } from "cytoscape";
   import { onMount } from "svelte";
+  import Headshot from "$lib/components/Headshot.svelte";
+  import cytoscape, { type NodeSingular } from "cytoscape";
+  import ToggleButton from "$lib/components/ToggleButton.svelte";
+  import SimpleClaimsPanel from "$lib/components/PersonSimpleClaims.svelte";
+
+  import { firstAndOnly } from "@accomplishedh/shared";
+  import { DataFetcher, type ItemEntity } from "@accomplishedh/wikibase";
+
   import type { PageProps } from "./$types";
+
   import { style } from "./cytoscape";
 
   let devmode = $state(false);
@@ -25,15 +27,19 @@
 
   let selectedQid = $state<string>();
 
-  let selectedSubject = $derived<Promise<Item | undefined>>(
-    selectedQid
-      ? fetchEntities(
-          globalThis.fetch,
-          [selectedQid],
-          ["claims", "labels"],
-        ).then((entities) => firstAndOnly(entities))
-      : Promise.resolve(undefined),
-  );
+  let selectedSubject = $derived.by<Promise<ItemEntity | undefined>>(() => {
+    if (selectedQid) {
+      return new DataFetcher(globalThis.fetch)
+        .fetchEntities([selectedQid], ["claims", "labels"])
+        .then((fetchedPersons) => {
+          const subject = firstAndOnly(fetchedPersons);
+          if (subject?.type === "item") {
+            return subject;
+          }
+        });
+    }
+    return Promise.resolve(undefined);
+  });
 
   let main = $derived(shell?.closest("main"));
   let appShell = $derived(main?.closest(".app-shell"));
@@ -75,11 +81,11 @@
     if (visibleElements.nonempty()) {
       visibleElements
         .layout({
-          name: "breadthfirst",
-          fit: true,
           animate,
-          padding: PADDING,
           avoidOverlap: true,
+          fit: true,
+          name: "breadthfirst",
+          padding: PADDING,
         })
         .run();
     }
@@ -128,8 +134,8 @@
     cy = cytoscape({
       container: cydiv,
       elements,
-      style,
       layout: { name: "grid" },
+      style,
     });
 
     showOnlyCategories();
@@ -186,12 +192,12 @@
       this goes pretty fast!
     {:then subject}
       <div class="panel-content">
-        {#if subject}
+        {#if subject && subject.type === "item"}
           <Headshot {subject} width={130}></Headshot>
+          <SimpleClaimsPanel claims={subject.claims ?? {}} labs={new Map()} />
         {/if}
 
         <!-- <SimpleClaimsPanel qid={selectedPersonId} /> -->
-        <SimpleClaimsPanel claims={subject?.claims ?? {}} />
       </div>
     {/await}
 
@@ -202,9 +208,9 @@
           cy
             ?.elements(":visible")
             .layout({
-              name: "breadthfirst",
-              fit: true,
               animate: true,
+              fit: true,
+              name: "breadthfirst",
               // padding: PADDING,
               avoidOverlap: true,
               // condense: true,
@@ -255,6 +261,11 @@
   }
 
   .panel-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     flex: 1;

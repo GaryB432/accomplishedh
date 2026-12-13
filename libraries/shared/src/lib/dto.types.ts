@@ -82,3 +82,9 @@ export type FieldsOfWorkPrototypeMapV0 = Record<
   PersonQid,
   FieldsOfWorkSummaryV1
 >;
+
+export type UserDetails = {
+  wb: string;
+  dob: string;
+  name: string;
+};

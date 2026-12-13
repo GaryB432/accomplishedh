@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
+import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
 
 const repoRoot = resolve(import.meta.dirname, "../../..");
 const tmpRoot = join(repoRoot, "tmp", "e2e-cli");

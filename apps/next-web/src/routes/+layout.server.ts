@@ -1,12 +1,11 @@
 import type { AccomplishedHuman } from "@accomplishedh/shared";
-import type { Entities, ItemId } from "@accomplishedh/wikibase/types";
+import type { Entities, ItemId } from "@accomplishedh/wikibase";
 
-import { fetchEntities } from "$lib/wikibase/api";
 import { toAccomplishedH } from "$lib/wikibase/utils";
+import featuredJsonData from "$lib/data/featured.json";
+import { DataFetcher } from "@accomplishedh/wikibase/data/Fetcher";
 
 import type { LayoutServerLoad } from "./$types";
-
-import featuredJsonData from "$lib/data/featured.json";
 
 type FeaturedDTO = [ItemId, ISODate];
 
@@ -19,7 +18,11 @@ type ISODate = string;
 
 export const load = (async (ctx) => {
   const dtos = featuredJsonData as FeaturedDTO[];
-  const featureds = await grabDayFeatureds(dtos, ctx.locals.todayISO);
+  const featureds = await grabDayFeatureds(
+    dtos,
+    ctx.locals.todayISO,
+    ctx.fetch,
+  );
   const admin = false;
   return { admin, featureds };
 }) satisfies LayoutServerLoad;
@@ -27,6 +30,7 @@ export const load = (async (ctx) => {
 async function grabDayFeatureds(
   featuredJson: FeaturedDTO[],
   date: string,
+  fetcher: typeof globalThis.fetch,
 ): Promise<AccomplishedHuman[]> {
   const on = date.slice(0, 10);
 
@@ -39,18 +43,19 @@ async function grabDayFeatureds(
   let featuredEntities: Entities = {};
   if (featureds.length > 0) {
     try {
-      featuredEntities = await fetchEntities(
-        fetch,
-        featureds.map<string>((f) => f.entity),
-        ["labels", "descriptions", "claims"],
-      );
+      featuredEntities =
+        (await new DataFetcher(fetcher).fetchEntities(
+          featureds.map<string>((f) => f.entity),
+          ["labels", "descriptions", "claims"],
+        )) ?? {};
     } catch (e) {
       console.error("Failed to fetch featured entities in layout:", e);
     }
   }
 
-  const humans: AccomplishedHuman[] =
-    Object.values(featuredEntities).map(toAccomplishedH);
+  const humans: AccomplishedHuman[] = Object.values(featuredEntities)
+    .filter((h) => h.type === "item")
+    .map(toAccomplishedH);
 
   return humans;
 }

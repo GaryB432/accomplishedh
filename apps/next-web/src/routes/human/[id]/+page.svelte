@@ -1,10 +1,13 @@
 <script lang="ts">
   import Headshot from "$lib/components/Headshot.svelte";
+
   import { fromDictionary } from "$lib/wikibase/utils.js";
-  import EntityDescription from "../EntityDescription.svelte";
-  import FeaturedToday from "../FeaturedToday.svelte";
-  import LifeSpan from "../LifeSpan.svelte";
+
   import type { PageProps } from "./$types";
+
+  import LifeSpan from "../LifeSpan.svelte";
+  import FeaturedToday from "../FeaturedToday.svelte";
+  import EntityDescription from "../EntityDescription.svelte";
 
   let { data }: PageProps = $props();
 
@@ -14,17 +17,19 @@
 </script>
 
 <section>
-  <h1>{subjectLabel}</h1>
-  <EntityDescription {subject} />
-  <div class="mid">
-    <div>
-      <Headshot {subject} width={300} />
-      <FeaturedToday {featureds} />
+  {#if subject.type === "item"}
+    <h1>{subjectLabel}</h1>
+    <EntityDescription {subject} />
+    <div class="mid">
+      <div>
+        <Headshot {subject} width={300} />
+        <FeaturedToday {featureds} />
+      </div>
+      <div>
+        <LifeSpan {subject} />
+      </div>
     </div>
-    <div>
-      <LifeSpan {subject} />
-    </div>
-  </div>
+  {/if}
 </section>
 
 <style>

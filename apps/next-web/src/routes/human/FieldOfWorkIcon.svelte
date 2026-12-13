@@ -1,15 +1,13 @@
 <script lang="ts">
-  import type { Entities } from "@accomplishedh/wikibase";
-
-  import { fetchEntities } from "$lib/wikibase/api";
-  import {
-    type Entity,
-    WIKIDATA_PERSON_PROPERTIES as p,
-  } from "$lib/wikibase/types";
-  import { fromDictionary } from "$lib/wikibase/utils";
   import { onMount } from "svelte";
 
-  let { subject }: { subject: Entity } = $props();
+  import type { Entities, ItemEntity } from "@accomplishedh/wikibase";
+
+  import { fromDictionary } from "$lib/wikibase/utils";
+  import { DataFetcher } from "@accomplishedh/wikibase/data/Fetcher";
+  import { WIKIDATA_PERSON_PROPERTIES as p } from "@accomplishedh/wikibase";
+
+  let { subject }: { subject: ItemEntity } = $props();
 
   let subjectClaims = $derived(subject.claims ?? {});
 
@@ -24,14 +22,18 @@
   let labels = $state<Promise<Entities>>();
 
   onMount(() => {
-    labels =
-      fowValues.length > 0
-        ? fetchEntities(
-            globalThis.fetch,
-            fowValues.map((v) => v.value.id),
-            ["labels"],
-          )
-        : Promise.resolve({});
+    const fetcher = new DataFetcher(globalThis.fetch);
+
+    fetcher.fetchLabels(fowValues.map((v) => v.value.id)).then(
+      (l) => {
+        console.log(l);
+        // labels = fowValues.length > 0 ? newLocal : Promise.resolve({});
+      },
+      () => {
+        console.error("labels did not work out");
+      },
+    );
+    // const df = fetcher.fetchEntities(fowValues.map())
   });
 </script>
 
