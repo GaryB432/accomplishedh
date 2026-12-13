@@ -11,3 +11,7 @@ export function split<T>(b: T[], max: number): T[][] {
 
   return res;
 }
+
+export function onlyDefined<T>(a: Array<T | undefined>): Array<T> {
+  return a.filter((s) => s !== void 0);
+}

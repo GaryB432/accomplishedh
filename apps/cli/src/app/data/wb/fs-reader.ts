@@ -1,57 +1,52 @@
-import { readFileSync } from "node:fs";
 import { join, normalize } from "node:path";
 
-const dataPath = "apps/next-web/src/data";
+import {
+  DTO,
+  type EsteemedIndividual,
+  type RequireOneField,
+} from "@accomplishedh/shared";
 
-type EsteemedIndividual = {
-  field?: string | undefined;
-  id: string;
-};
+import { readJSONSync } from "../../shared";
+
+type Individual = RequireOneField<EsteemedIndividual, "wb">;
+
+export const dataPath = "apps/next-web/src/lib/data";
+
+let everybody: Individual[] | undefined;
+let fowData: DTO.FieldsOfWorkDatasetV1 | undefined;
+
+export function toEsteemedIndividual(ud: DTO.UserDetails): Individual {
+  return {
+    dob: ud.dob,
+    // images: [],
+    // inventory: [],
+    // knownFor: "",
+    name: ud.name,
+    serial: undefined,
+    wb: { id: ud.wb, type: "item" },
+    // yob: "",
+  };
+}
 
 export const dataRoot = normalize(
-  join(import.meta.dirname, "..", "..", "..", dataPath),
+  join(import.meta.dirname, "../../..", dataPath),
 );
 
-let everybody: EsteemedIndividual[] | undefined;
-let idBySerial: Record<string, string> | undefined;
-
-const localeCompareEsteemedIndividuals = (
-  a: EsteemedIndividual,
-  b: EsteemedIndividual,
-): number => {
-  const normalizeEntityId = (entityId: string) => {
-    if (!entityId.startsWith("Q")) throw new Error("do not");
-
-    return "Q" + entityId.slice(1).padStart(9, "0");
-  };
-  return normalizeEntityId(a.id).localeCompare(normalizeEntityId(b.id));
-};
-
-export function readAll(): EsteemedIndividual[] {
+export function readAll(): Individual[] {
   if (!everybody) {
-    const dto = JSON.parse(
-      readFileSync(join(dataRoot, "identifiers.json"), "utf-8"),
-    ) as Array<{ wb: string }>;
-    everybody = dto
-      .map((s) => s.wb)
-      .map<EsteemedIndividual>((id) => {
-        return { field: undefined, id };
-      })
-      .toSorted(localeCompareEsteemedIndividuals);
+    const dto = readJSONSync<DTO.UserDetails[]>(
+      join(dataRoot, "identifiers.json"),
+    );
+    everybody = dto.map(toEsteemedIndividual);
   }
   return everybody;
 }
 
-export function readById(id: string): EsteemedIndividual | undefined {
-  const all = readAll();
-  return all[0];
+export function readFows(): Record<string, DTO.FieldsOfWorkSummaryV1> {
+  if (!fowData) {
+    fowData = readJSONSync<DTO.FieldsOfWorkDatasetV1>(
+      join(dataRoot, "wikibase/fields-of-work.json"),
+    );
+  }
+  return fowData.people;
 }
-
-// export function serialToId(serial: string): string | undefined {
-//   if (!idBySerial) {
-//     idBySerial = JSON.parse(
-//       readFileSync(join(dataRoot, "serials.json"), "utf-8"),
-//     );
-//   }
-//   return idBySerial![padSerialForKey(serial)];
-// }

@@ -1,6 +1,11 @@
-import { type EuroHuman } from "@accomplishedh/shared";
-import { readdirSync, readFileSync } from "node:fs";
+/* eslint-disable @typescript-eslint/no-deprecated */
+
 import { join, normalize } from "node:path/posix";
+import { readdirSync, readFileSync } from "node:fs";
+
+import { type EuroHuman } from "@accomplishedh/shared";
+
+import { readJSONSync } from "../shared";
 
 export const dataPath = "apps/web/static/data";
 
@@ -9,6 +14,7 @@ const dataRoot = normalize(join(import.meta.dirname, "../../../", dataPath));
 let everybody: EuroHuman[] | undefined;
 let idBySerial: Record<string, string> | undefined;
 
+/** @deprecated */
 export function readAll(): EuroHuman[] {
   if (!everybody) {
     everybody = [];
@@ -25,6 +31,7 @@ export function readAll(): EuroHuman[] {
   return everybody;
 }
 
+/** @deprecated */
 export function readById(id: string): EuroHuman | undefined {
   const all = readAll();
   return all.filter((h) => h.id === id)[0];
@@ -32,9 +39,9 @@ export function readById(id: string): EuroHuman | undefined {
 
 export function serialToId(serial: string): string | undefined {
   if (!idBySerial) {
-    idBySerial = JSON.parse(
-      readFileSync(join(dataRoot, "serials.json"), "utf-8"),
-    ) as Record<string, string>;
+    idBySerial = readJSONSync<Record<string, string>>(
+      join(dataRoot, "serials.json"),
+    );
   }
   return idBySerial[ΘpadSerialForKey(serial)];
 }

@@ -1,12 +1,14 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import { resolve } from "$app/paths";
   import Headshot from "$lib/components/Headshot.svelte";
-  import type { Entity } from "$lib/wikibase/types.js";
-  import { fromDictionary } from "$lib/wikibase/utils";
-  import type { AccomplishedHuman } from "@accomplishedh/shared";
-  import { onMount } from "svelte";
 
-  type WikiHumanLike = AccomplishedHuman & { wb: Entity };
+  import type { ItemEntity } from "@accomplishedh/wikibase";
+  import type { AccomplishedHuman } from "@accomplishedh/shared";
+
+  import { fromDictionary } from "$lib/wikibase/utils";
+
+  type WikiHumanLike = AccomplishedHuman & { wb: ItemEntity };
 
   type Props = {
     fellas: WikiHumanLike[];
@@ -27,22 +29,22 @@
 
 {#each topSix as df, index (df.wb.id)}
   <a
-    class={{ wayout, "person-card": true, flier: true }}
+    class={{ flier: true, "person-card": true, wayout }}
     style="--animate-order: {index};"
     href={resolve("/human/[id]", { id: df.wb.id })}
   >
-    <span class="rank" aria-hidden="true"
-      >{String(index + 1).padStart(2, "0")}</span
-    >
+    <span class="rank" aria-hidden="true">
+      {String(index + 1).padStart(2, "0")}
+    </span>
     <span class="portrait">
       <Headshot subject={{ ...df.wb, type: "item" }} />
     </span>
     <span class="person-copy">
       <span class="person-name">{df.name}</span>
       {#if fromDictionary(df.wb.descriptions)}
-        <span class="person-description"
-          >{fromDictionary(df.wb.descriptions)}</span
-        >
+        <span class="person-description">
+          {fromDictionary(df.wb.descriptions)}
+        </span>
       {/if}
     </span>
   </a>
@@ -52,8 +54,10 @@
   aria-pressed={wayout}
   onclick={() => {
     wayout = !wayout;
-  }}>🎉</button
+  }}
 >
+  🎉
+</button>
 
 <style>
   .person-card {
@@ -95,11 +99,8 @@
 
   .portrait {
     aspect-ratio: 1;
-    background: linear-gradient(
-        135deg,
-        rgba(31, 186, 186, 0.15),
-        transparent 58%
-      ),
+    background:
+      linear-gradient(135deg, rgba(31, 186, 186, 0.15), transparent 58%),
       var(--tertiary);
     border: 1px solid var(--line);
     border-radius: 8px;

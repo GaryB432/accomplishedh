@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
+import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
 
 const repoRoot = resolve(import.meta.dirname, "../../..");
 const tmpRoot = join(repoRoot, "tmp", "e2e-cli");
@@ -74,6 +74,16 @@ const steps = [
     exitCode: 0,
     mustMatch: [/Usage/, /Commands:/, /featured/, /botd/],
     name: "help",
+  },
+  {
+    args: ["apps/cli/dist/main.js", "featured", "2094-04-02", "--dry-run"],
+    cmd: "node",
+    exitCode: 0,
+    mustMatch: [
+      /HA featureds run out on 04\/09\/2094/,
+      /Visit https:.*\/UpdatingFeatureds.md for information on refreshing./,
+    ],
+    name: "featured-happy-path",
   },
   {
     args: ["apps/cli/dist/main.js", "featured", "2094-04", "--dry-run"],

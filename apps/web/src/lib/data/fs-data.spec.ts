@@ -111,7 +111,7 @@ describe("getHuman", () => {
     const subject = await data_svc.getHuman(JIM.serial);
     expect(subject).toEqual({
       ...JIM,
-      entity: { id: "QJIM" },
+      entity: { id: "QJIM", type: "item" },
       serial: padSerialForKey(JIM.serial),
     });
     expect(log).toHaveBeenCalledWith("shards/1.json @ 1 🚀", "digestFromGuid");
@@ -124,7 +124,7 @@ describe("getHuman", () => {
     const subject = await data_svc.getHuman(BOB.serial);
     expect(subject).toEqual({
       ...BOB,
-      entity: { id: "QBOB" },
+      entity: { id: "QBOB", type: "item" },
       serial: padSerialForKey(BOB.serial),
     });
     expect(log).toHaveBeenCalledWith("shards/2.json @ 1 🚀", "digestFromGuid");
@@ -157,9 +157,28 @@ describe("get Featured Human", () => {
     expect(subject).toEqual([
       {
         human: {
-          ...JIM,
-          entity: { id: "QJIM" },
-          serial: padSerialForKey(JIM.serial),
+          adultbasic: "",
+          adultregion: "",
+          death: "",
+          dob: "",
+          entity: {
+            id: "QJIM",
+            type: "item",
+          },
+          era: "",
+          id: "JIM-10000000999",
+          inventory: "",
+          knownFor: "",
+          name: "",
+          osfName: "",
+          portrait: {
+            img: {
+              src: "",
+            },
+          },
+          props: [],
+          serial: "000JIM",
+          yob: "",
         },
         id: "featured-0",
         stamp: "2222-02-22",
@@ -171,9 +190,28 @@ describe("get Featured Human", () => {
       },
       {
         human: {
-          ...BOB,
-          entity: { id: "QBOB" },
-          serial: padSerialForKey(BOB.serial),
+          adultbasic: "",
+          adultregion: "",
+          death: "",
+          dob: "",
+          entity: {
+            id: "QBOB",
+            type: "item",
+          },
+          era: "",
+          id: "BOB-20000000999",
+          inventory: "",
+          knownFor: "",
+          name: "",
+          osfName: "",
+          portrait: {
+            img: {
+              src: "",
+            },
+          },
+          props: [],
+          serial: "000BOB",
+          yob: "",
         },
         id: "featured-2",
         stamp: "2222-02-22",
@@ -206,7 +244,7 @@ describe("get Featured Human", () => {
     //   }
     // `);
     expect(subject?.human.id).toEqual(JIM.id);
-    expect(subject?.human.entity).toEqual({ id: "QJIM" });
+    expect(subject?.human.entity).toEqual({ id: "QJIM", type: "item" });
     expect(log).toHaveBeenCalledTimes(2);
   });
 });

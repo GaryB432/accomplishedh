@@ -1,24 +1,25 @@
 import type { Laureate } from "./nobel.types.js";
 
 export interface EuroHuman {
-  adultbasic: string;
-  adultregion: string;
-  death: string;
+  id: string;
   dob: string;
   era: string;
-  id: string;
-  inventory: string | string[];
-  knownFor: string;
+  yob: string;
   name: string;
+  death: string;
+  serial: string;
+  osfName: string;
+  knownFor: string;
+  props: Property[];
+  adultbasic: string;
+  portrait: Portrait;
+  adultregion: string;
+  inventory: string | string[];
   nobel?:
     | undefined
     | {
         laureate: Laureate;
       };
-  osfName: string;
-  portrait: Portrait;
-  props: Property[];
-  serial: string;
   sr:
     | undefined
     | {
@@ -30,15 +31,14 @@ export interface EuroHuman {
         title: string;
         wordcount: number;
       };
-  yob: string;
 }
 export interface FeaturedHuman extends FeaturedSubject {
   human: WikiHuman;
 }
 export interface FeaturedSubject {
-  human: Pick<EuroHuman, "id">;
   id: string;
   stamp: string;
+  human: Pick<EuroHuman, "id">;
 }
 export interface Life {
   born?: string | undefined;
@@ -47,19 +47,22 @@ export interface Life {
 
 export interface Portrait {
   above?: string | undefined;
-  caption?: string | undefined;
   img: Record<string, string>;
+  caption?: string | undefined;
 }
 
 export interface Property {
-  name: string;
   seq: number;
-  source: "ha" | "osf" | "wikimedia";
+  name: string;
   value: string;
+  source: "ha" | "osf" | "wikimedia";
 }
 
 export interface WikiHuman extends EuroHuman {
-  entity?: { id: string };
+  entity?: {
+    id: string;
+    type: "item";
+  };
 }
 
 // tested here. copied to apps/extension/src/scripts/sw.ts
@@ -72,6 +75,7 @@ export function diffCount(newIds: string[], savedIds: string[]): number {
   }, 0);
 }
 
+/** @deprecated */
 export function highlightDefiniteArticle(message: string): {
   marker: number;
   p: string[];
@@ -114,9 +118,9 @@ export function shardKeyFor(h: Pick<EuroHuman, "id">): string {
 
 // TODO coverage
 const replacements: Record<string, string> = {
+  "'": "&#39;",
   '"': "&quot;",
   "&": "&amp;",
-  "'": "&#39;",
   "<": "&lt;",
   ">": "&gt;",
 };

@@ -1,20 +1,36 @@
-import { checkForTweet, humanUrl } from "@accomplishedh/social-media";
-import { confirm } from "@inquirer/prompts";
 import colors from "picocolors";
+import { confirm } from "@inquirer/prompts";
 
-import { readAll, readById } from "../data/fs-reader.js";
-import { ProgressBar } from "../ProgressBar.js";
-import { type CommandArgs } from "./botd.types.js";
+import type { FowRootCategoryV1 } from "@accomplishedh/shared/lib/dto.types";
+
+import { checkForTweet, humanUrl } from "@accomplishedh/social-media";
+import { firstAndOnly, type EsteemedIndividual } from "@accomplishedh/shared";
+import {
+  DataFetcher,
+  fromDictionary,
+  type IDataFetcher,
+  type ItemEntity,
+} from "@accomplishedh/wikibase";
+
+import { ProgressBar } from "../ProgressBar";
+import { type CommandArgs } from "./botd.types";
+import { readFows, readAll } from "../data/wb/fs-reader";
+
+type EnrichedPerson = EsteemedIndividual & {
+  inventory: string[];
+  knownFor: string;
+  yob: string;
+};
+
+const CI = false;
+
+let allFows: Map<string, FowRootCategoryV1[]>;
 
 export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
   if (!today || today.length !== 10) {
     throw new Error("now must be ISO Date");
   }
 
-  if (!opts.listOnly) {
-    console.error("only listOnly is supported in this version");
-    return;
-  }
   console.log(
     colors.bgBlue(
       colors.white(
@@ -25,48 +41,96 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
   console.log(colors.gray("https://www.facebook.com/AccomplishedH"));
 
   const everybody = readAll();
-  const botdEuros = everybody.filter((h) => h.dob === today.slice(5, 10));
 
-  const bar = new ProgressBar({ max: botdEuros.length });
-  let i = 0;
+  allFows = new Map(
+    Object.entries(readFows()).map(([qid, fowDetail]) => [
+      qid,
+      [...new Set(fowDetail.fows.map((f) => f.category))],
+    ]),
+  );
 
-  for (const botdh of botdEuros) {
+  const todayMonthDay = today.slice(5, 10);
+
+  const botdPeople = everybody.filter((h) => {
+    return h.dob && h.dob.slice(5, 10) === todayMonthDay;
+  });
+  // .map((h) => enrichPersonData(h));
+
+  const bar = new ProgressBar({ max: botdPeople.length });
+  let postCount = 0;
+
+  const data_access = new DataFetcher(globalThis.fetch);
+
+  for (const botdp of botdPeople) {
     while (true) {
-      const human = readById(botdh.id)!;
-      console.log(colors.cyan(`${human.name} ${human.yob}`));
-      console.log(bar.show(i + 1) + "\n");
+      console.log(colors.cyan(`${botdp.name} ${botdp.dob}`));
+      console.log(bar.show(postCount + 1) + "\n");
 
-      const { enhancedText, raw, valid } = checkForTweet(human);
+      let enriched = { ...botdp } as EnrichedPerson;
+      enriched = await enrichPersonData(enriched, data_access);
+
+      const { enhancedText, raw, valid } = checkForTweet(enriched);
       console.log(enhancedText);
-
-      if (!("src" in human.portrait.img)) {
-        console.log(colors.yellowBright("Note: No portrait src"));
-      }
 
       if (!valid) {
         console.log(
           `${colors.bgYellowBright(
-            colors.black("Fix and answer N to retry:"),
-          )} ${colors.yellowBright(humanUrl(human))}`,
+            colors.black(
+              opts.listOnly ? "Not sharable" : "Fix and answer N to retry:",
+            ),
+          )} ${colors.yellowBright(humanUrl(enriched))}`,
         );
       }
 
-      if (!opts.listOnly) {
+      if (opts.listOnly) {
+        break;
+      } else {
         await copyToClipboard(raw);
         console.log();
-        const posted = await askIfPosted();
+        const posted = CI || (await askIfPosted());
         console.log();
         if (posted) {
-          i++;
+          postCount++;
           break;
         }
-      } else {
-        i++;
-        break;
       }
     }
   }
-  console.log(colors.cyanBright(` ${today} ${botdEuros.length} posted `));
+  console.log(colors.cyanBright(` ${today} ${postCount} posted `));
+}
+
+async function enrichPersonData(
+  subject: EsteemedIndividual,
+  df: IDataFetcher,
+): Promise<EnrichedPerson> {
+  if (CI) {
+    return {
+      ...subject,
+      inventory: ["Lit", "Science"],
+      knownFor: "a person esteemed for continuous integration",
+      yob: subject.dob.slice(0, 4),
+    };
+  }
+  const maybeEntities = await df.fetchEntities(
+    [subject.wb.id],
+    ["labels", "descriptions", "info"],
+  );
+
+  const entity = firstAndOnly(maybeEntities) as ItemEntity;
+
+  const inventory = allFows.get(entity.id) ?? [];
+
+  const knownFor = [
+    fromDictionary(entity.descriptions),
+    fromDictionary(entity.labels),
+  ].join(" ");
+
+  return {
+    ...subject,
+    inventory,
+    knownFor,
+    yob: subject.dob.slice(0, 4),
+  };
 }
 
 async function askIfPosted(): Promise<boolean> {
