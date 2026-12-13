@@ -52,7 +52,7 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
   const todayMonthDay = today.slice(5, 10);
 
   const botdPeople = everybody.filter((h) => {
-    return h.dob.slice(5, 10) === todayMonthDay;
+    return h.dob && h.dob.slice(5, 10) === todayMonthDay;
   });
   // .map((h) => enrichPersonData(h));
 

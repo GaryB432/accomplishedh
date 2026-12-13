@@ -1,57 +1,52 @@
-import { readFileSync } from "node:fs";
 import { join, normalize } from "node:path";
 
-import { DTO, type EsteemedIndividual } from "@accomplishedh/shared";
+import {
+  DTO,
+  type EsteemedIndividual,
+  type RequireOneField,
+} from "@accomplishedh/shared";
 
 import { readJSONSync } from "../../shared";
 
+type Individual = RequireOneField<EsteemedIndividual, "wb">;
+
 export const dataPath = "apps/next-web/src/lib/data";
 
-export function toEsteemedIndividual(s: DTO.UserDetails): EsteemedIndividual {
-  const esteemedIndividual: EsteemedIndividual = {
-    dob: s.dob,
-    images: [],
-    inventory: [],
-    knownFor: "",
-    name: s.name,
+let everybody: Individual[] | undefined;
+let fowData: DTO.FieldsOfWorkDatasetV1 | undefined;
+
+export function toEsteemedIndividual(ud: DTO.UserDetails): Individual {
+  return {
+    dob: ud.dob,
+    // images: [],
+    // inventory: [],
+    // knownFor: "",
+    name: ud.name,
     serial: undefined,
-    wb: {
-      id: s.wb,
-      type: "item",
-    },
-    yob: "",
+    wb: { id: ud.wb, type: "item" },
+    // yob: "",
   };
-  return esteemedIndividual;
 }
 
 export const dataRoot = normalize(
   join(import.meta.dirname, "../../..", dataPath),
 );
 
-let everybody: EsteemedIndividual[] | undefined;
-let fowData: DTO.FieldsOfWorkDatasetV1 = {
-  generatedAt: "",
-  people: { Q89: { fows: [] } },
-  schemaVersion: 1,
-};
-
-export function readAll(): EsteemedIndividual[] {
+export function readAll(): Individual[] {
   if (!everybody) {
     const dto = readJSONSync<DTO.UserDetails[]>(
       join(dataRoot, "identifiers.json"),
     );
-    everybody = dto.map<EsteemedIndividual>((s) => {
-      return toEsteemedIndividual(s);
-    });
+    everybody = dto.map(toEsteemedIndividual);
   }
   return everybody;
 }
 
 export function readFows(): Record<string, DTO.FieldsOfWorkSummaryV1> {
-  const f = readFileSync(
-    join(dataRoot, "wikibase/fields-of-work.json"),
-    "utf-8",
-  );
-  fowData = JSON.parse(f) as DTO.FieldsOfWorkDatasetV1;
+  if (!fowData) {
+    fowData = readJSONSync<DTO.FieldsOfWorkDatasetV1>(
+      join(dataRoot, "wikibase/fields-of-work.json"),
+    );
+  }
   return fowData.people;
 }
