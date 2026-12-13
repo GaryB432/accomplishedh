@@ -3,6 +3,8 @@ import { join, normalize } from "node:path";
 
 import { DTO, type EsteemedIndividual } from "@accomplishedh/shared";
 
+import { readJSONSync } from "../../shared";
+
 export const dataPath = "apps/next-web/src/lib/data";
 
 export function toEsteemedIndividual(s: DTO.UserDetails): EsteemedIndividual {
@@ -36,9 +38,9 @@ let fowData: DTO.FieldsOfWorkDatasetV1 = {
 
 export function readAll(): EsteemedIndividual[] {
   if (!everybody) {
-    const dto = JSON.parse(
-      readFileSync(join(dataRoot, "identifiers.json"), "utf-8"),
-    ) as Array<DTO.UserDetails>;
+    const dto = readJSONSync<DTO.UserDetails[]>(
+      join(dataRoot, "identifiers.json"),
+    );
     everybody = dto.map<EsteemedIndividual>((s) => {
       return toEsteemedIndividual(s);
     });

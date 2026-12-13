@@ -5,6 +5,8 @@ import { readdirSync, readFileSync } from "node:fs";
 
 import { type EuroHuman } from "@accomplishedh/shared";
 
+import { readJSONSync } from "../shared";
+
 export const dataPath = "apps/web/static/data";
 
 const dataRoot = normalize(join(import.meta.dirname, "../../../", dataPath));
@@ -37,9 +39,9 @@ export function readById(id: string): EuroHuman | undefined {
 
 export function serialToId(serial: string): string | undefined {
   if (!idBySerial) {
-    idBySerial = JSON.parse(
-      readFileSync(join(dataRoot, "serials.json"), "utf-8"),
-    ) as Record<string, string>;
+    idBySerial = readJSONSync<Record<string, string>>(
+      join(dataRoot, "serials.json"),
+    );
   }
   return idBySerial[ΘpadSerialForKey(serial)];
 }
