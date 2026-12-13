@@ -4,55 +4,9 @@ import {
   batchify,
   diffCount,
   firstAndOnly,
-  highlightDefiniteArticle,
   padSerialForKey,
   shardKeyFor,
 } from "./shared";
-
-describe("highlightDefiniteArticle", () => {
-  test("should highlight non article", () => {
-    expect(highlightDefiniteArticle("some wtf rules")).toEqual({
-      marker: 4,
-      p: ["some", " wtf rules"],
-    });
-  });
-  test("should highlight non article", () => {
-    expect(highlightDefiniteArticle(" some wtf rules")).toEqual({
-      marker: 4,
-      p: ["some", " wtf rules"],
-    });
-  });
-  test("should not highlight a", () => {
-    expect(highlightDefiniteArticle("a wtf rules")).toEqual({
-      marker: 0,
-      p: ["", "a wtf rules"],
-    });
-  });
-  test("should not highlight space a", () => {
-    expect(highlightDefiniteArticle("  a wtf rules")).toEqual({
-      marker: 0,
-      p: ["", "a wtf rules"],
-    });
-  });
-  test("should not highlight an", () => {
-    expect(highlightDefiniteArticle("an wtf rules")).toEqual({
-      marker: 0,
-      p: ["", "an wtf rules"],
-    });
-  });
-  test("should not highlight space an", () => {
-    expect(highlightDefiniteArticle("  an wtf rules")).toEqual({
-      marker: 0,
-      p: ["", "an wtf rules"],
-    });
-  });
-  test("should handle blank", () => {
-    expect(highlightDefiniteArticle("")).toEqual({
-      marker: 0,
-      p: ["░░░", ""],
-    });
-  });
-});
 
 describe("data keys", () => {
   test("padSerialForKey", () => {

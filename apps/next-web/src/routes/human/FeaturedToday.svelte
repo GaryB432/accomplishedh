@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { AccomplishedHuman } from "@accomplishedh/shared";
-
   import { resolve } from "$app/paths";
+
+  import type { AccomplishedHuman } from "@accomplishedh/shared";
 
   import FieldOfWorkIcon from "./FieldOfWorkIcon.svelte";
 
