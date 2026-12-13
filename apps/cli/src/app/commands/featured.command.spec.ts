@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import type { EuroHuman, Portrait } from "@accomplishedh/shared";
 
-import { featuredCommand, fillout } from "./next/featured.command.js";
+import { featuredCommand, fillout } from "./featured.command.js";
 
 describe("Featured Command", () => {
   test("should create an instance", () => {

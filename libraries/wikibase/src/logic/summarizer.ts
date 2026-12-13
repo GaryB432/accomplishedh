@@ -1,3 +1,5 @@
+import { onlyDefined } from "@accomplishedh/shared";
+
 import type { Snak } from "../types/snaks";
 import type { IDataFetcher } from "../data/Fetcher";
 import type { Claims, ItemEntity, SummarizedEntity } from "../types";
@@ -27,10 +29,10 @@ const datatype_info_map = new Map([
 ]);
 
 export async function summarize(
-  entity: ItemEntity,
+  entity: Pick<ItemEntity, "id" | "type" | "claims">,
   df: IDataFetcher,
 ): Promise<SummarizedEntity> {
-  const subject: ItemEntity = { ...entity };
+  const subject = { ...entity };
 
   if (!subject.claims) {
     throw new Error("missing claims");
@@ -91,9 +93,9 @@ async function fetch_label_dictionary(
 
   const snaks_of_interest = wikibase_entity_snaks;
 
-  const claimed_entities_qids = snaks_of_interest
-    .map<string | undefined>(snakkedEntityId)
-    .filter((qid) => qid !== void 0);
+  const claimed_entities_qids = onlyDefined(
+    snaks_of_interest.map<string | undefined>(snakkedEntityId),
+  );
 
   const skippedProperties = new Set(
     givenSnaks.map((s) => s.property),

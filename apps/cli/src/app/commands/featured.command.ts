@@ -1,18 +1,12 @@
 import colors from "picocolors";
 import { join } from "path/posix";
 import { normalize } from "node:path";
-import { createHash } from "node:crypto";
 import { existsSync, writeFileSync } from "fs";
 
-import {
-  addDays,
-  type EuroHuman,
-  type FeaturedSubject,
-  shuffle,
-} from "@accomplishedh/shared";
+import { addDays, type FeaturedSubject, shuffle } from "@accomplishedh/shared";
 
-import { type CommandArgs } from "../featured.types.js";
-import { dataPath, readAll } from "../../data/fs-reader.js";
+import { type CommandArgs } from "./featured.types.js";
+import { dataPath, readAll } from "../data/wb/fs-reader.js";
 
 export function fillout<T>(array: T[], limit: number): T[] {
   const darray: T[] = [];
@@ -57,11 +51,15 @@ export function featuredCommand({ opts, start }: CommandArgs): void {
       const stamp = futureDate.slice(0, 10);
       console.log(
         colors.bgBlue(colors.white(stamp.slice(2, 10))),
-        colors.green(human.id),
+        colors.green(human.wb.id),
         colors.white(human.name),
       );
-      const id = `${stamp}@${human.id}`;
-      return { human, id, stamp };
+      const id = `${stamp}@${human.wb.id}`;
+      return {
+        human: human.wb,
+        id,
+        stamp,
+      };
     },
   );
 
@@ -80,7 +78,7 @@ export function featuredCommand({ opts, start }: CommandArgs): void {
     "for information on refreshing.",
   ];
   console.log(
-    colors.bgGreenBright(
+    colors.bgGreen(
       colors.whiteBright("Add the following to your reminder system"),
     ),
   );

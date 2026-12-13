@@ -75,6 +75,7 @@ export function diffCount(newIds: string[], savedIds: string[]): number {
   }, 0);
 }
 
+/** @deprecated */
 export function highlightDefiniteArticle(message: string): {
   marker: number;
   p: string[];
