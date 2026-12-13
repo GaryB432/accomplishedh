@@ -59,7 +59,7 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
   const bar = new ProgressBar({ max: botdPeople.length });
   let postCount = 0;
 
-  const omdf = new DataFetcher(globalThis.fetch);
+  const data_access = new DataFetcher(globalThis.fetch);
 
   for (const botdp of botdPeople) {
     while (true) {
@@ -67,9 +67,7 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
       console.log(bar.show(postCount + 1) + "\n");
 
       let enriched = { ...botdp } as EnrichedPerson;
-      enriched = await enrichPersonData(enriched, omdf);
-
-      // botdp.knownFor = "a ".concat(new Date().valueOf().toString());
+      enriched = await enrichPersonData(enriched, data_access);
 
       const { enhancedText, raw, valid } = checkForTweet(enriched);
       console.log(enhancedText);

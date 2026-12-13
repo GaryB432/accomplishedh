@@ -9,7 +9,6 @@ export const dataPath = "apps/next-web/src/lib/data";
 
 export function toEsteemedIndividual(s: DTO.UserDetails): EsteemedIndividual {
   const esteemedIndividual: EsteemedIndividual = {
-    bullshit: false,
     dob: s.dob,
     images: [],
     inventory: [],

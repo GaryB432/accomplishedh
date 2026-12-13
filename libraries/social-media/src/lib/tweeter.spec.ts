@@ -14,8 +14,7 @@ vi.mock("./style-functions", () => {
 });
 
 const martin: EsteemedIndividual = {
-  bullshit: false,
-  dob: "",
+  dob: "1851-03-16",
   images: [],
   inventory: ["Science"],
   knownFor: "One of the founders of virology",

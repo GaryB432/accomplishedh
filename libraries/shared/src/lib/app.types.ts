@@ -9,7 +9,6 @@ export type AccomplishedHuman = {
 };
 
 export type EsteemedIndividual = AccomplishedHuman & {
-  bullshit: boolean;
   inventory: FowRootCategoryV1[];
   knownFor: string;
   dob: string;
