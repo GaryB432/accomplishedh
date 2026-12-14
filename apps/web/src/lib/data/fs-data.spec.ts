@@ -1,7 +1,7 @@
 // import * as shared from "@accomplishedh/shared";
-import { type EuroHuman, Logger, padSerialForKey } from "@accomplishedh/shared";
 import { afterEach } from "node:test";
 import { beforeEach, describe, expect, test, vi } from "vitest";
+import { type EuroHuman, Logger, padSerialForKey } from "@accomplishedh/shared";
 
 import * as FsDataSUT from "./fe-data.svelte";
 
@@ -78,7 +78,12 @@ const volume_contents: Record<string, object> = {
 };
 
 function fetch_function(input: Request | string | URL): Promise<Response> {
-  const relative_path = input.toString();
+  const relative_path =
+    typeof input === "string"
+      ? input
+      : input instanceof URL
+        ? input.toString()
+        : input.url;
   const contents = volume_contents[relative_path];
 
   const good_body = JSON.stringify(contents ?? "not found");

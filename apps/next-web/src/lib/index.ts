@@ -1,7 +1,6 @@
 // place files you want to import through the `$lib` alias in this folder.
 
 import { error } from "@sveltejs/kit";
-
 import { sleep } from "@accomplishedh/shared";
 
 export async function sleepyFetch<T>(
