@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { browser } from "$app/environment";
   import { page } from "$app/state";
+  import { browser } from "$app/env";
 
   interface Props {
+    url?: string;
     text?: string;
     title?: string;
-    url?: string;
   }
 
   let {
@@ -34,8 +34,7 @@
         .catch((error) => console.log("Error sharing", error));
     }
   }
-  let messageIndex = $state(Math.floor(Math.random() * messages.length));
-  messageIndex = 0;
+  let messageIndex = $state(0);
   let nextMessageIndex = $derived((messageIndex + 1) % messages.length);
 
   let moving = $state(false);
