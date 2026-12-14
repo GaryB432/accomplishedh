@@ -11,13 +11,6 @@ If you're seeing this, you've probably already done this step. Congrats!
 npx sv create my-app
 ```
 
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-pnpm dlx sv@0.12.8 create --template minimal --types ts --add eslint vitest="usages:component,unit" playwright devtools-json sveltekit-adapter="adapter:vercel" --install pnpm next-web
-```
-
 ## Developing
 
 Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
