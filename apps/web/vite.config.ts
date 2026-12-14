@@ -1,7 +1,6 @@
 import { defineConfig } from "vitest/config";
 import adapter from "@sveltejs/adapter-vercel";
 import { sveltekit } from "@sveltejs/kit/vite";
-import devtoolsJson from "vite-plugin-devtools-json";
 
 export default defineConfig({
   plugins: [
@@ -13,7 +12,6 @@ export default defineConfig({
           filename.split(/[/\\]/).includes("node_modules") ? undefined : true,
       },
     }),
-    devtoolsJson(),
   ],
   test: {
     expect: { requireAssertions: true },
