@@ -1,12 +1,12 @@
-import svelte from "eslint-plugin-svelte";
+// import svelte from "eslint-plugin-svelte";
 import ts from "typescript-eslint";
 
 import baseConfig from "../../eslint.config.mjs";
-import svelteConfig from "./svelte.config.js";
+// import svelteConfig from "./svelte.config.js";
 
 export default [
   ...baseConfig,
-  ...svelte.configs.recommended,
+  // ...svelte.configs.recommended,
   {
     files: ["**/*.svelte", "**/*.svelte.ts", "**/*.svelte.js"],
     languageOptions: {
@@ -14,7 +14,7 @@ export default [
         extraFileExtensions: [".svelte"],
         parser: ts.parser,
         projectService: true,
-        svelteConfig,
+        // svelteConfig,
       },
     },
     rules: {
@@ -33,8 +33,7 @@ export default [
       "**/.vercel",
       "**/.svelte-kit",
       "**/node_modules",
-      "*.config.js",
-      "**/src",
+      "*.config.js"
     ],
   },
 ];

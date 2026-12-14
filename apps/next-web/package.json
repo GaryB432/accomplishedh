@@ -14,6 +14,10 @@
     "test:unit": "vitest",
     "test": "vitest --run"
   },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
+  },
   "dependencies": {
     "@accomplishedh/shared": "workspace:^",
     "@accomplishedh/social-media": "workspace:^",
@@ -24,7 +28,7 @@
     "xml": "catalog:"
   },
   "devDependencies": {
-    "@playwright/test": "^1.60.0",
+    "@playwright/test": "catalog:",
     "@sveltejs/adapter-vercel": "catalog:",
     "@sveltejs/kit": "catalog:",
     "@sveltejs/vite-plugin-svelte": "catalog:",
