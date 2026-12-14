@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { SubmitFunction } from "@sveltejs/kit";
+  import type { SubmitFunction } from "$app/forms";
 
-  import { enhance } from "$app/forms";
   import { page } from "$app/state";
+  import { enhance } from "$app/forms";
 
   let { theme = "light" }: { theme: "dark" | "light" } = $props();
 

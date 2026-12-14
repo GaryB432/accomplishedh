@@ -1,7 +1,6 @@
-import { error } from "@sveltejs/kit";
-
 import type { PropertyEntity } from "@accomplishedh/wikibase";
 
+import { error } from "@sveltejs/kit";
 import { DataFetcher } from "@accomplishedh/wikibase/data/Fetcher";
 
 import type { PageLoad, PageLoadEvent } from "./$types";

@@ -1,8 +1,9 @@
 import type { FeaturedHuman } from "@accomplishedh/shared";
 
-import { dev } from "$app/environment";
-import { FeDataSvc } from "$lib/data/fe-data.svelte";
+import { dev } from "$app/env";
 import { redirect } from "@sveltejs/kit";
+
+import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
 
 import type { Actions, PageServerLoad } from "./$types";
 
@@ -26,7 +27,7 @@ export const load: PageServerLoad = async (ctx) => {
 };
 
 export const actions: Actions = {
-  setTheme: async ({ cookies, url }) => {
+  setTheme: ({ cookies, url }) => {
     const theme = url.searchParams.get("theme");
     const redirectTo = url.searchParams.get("redirectTo");
 

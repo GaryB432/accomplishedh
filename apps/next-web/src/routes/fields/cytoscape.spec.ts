@@ -1,9 +1,9 @@
-import { describe, expect, test } from "vitest";
-
 import type {
   FieldsOfWorkSummaryV1,
   PersonQid,
 } from "@accomplishedh/shared/lib/dto.types";
+
+import { describe, expect, test } from "vitest";
 
 import { createElements, toEdge } from "./cytoscape";
 

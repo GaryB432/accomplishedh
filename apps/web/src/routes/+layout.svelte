@@ -1,16 +1,17 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
 
-  import { version } from "$app/environment";
+  import { version } from "$app/env";
   import { resolve } from "$app/paths";
-  import Header from "$lib/components/Header.svelte";
+
+  import Header from "#lib/components/Header.svelte";
 
   import "../app.css";
   import type { LayoutData } from "./$types";
 
   interface Props {
-    children?: Snippet;
     data: LayoutData;
+    children?: Snippet;
   }
 
   let { children, data }: Props = $props();

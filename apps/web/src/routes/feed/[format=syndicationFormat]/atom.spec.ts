@@ -2,8 +2,8 @@ import type { EuroHuman, FeaturedHuman } from "@accomplishedh/shared";
 
 import { describe, expect, test } from "vitest";
 
-import { homeOf } from "../utils";
 import { feed } from "./atom";
+import { homeOf } from "../utils";
 
 // vi.mock('xml', () => {
 //   return {

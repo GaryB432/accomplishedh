@@ -3,7 +3,7 @@ import type {
   PersonQid,
 } from "@accomplishedh/shared/lib/dto.types";
 
-import fieldsOfWork from "$lib/data/wikibase/fields-of-work.json";
+import fieldsOfWork from "#lib/data/wikibase/fields-of-work.json";
 
 import type { PageLoad } from "./$types";
 

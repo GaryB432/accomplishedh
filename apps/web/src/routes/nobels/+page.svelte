@@ -1,8 +1,9 @@
 <script lang="ts">
-  import type { Laureate } from "$lib/types/nobel.types";
   import type { EuroHuman } from "@accomplishedh/shared";
 
   import { resolve } from "$app/paths";
+
+  import type { Laureate } from "#lib/types/nobel.types.js";
 
   import data from "./laureates.json";
 

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import DataSources from "$lib/components/DataSources.svelte";
-  import ExtensionPromo from "$lib/components/ExtensionPromo.svelte";
-  import FeaturedSplash from "$lib/components/FeaturedSplash.svelte";
-  import FollowUs from "$lib/components/FollowUs.svelte";
+  import FollowUs from "#lib/components/FollowUs.svelte";
+  import DataSources from "#lib/components/DataSources.svelte";
+  import ExtensionPromo from "#lib/components/ExtensionPromo.svelte";
+  import FeaturedSplash from "#lib/components/FeaturedSplash.svelte";
 
   import type { PageData } from "./$types";
 

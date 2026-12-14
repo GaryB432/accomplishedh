@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { onMount } from "svelte";
-  import { resolve } from "$app/paths";
-  import Headshot from "$lib/components/Headshot.svelte";
-
   import type { ItemEntity } from "@accomplishedh/wikibase";
   import type { AccomplishedHuman } from "@accomplishedh/shared";
 
-  import { fromDictionary } from "$lib/wikibase/utils";
+  import { onMount } from "svelte";
+  import { resolve } from "$app/paths";
+
+  import Headshot from "#lib/components/Headshot.svelte";
+  import { fromDictionary } from "#lib/wikibase/utils.js";
 
   type WikiHumanLike = AccomplishedHuman & { wb: ItemEntity };
 

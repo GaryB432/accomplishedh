@@ -1,9 +1,10 @@
 import type { AccomplishedHuman } from "@accomplishedh/shared";
 import type { Entities, ItemId } from "@accomplishedh/wikibase";
 
-import { toAccomplishedH } from "$lib/wikibase/utils";
-import featuredJsonData from "$lib/data/featured.json";
 import { DataFetcher } from "@accomplishedh/wikibase/data/Fetcher";
+
+import featuredJsonData from "#lib/data/featured.json";
+import { toAccomplishedH } from "#lib/wikibase/utils.js";
 
 import type { LayoutServerLoad } from "./$types";
 

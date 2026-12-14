@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Prize } from "$lib/types/nobel.types";
+  import type { Prize } from "#lib/types/nobel.types.js";
 
   interface Props {
     prize: Prize;

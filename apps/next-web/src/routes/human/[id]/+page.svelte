@@ -1,7 +1,6 @@
 <script lang="ts">
-  import Headshot from "$lib/components/Headshot.svelte";
-
-  import { fromDictionary } from "$lib/wikibase/utils.js";
+  import Headshot from "#lib/components/Headshot.svelte";
+  import { fromDictionary } from "#lib/wikibase/utils.js";
 
   import type { PageProps } from "./$types";
 

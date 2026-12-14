@@ -1,9 +1,10 @@
 <script lang="ts">
-  import { browser } from "$app/environment";
+  import { browser } from "$app/env";
   import { resolve } from "$app/paths";
-  import PreviewPanel from "$lib/components/PreviewPanel.svelte";
-  import ThemeSwitch from "$lib/components/ThemeSwitch.svelte";
-  import TryNextWeb from "$lib/components/TryNextWeb.svelte";
+
+  import TryNextWeb from "#lib/components/TryNextWeb.svelte";
+  import ThemeSwitch from "#lib/components/ThemeSwitch.svelte";
+  import PreviewPanel from "#lib/components/PreviewPanel.svelte";
 
   interface Props {
     admin: boolean;

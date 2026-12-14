@@ -1,3 +1,6 @@
+import { join } from "node:path";
+import { SvelteSet } from "svelte/reactivity";
+import { type ItemEntity } from "@accomplishedh/wikibase";
 import {
   type FeaturedHuman,
   Logger,
@@ -5,10 +8,7 @@ import {
   padSerialForKey,
   shardKeyFor,
 } from "@accomplishedh/shared";
-import { join } from "node:path";
-import { SvelteSet } from "svelte/reactivity";
 
-import { type ItemEntity } from "@accomplishedh/wikibase";
 import { type FormDataHuman, getShardPathFor } from "./utils";
 
 const banner = [
@@ -52,12 +52,12 @@ export class FeDataSvc {
     return instance;
   }
 
-  public async clearCaches(): Promise<boolean> {
+  public clearCaches(): Promise<boolean> {
     // this.digestedHumans = {};
     // this.top.guidsBySerial = {};
     // this.top.wbidsByGuid = {};
     // TODO implement.  needs top refresh.
-    return false;
+    return Promise.resolve(false);
   }
 
   public async getFeaturedHumans(
@@ -71,7 +71,11 @@ export class FeDataSvc {
 
     const requestedIsos = new SvelteSet<string>();
     if (Array.isArray(iso)) {
-      iso.map((f) => f.slice(0, 10)).forEach(requestedIsos.add, requestedIsos);
+      iso
+        .map((f) => f.slice(0, 10))
+        .forEach((d) => {
+          requestedIsos.add(d);
+        });
     }
 
     const take: (fh: FeaturedHuman) => boolean = (fh: FeaturedHuman) =>
@@ -98,8 +102,8 @@ export class FeDataSvc {
     return this.digestFromGuid(id);
   }
 
-  public async putHuman(_h: FormDataHuman): Promise<undefined | WikiHuman> {
-    throw new Error("not implemented");
+  public putHuman(_h: FormDataHuman): Promise<undefined | WikiHuman> {
+    return Promise.reject(new Error("not implemented"));
   }
 
   private async digestFromGuid(humanId: string): Promise<WikiHuman> {
@@ -112,8 +116,7 @@ export class FeDataSvc {
 
       if (!this.shardPathsDone.has(shard_fn)) {
         const shardResponse = await this.ffetch(shard_fn);
-        const parsedWikiData = await shardResponse.json();
-        const plain_old_hs = parsedWikiData as WikiHuman[];
+        const plain_old_hs = (await shardResponse.json()) as WikiHuman[];
 
         for (const poh of plain_old_hs) {
           const entity: ItemEntity = {

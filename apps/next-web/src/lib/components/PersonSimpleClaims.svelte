@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { browser } from "$app/environment";
-
+  import { browser } from "$app/env";
   import { summarize } from "@accomplishedh/wikibase/logic/summarizer";
   import {
     DataFetcher,

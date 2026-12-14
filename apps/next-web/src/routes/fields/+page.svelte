@@ -1,12 +1,12 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import Headshot from "$lib/components/Headshot.svelte";
-  import cytoscape, { type NodeSingular } from "cytoscape";
-  import ToggleButton from "$lib/components/ToggleButton.svelte";
-  import SimpleClaimsPanel from "$lib/components/PersonSimpleClaims.svelte";
-
   import { firstAndOnly } from "@accomplishedh/shared";
+  import cytoscape, { type NodeSingular } from "cytoscape";
   import { DataFetcher, type ItemEntity } from "@accomplishedh/wikibase";
+
+  import Headshot from "#lib/components/Headshot.svelte";
+  import ToggleButton from "#lib/components/ToggleButton.svelte";
+  import SimpleClaimsPanel from "#lib/components/PersonSimpleClaims.svelte";
 
   import type { PageProps } from "./$types";
 

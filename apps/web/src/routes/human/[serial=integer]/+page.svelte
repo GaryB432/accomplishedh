@@ -1,32 +1,32 @@
 <script lang="ts">
-  import { browser } from "$app/environment";
-  import { applyAction, enhance } from "$app/forms";
-  import { invalidateAll } from "$app/navigation";
-  import { resolve } from "$app/paths";
   import { page } from "$app/state";
-
-  import Era from "$lib/components/Era.svelte";
-  import ExtensionPromo from "$lib/components/ExtensionPromo.svelte";
-  import FollowUs from "$lib/components/FollowUs.svelte";
-  import Inventory from "$lib/components/Inventory.svelte";
-  import NobelPrize from "$lib/components/NobelPrize.svelte";
-  import PortraitComponent from "$lib/components/Portrait.svelte";
-  import PostLengthChecker from "$lib/components/PostLengthChecker.svelte";
-  import PropsBox from "$lib/components/PropsBox.svelte";
-  import Share from "$lib/components/Share.svelte";
-  import { flags } from "$lib/states/flags.svelte";
-
+  import { browser } from "$app/env";
+  import { resolve } from "$app/paths";
+  import { refreshAll } from "$app/navigation";
+  import { applyAction, enhance } from "$app/forms";
   import { onlyDefined, type Property } from "@accomplishedh/shared";
   import {
     type SummarizedEntity,
     type ItemEntity,
   } from "@accomplishedh/wikibase";
 
-  import { imageSearchUrl, ogImage, socialMediaDescription } from "../helpers";
-  import HumanPreviewLink from "../HumanPreviewLink.svelte";
-  import ReasonatorLink from "../ReasonatorLink.svelte";
-  import WikibasePanel from "../WikibasePanel.svelte";
+  import Era from "#lib/components/Era.svelte";
+  import Share from "#lib/components/Share.svelte";
+  import { flags } from "#lib/states/flags.svelte.js";
+  import FollowUs from "#lib/components/FollowUs.svelte";
+  import PropsBox from "#lib/components/PropsBox.svelte";
+  import Inventory from "#lib/components/Inventory.svelte";
+  import NobelPrize from "#lib/components/NobelPrize.svelte";
+  import PortraitComponent from "#lib/components/Portrait.svelte";
+  import ExtensionPromo from "#lib/components/ExtensionPromo.svelte";
+  import PostLengthChecker from "#lib/components/PostLengthChecker.svelte";
+
   import type { PageData } from "./$types";
+
+  import WikibasePanel from "../WikibasePanel.svelte";
+  import ReasonatorLink from "../ReasonatorLink.svelte";
+  import HumanPreviewLink from "../HumanPreviewLink.svelte";
+  import { imageSearchUrl, ogImage, socialMediaDescription } from "../helpers";
 
   interface Props {
     data: PageData;
@@ -39,8 +39,8 @@
   let summarized = $derived<SummarizedEntity>(
     data.summarized ?? {
       id: "",
-      type: "item",
       summary: { claims: {}, fun: true },
+      type: "item",
     },
   );
 
@@ -119,7 +119,7 @@
 </script>
 
 <svelte:window
-  onkeydown={(event) => {
+  onkeydown={(event: KeyboardEvent) => {
     if (event.ctrlKey && event.code === "KeyA" && showAdminPanel && kfbox) {
       event.preventDefault();
       kfbox.scrollTo();
@@ -261,7 +261,7 @@
       // prevent default callback from resetting the form
       return async ({ result }) => {
         if (result.type === "success") {
-          await invalidateAll();
+          await refreshAll();
         }
         await applyAction(result);
       };

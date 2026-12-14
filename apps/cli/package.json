@@ -8,7 +8,12 @@
     "ha": "./dist/main.js"
   },
   "exports": {
-    ".": "./dist/index.js"
+    ".": "./dist/index.js",
+    "./*": [
+      "./dist/*.js",
+      "./dist/*/index.js"
+    ],
+    "./*.js": "./dist/*.js"
   },
   "scripts": {
     "build": "tsup",
