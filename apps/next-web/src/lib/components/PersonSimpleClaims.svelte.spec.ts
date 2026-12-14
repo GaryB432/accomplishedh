@@ -1,8 +1,8 @@
+import type { Claims } from "@accomplishedh/wikibase";
+
 import { page } from "vitest/browser";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-svelte";
-
-import type { Claims } from "@accomplishedh/wikibase";
 
 import SimpleClaims from "./PersonSimpleClaims.svelte";
 
@@ -63,10 +63,12 @@ describe("PersonSimpleClaims.svelte", () => {
   };
 
   it("renders claims list", async () => {
-    render(SimpleClaims, { claims, labs });
+    void render(SimpleClaims, { claims, labs });
 
     await expect
       .element(page.getByTestId("claims-list"))
-      .toHaveTextContent("P373 Q000009P1801 Q000009.jpg, Q000009-1425.jpgXXXX");
+      .toMatchTextContent(
+        "P373 Q000009P1801 Q000009.jpg, Q000009-1425.jpgXXXX",
+      );
   });
 });
