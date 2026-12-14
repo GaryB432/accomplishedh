@@ -1,27 +1,23 @@
 import { defineConfig } from "vitest/config";
+import adapter from "@sveltejs/adapter-vercel";
 import { sveltekit } from "@sveltejs/kit/vite";
 import devtoolsJson from "vite-plugin-devtools-json";
 
 export default defineConfig({
-  plugins: [sveltekit(), devtoolsJson()],
+  plugins: [
+    sveltekit({
+      adapter: adapter(),
+      compilerOptions: {
+        // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
+        runes: ({ filename }) =>
+          filename.split(/[/\\]/).includes("node_modules") ? undefined : true,
+      },
+    }),
+    devtoolsJson(),
+  ],
   test: {
     expect: { requireAssertions: true },
     projects: [
-      // {
-      //   extends: "./vite.config.ts",
-      //   test: {
-      //     name: "client",
-      //     environment: "browser",
-      //     browser: {
-      //       enabled: true,
-      //       provider: "playwright",
-      //       instances: [{ browser: "chromium", headless: true }],
-      //     },
-      //     include: ["src/**/*.svelte.{test,spec}.{js,ts}"],
-      //     exclude: ["src/lib/server/**"],
-      //     setupFiles: ["./vitest-setup-client.ts"],
-      //   },
-      // },
       {
         extends: true,
         test: {
