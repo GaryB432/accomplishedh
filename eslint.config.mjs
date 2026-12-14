@@ -1,16 +1,11 @@
-import { includeIgnoreFile } from "@eslint/compat";
 import js from "@eslint/js";
-import perfectionist from "eslint-plugin-perfectionist";
-import svelte from "eslint-plugin-svelte";
-import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
-import path from "node:path";
 import ts from "typescript-eslint";
-
-const gitignorePath = path.resolve(import.meta.dirname, ".gitignore");
+import svelte from "eslint-plugin-svelte";
+import perfectionist from "eslint-plugin-perfectionist";
+import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig(
-  includeIgnoreFile(gitignorePath),
   globalIgnores(["**/dist/", "**/.svelte-kit/"]),
 
   js.configs.recommended,
@@ -32,13 +27,13 @@ export default defineConfig(
     },
     rules: {
       // TypeScript handles undefined checks natively; no-undef causes false positives on TS/Svelte globals
-      "no-undef": "off",
-      "no-unused-vars": "off",
       "@typescript-eslint/no-floating-promises": "warn",
       "@typescript-eslint/no-misused-promises": "warn",
       "@typescript-eslint/no-unused-vars": "off",
       "@typescript-eslint/prefer-promise-reject-errors": "warn",
       "@typescript-eslint/unbound-method": "warn",
+      "no-undef": "off",
+      "no-unused-vars": "off",
     },
   },
 
