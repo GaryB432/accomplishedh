@@ -24,6 +24,8 @@ peerDependencyRules:
   allowedVersions:
     vite: "*"
 
+stream: true
+
 trustPolicy: no-downgrade
 
 trustPolicyExclude:
