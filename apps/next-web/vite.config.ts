@@ -1,8 +1,8 @@
 import { defineConfig } from "vitest/config";
 import adapter from "@sveltejs/adapter-vercel";
 import { sveltekit } from "@sveltejs/kit/vite";
-import { svelteDevtools } from "@sveltejs/vite-devtools-svelte";
 import { playwright } from "@vitest/browser-playwright";
+import { svelteDevtools } from "@sveltejs/vite-devtools-svelte";
 
 export default defineConfig({
   devtools: { apply: "serve" },
