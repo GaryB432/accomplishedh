@@ -1,8 +1,10 @@
-import { FeDataSvc } from "$lib/data/fe-data.svelte";
-import { isValidISO8601, type WikiHuman } from "@accomplishedh/shared";
-import { DataFetcher } from "@accomplishedh/wikibase";
-import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 import { error } from "@sveltejs/kit";
+import { DataFetcher } from "@accomplishedh/wikibase";
+import { isValidISO8601, type WikiHuman } from "@accomplishedh/shared";
+import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
+
+import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
+
 import type { RequestHandler } from "./$types";
 
 export const GET: RequestHandler = async (ctx) => {

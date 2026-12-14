@@ -1,8 +1,9 @@
 import type { FeaturedHuman } from "@accomplishedh/shared";
 
-import { FeDataSvc } from "$lib/data/fe-data.svelte";
-import { isGary } from "$lib/utils";
 import { type Actions, error, redirect } from "@sveltejs/kit";
+
+import { isGary } from "#lib/utils.js";
+import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
 
 import type { PageServerLoad } from "./$types";
 

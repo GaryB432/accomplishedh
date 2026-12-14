@@ -1,19 +1,21 @@
+import * as path from "node:path";
+import { type XmlObject } from "xml";
 import {
   encodeHTML,
   type FeaturedHuman,
   isValidISO8601,
   midday,
 } from "@accomplishedh/shared";
-import * as path from "node:path";
-import { type XmlObject } from "xml";
 
-export async function feed(
+export function feed(
   hs: Readonly<FeaturedHuman>[],
   baseHref: string,
   todayIso: string,
 ): Promise<XmlObject> {
   if (!isValidISO8601(todayIso)) {
-    throw new Error(`"${todayIso}" is not a date we can use atm`);
+    return Promise.reject(
+      new Error(`"${todayIso}" is not a date we can use atm`),
+    );
   }
 
   const today = midday(todayIso);
@@ -112,7 +114,7 @@ export async function feed(
     },
     ...featuredEntries,
   ];
-  return { feed };
+  return Promise.resolve({ feed });
 }
 
 function encodedHTML(s: string): [XmlObject, string] {

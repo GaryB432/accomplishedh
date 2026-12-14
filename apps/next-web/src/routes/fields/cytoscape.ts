@@ -1,5 +1,4 @@
 import type { EdgeDefinition, NodeDefinition, StylesheetJson } from "cytoscape";
-
 import type {
   FieldsOfWorkSummaryV1,
   PersonQid,

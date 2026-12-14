@@ -1,7 +1,8 @@
-import { FeDataSvc } from "$lib/data/fe-data.svelte";
-import { isValidISO8601 } from "@accomplishedh/shared";
-import { error } from "@sveltejs/kit";
 import xmllib from "xml";
+import { error } from "@sveltejs/kit";
+import { isValidISO8601 } from "@accomplishedh/shared";
+
+import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
 
 import type { RequestHandler } from "./$types";
 

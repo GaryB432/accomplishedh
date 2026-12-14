@@ -1,8 +1,7 @@
 <script lang="ts">
-  import { onMount } from "svelte";
-
   import type { ItemEntity, Snak } from "@accomplishedh/wikibase";
 
+  import { onMount } from "svelte";
   import { onlyDefined } from "@accomplishedh/shared";
   import { DataFetcher } from "@accomplishedh/wikibase/data/Fetcher";
   import {

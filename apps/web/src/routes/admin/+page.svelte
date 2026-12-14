@@ -1,16 +1,17 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import { resolve } from "$app/paths";
-  import Era from "$lib/components/Era.svelte";
-  import IndefCheck from "$lib/components/IndefCheck.svelte";
-  import Inventory from "$lib/components/Inventory.svelte";
-  import LowFeaturedsWarning from "$lib/components/LowFeaturedsWarning.svelte";
-  import PostLengthChecker from "$lib/components/PostLengthChecker.svelte";
   import {
     daysFromNow,
     type EuroHuman,
     type FeaturedHuman,
   } from "@accomplishedh/shared";
-  import { onMount } from "svelte";
+
+  import Era from "#lib/components/Era.svelte";
+  import Inventory from "#lib/components/Inventory.svelte";
+  import IndefCheck from "#lib/components/IndefCheck.svelte";
+  import PostLengthChecker from "#lib/components/PostLengthChecker.svelte";
+  import LowFeaturedsWarning from "#lib/components/LowFeaturedsWarning.svelte";
 
   import type { PageData } from "./$types";
 
@@ -72,7 +73,7 @@
     return days === 1 ? `1 day` : `${days} days`;
   }
 
-  onMount(async () => {
+  onMount(() => {
     const fwh = featured.filter(
       (e) => e.human.death && e.human.death !== "" && e.human.yob != "",
     );

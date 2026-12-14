@@ -1,7 +1,9 @@
-import { firstAndOnly } from "@accomplishedh/shared";
 import type { SummarizedEntity } from "@accomplishedh/wikibase";
-import { DataFetcher } from "@accomplishedh/wikibase";
+
 import { summarize } from "@accomplishedh/wikibase";
+import { firstAndOnly } from "@accomplishedh/shared";
+import { DataFetcher } from "@accomplishedh/wikibase";
+
 import type { PageLoad } from "./$types";
 
 export const load = (async ({ data, fetch }) => {
@@ -11,7 +13,7 @@ export const load = (async ({ data, fetch }) => {
 
   if (data.human.entity?.id) {
     const entities = await df.fetchEntities(
-      [data.human.entity!.id],
+      [data.human.entity.id],
       ["labels", "aliases", "claims", "sitelinks/urls"],
     );
     const entity = firstAndOnly(entities);
@@ -38,5 +40,5 @@ export const load = (async ({ data, fetch }) => {
       }
     }
   }
-  return { ...data, summarized, labels };
+  return { ...data, labels, summarized };
 }) satisfies PageLoad;
