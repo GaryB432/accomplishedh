@@ -49,14 +49,14 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
+          key: v2-${{ runner.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
 
       - name: Install Playwright browsers and OS dependencies
         run: |
           if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
-            pnpm --filter=@accomplishedh/next-web exec playwright install --with-deps webkit
+            pnpm --filter=@accomplishedh/next-web exec playwright install --with-deps
           else
-            pnpm --filter=@accomplishedh/next-web exec playwright install-deps webkit
+            pnpm --filter=@accomplishedh/next-web exec playwright install-deps
           fi
 
       - name: Check
