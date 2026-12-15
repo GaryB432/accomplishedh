@@ -3,9 +3,14 @@
   import Footer from "#lib/components/Footer.svelte";
   import Header from "#lib/components/Header.svelte";
 
+  import type { LayoutProps } from "./$types";
+
   import "../styles/main.css";
 
-  let { children } = $props();
+  let { children, data }: LayoutProps = $props();
+
+  let { admin, theme: gr, vercelEnv } = $derived(data);
+  let theme: "dark" | "light" = $derived(gr === "dark" ? "dark" : "light");
 </script>
 
 <svelte:head>
@@ -14,11 +19,10 @@
 
 <div class="app-shell">
   <div class="top-nav">
-    <Header />
+    <Header {admin} {theme} {vercelEnv} />
   </div>
 
   <main>
-    <!-- eslint-disable-next-line @typescript-eslint/no-unsafe-call -->
     {@render children()}
   </main>
 
