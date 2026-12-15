@@ -1,6 +1,8 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
 
+  import PreviewPanel from "./PreviewPanel.svelte";
+
   interface Props {
     admin: boolean;
     theme?: "dark" | "light";
@@ -96,16 +98,19 @@
         </div>
       </a>
     </div>
-    <div class="preview-panel">preview</div>
+    <PreviewPanel {vercelEnv}></PreviewPanel>
   </div>
   <div class="right">
-    <div class="try-beta">
-      try beta {vercelEnv.GIT_COMMIT_SHA.slice(0, 8)}
-      {vercelEnv.GIT_COMMIT_MESSAGE.slice(0, 4)}
-      {vercelEnv.GIT_COMMIT_REF.slice(0, 8)}
-    </div>
-    <div class="theme-switch">{theme}</div>
-    <nav aria-label="Primary">
+    <nav>
+      {#if admin}
+        <a href={resolve("/admin")} aria-label="admin">
+          <svg fill="currentColor" width="20" height="35" viewBox="0 0 19 32">
+            <path
+              d="M19,9.5C19,4.253,14.747,0,9.5,0S0,4.253,0,9.5c0,3.195,1.582,6.015,4,7.736V18c0,0.553,0.448,1,1,1h1v11l3.999,2 l3.022-2.975l-1.006-0.527c-0.193-0.102-0.313-0.303-0.31-0.521c0.003-0.218,0.13-0.414,0.326-0.51L13,27v-1l-0.968-0.483 c-0.195-0.099-0.319-0.298-0.319-0.517s0.124-0.418,0.319-0.517L13,24l-1.434-1.434c-0.131-0.132-0.191-0.317-0.162-0.501 s0.146-0.342,0.312-0.425L13,21v-2h1c0.552,0,1-0.447,1-1v-0.764C17.418,15.515,19,12.695,19,9.5z M9.5,3C10.88,3,12,4.12,12,5.5 S10.88,8,9.5,8S7,6.88,7,5.5S8.12,3,9.5,3z"
+            />
+          </svg>
+        </a>
+      {/if}
       <a href={resolve("/about")}>&#x2630;</a>
     </nav>
   </div>
@@ -127,13 +132,16 @@
     > div {
       display: flex;
       font-size: 8px;
-      gap: 0.8em;
       align-items: center;
     }
   }
 
   nav {
+    gap: 2em;
+    display: flex;
+    align-items: center;
     a {
+      display: flex;
       font-size: 2rem;
       color: inherit;
       text-decoration: none;

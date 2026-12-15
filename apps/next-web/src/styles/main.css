@@ -1,4 +1,22 @@
+/* 
+
 :root {
+  --primary-color: rgb(31, 186, 186);
+  --secondary-color: hsla(11, 50%, 87%, 1);
+  --tertiary-color: #edf0f8;
+  --text-color: black;
+  --background-color: #fff;
+  --ruby-red: hsla(355, 74%, 33%, 1);
+  --kf-bg-color: #cdf7f7;
+  --greenish: rgb(92, 184, 92);
+  --shadow-20: 0 2px 2px 0 var(--light-black), 0 12px 22px 0 var(--light-black);
+  --light-black: rgba(0, 0, 0, 0.2);
+  }
+  
+  */
+
+:root {
+  font-family: "Montserrat", sans-serif;
   --primary: rgb(31, 186, 186);
   --accent: #c84630;
   --secondary: hsla(11, 50%, 87%, 1);
@@ -12,10 +30,14 @@
   --header-h: 68px;
   --footer-h: 64px;
   --space: clamp(1rem, 5vw, 2rem);
+  --shadow-15: 2px 8px 20px 0 rgba(0, 0, 0, 0.15);
 
   --color-brand: #ff3e00;
   --color-bg-header: whitesmoke;
   --font-size-base: 1rem;
+
+  --warn-yellow: #ffffcc;
+  --alert-red: #e91e63;
 }
 
 html,
@@ -37,7 +59,6 @@ html {
 }
 
 body {
-  font-family: "Montserrat", sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
