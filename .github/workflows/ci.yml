@@ -2,7 +2,12 @@ name: CI
 
 on:
   push:
+    branches: [master]
   pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   VERCEL_GIT_COMMIT_REF: TBD
@@ -19,7 +24,6 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/action-setup@v6
         with:
-          # Disabled automatic install so we can handle Dependabot logic
           run_install: false
 
       - name: Set up Node.js
@@ -28,18 +32,31 @@ jobs:
           node-version: 24
           cache: "pnpm"
 
-      # Fix Dependabot lockfiles before running pnpm install
       - name: Fix Dependabot Metadata Mismatch
         if: startsWith(github.head_ref, 'dependabot/')
         run: pnpm clean --lockfile
 
-      # Run a standard frozen install for normal PRs, but allow updates for Dependabot
       - name: Install Dependencies
         run: |
           if [ "${{ startsWith(github.head_ref, 'dependabot/') }}" = "true" ]; then
             pnpm install --no-frozen-lockfile
           else
             pnpm install --frozen-lockfile
+          fi
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: v2-${{ runner.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - name: Install Playwright browsers and OS dependencies
+        run: |
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            pnpm --filter=@accomplishedh/next-web exec playwright install --with-deps
+          else
+            pnpm --filter=@accomplishedh/next-web exec playwright install-deps
           fi
 
       - name: Check
@@ -55,4 +72,4 @@ jobs:
         run: pnpm --recursive run build
 
       - name: Test
-        run: pnpm --filter=@accomplishedh/next-web exec playwright install && pnpm --recursive run test
+        run: pnpm --recursive run test

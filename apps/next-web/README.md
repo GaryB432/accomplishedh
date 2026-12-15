@@ -1,42 +1,13 @@
-# sv
+# next-web
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+This library provides the website for the project
 
-## Creating a project
+See `src` for all details.
 
-If you're seeing this, you've probably already done this step. Congrats!
+# sveltejs/vite-devtools-svelte
 
-```sh
-# create a new project
-npx sv create my-app
-```
+Svelte 5 DevTools for Vite: component and reactivity inspection with MCP access, standalone or in the Vite DevTools dock.
 
-To recreate this project with the same configuration:
+[vite-devtools-svelte](https://github.com/sveltejs/vite-devtools-svelte/tree/main)
 
-```sh
-# recreate this project
-pnpm dlx sv@0.12.8 create --template minimal --types ts --add eslint vitest="usages:component,unit" playwright devtools-json sveltekit-adapter="adapter:vercel" --install pnpm next-web
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+`http://localhost:5173/.svelte-devtools/#/overview`

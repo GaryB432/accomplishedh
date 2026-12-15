@@ -1,11 +1,13 @@
 import { defineConfig } from "vitest/config";
 import adapter from "@sveltejs/adapter-vercel";
 import { sveltekit } from "@sveltejs/kit/vite";
-import devtoolsJson from "vite-plugin-devtools-json";
 import { playwright } from "@vitest/browser-playwright";
+import { svelteDevtools } from "@sveltejs/vite-devtools-svelte";
 
 export default defineConfig({
+  devtools: { apply: "serve" },
   plugins: [
+    svelteDevtools(),
     sveltekit({
       adapter: adapter(),
       compilerOptions: {
@@ -14,7 +16,6 @@ export default defineConfig({
           filename.split(/[/\\]/).includes("node_modules") ? undefined : true,
       },
     }),
-    devtoolsJson(),
   ],
   test: {
     expect: { requireAssertions: true },
