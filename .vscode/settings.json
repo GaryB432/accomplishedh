@@ -1,7 +1,9 @@
 {
   "search.exclude": {
+    "**/next-web/.svelte-kit": true,
+    "**/next-web/.vercel": true,
     "**/web/.svelte-kit": true,
-    "**/web/build": true,
+    "**/web/.vercel": true,
     "**/coverage": true,
     "**/dist": true,
     "**/node_modules": true,
