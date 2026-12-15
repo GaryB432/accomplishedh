@@ -28,12 +28,12 @@ stream: true
 
 trustPolicy: no-downgrade
 
-trustPolicyExclude:
-  - chokidar@4.0.3 # https://github.com/paulmillr/chokidar/issues/1440
-
 skills:
   dirs:
     - .claude/skills
+
+trustPolicyExclude:
+  - chokidar@4.0.3 # https://github.com/paulmillr/chokidar/issues/1440
 
 permissions:
   '@sveltejs/vite-devtools-svelte':

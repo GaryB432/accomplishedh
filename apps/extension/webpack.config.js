@@ -1,7 +1,6 @@
 const path = require("path");
 const webpack = require("webpack");
 const CopyPlugin = require("copy-webpack-plugin");
-const ForkTsCheckerPlugin = require("fork-ts-checker-webpack-plugin");
 const HtmlPlugin = require("html-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const { merge } = require("webpack-merge");
@@ -20,12 +19,6 @@ const copyPlugin = new CopyPlugin({
     },
   ],
   options: {},
-});
-const forkCheckerPlugin = new ForkTsCheckerPlugin({
-  typescript: {
-    configFile: "tsconfig.json",
-    memoryLimit: 2048,
-  },
 });
 const htmlPlugin = new HtmlPlugin({
   template: "./src/popup.html",
@@ -71,7 +64,7 @@ const base = {
       },
     ],
   },
-  plugins: [forkCheckerPlugin, htmlPlugin],
+  plugins: [htmlPlugin],
   resolve: {
     extensions: [".ts", ".tsx", ".mjs", ".js"],
     alias: {
