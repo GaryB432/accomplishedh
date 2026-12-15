@@ -1,4 +1,3 @@
-.claude/skills/pnpm-*
 *.tsbuildinfo
 **/dist/
 **/coverage/
