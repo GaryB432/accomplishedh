@@ -1,5 +1,5 @@
 <script lang="ts">
-  // import VenvStamp from "#lib/components/VenvStamp.svelte";
+  import VenvStamp from "./VenvStamp.svelte";
   // import DataSources from "#lib/components/DataSources.svelte";
   // import JsonDataLogo from "#lib/components/JsonDataLogo.svelte";
   // import ExtensionPromo from "#lib/components/ExtensionPromo.svelte";
@@ -91,10 +91,7 @@
 </div>
 
 <section class="footer">
-  <!-- 
-
   <VenvStamp {...data.vercelEnv}></VenvStamp>
- -->
 </section>
 
 <style>
