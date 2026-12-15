@@ -69,7 +69,7 @@
       <img class="profile" src="/SVG/profile.svg" alt="profile" />
     </div>
 
-    <div class="bye">there was stuff here</div>
+    <div class="bye">there was stuff here.</div>
 
     <!--  
  
