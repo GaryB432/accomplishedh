@@ -17,7 +17,7 @@
       target="_blank"
       aria-label="Wikidata.org logo"
     >
-      <img src="/SVG/Wikidata_Stamp_Rec_Light.svg" alt="" />
+      <img src="/SVG/Wikidata_Stamp_Rec_Light.svg" alt="Powered by Wikidata" />
     </a>
   </div>
 </section>
@@ -58,42 +58,4 @@
       text-align: center;
     }
   }
-
-  /* 
-
-
-  .wb,
-  .osf {
-    max-width: 100px;
-  }
-
-  .wb a,
-  .osf a {
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    align-items: center;
-  }
-
-  .wb a {
-    & img {
-      border: thin solid red;
-      width: 250px;
-    }
-  }
-
-  .osf a {
-    font-variant: small-caps;
-    & .words {
-      font-size: 0.7em;
-      line-height: 1em;
-      text-align: center;
-    }
-    & img {
-      width: 50px;
-    }
-  }
-
- 
- */
 </style>
