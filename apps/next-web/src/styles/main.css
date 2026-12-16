@@ -8,7 +8,6 @@
   --background-color: #fff;
   --ruby-red: hsla(355, 74%, 33%, 1);
   --kf-bg-color: #cdf7f7;
-  --greenish: rgb(92, 184, 92);
   --shadow-20: 0 2px 2px 0 var(--light-black), 0 12px 22px 0 var(--light-black);
   --light-black: rgba(0, 0, 0, 0.2);
   }
@@ -36,6 +35,7 @@
   --color-bg-header: whitesmoke;
   --font-size-base: 1rem;
 
+  --greenish: rgb(92, 184, 92);
   --warn-yellow: #ffffcc;
   --alert-red: #e91e63;
 }
@@ -93,6 +93,8 @@ h3,
 h4,
 h5,
 h6 {
+  margin: 0;
+  padding: 0;
   overflow-wrap: break-word;
 }
 p {
@@ -135,6 +137,11 @@ input {
   border-radius: 8px;
   margin-bottom: 1rem;
   font-family: inherit;
+}
+
+ol,
+ul {
+  list-style: none;
 }
 
 @media (min-width: 720px) {

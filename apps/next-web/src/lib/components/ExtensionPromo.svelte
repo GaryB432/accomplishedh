@@ -79,10 +79,10 @@
 <style>
   :root {
     --other-green: rgb(76, 174, 76);
-    --white: rgb(255, 255, 255);
   }
 
   .extension-promo-vp {
+    line-height: 1;
     display: none;
     align-items: center;
     flex-direction: column;
