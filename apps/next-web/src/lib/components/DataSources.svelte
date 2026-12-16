@@ -47,7 +47,7 @@
   .osf a {
     display: flex;
     flex-direction: column;
-	align-items: center;
+    align-items: center;
     font-variant: small-caps;
     & img {
       max-width: 70px;

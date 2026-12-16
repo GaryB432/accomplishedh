@@ -4,12 +4,12 @@
   // import JsonDataLogo from "#lib/components/JsonDataLogo.svelte";
   // import ExtensionPromo from "#lib/components/ExtensionPromo.svelte";
 
+  import DataSources from "#lib/components/DataSources.svelte";
   import ExtensionPromo from "#lib/components/ExtensionPromo.svelte";
 
   import type { PageData } from "../$types";
 
   import MusicWiki from "./MusicWiki.svelte";
-    import DataSources from "#lib/components/DataSources.svelte";
 
   interface Props {
     data: PageData;
