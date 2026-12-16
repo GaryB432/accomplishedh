@@ -9,6 +9,7 @@
   import type { PageData } from "../$types";
 
   import MusicWiki from "./MusicWiki.svelte";
+    import DataSources from "#lib/components/DataSources.svelte";
 
   interface Props {
     data: PageData;
@@ -76,15 +77,15 @@
     <div>
       <ExtensionPromo></ExtensionPromo>
     </div>
+    <div>
+      <DataSources></DataSources>
+    </div>
 
     <!--  
  
  
     <div>
       <JsonDataLogo></JsonDataLogo>
-    </div>
-    <div>
-      <DataSources></DataSources>
     </div>
 
 
