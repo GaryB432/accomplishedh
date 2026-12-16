@@ -4,6 +4,8 @@
   // import JsonDataLogo from "#lib/components/JsonDataLogo.svelte";
   // import ExtensionPromo from "#lib/components/ExtensionPromo.svelte";
 
+  import ExtensionPromo from "#lib/components/ExtensionPromo.svelte";
+
   import type { PageData } from "../$types";
 
   import MusicWiki from "./MusicWiki.svelte";
@@ -71,14 +73,15 @@
 
     <div class="bye">there was stuff here.</div>
 
+    <div>
+      <ExtensionPromo></ExtensionPromo>
+    </div>
+
     <!--  
  
  
     <div>
       <JsonDataLogo></JsonDataLogo>
-    </div>
-    <div>
-      <ExtensionPromo></ExtensionPromo>
     </div>
     <div>
       <DataSources></DataSources>
