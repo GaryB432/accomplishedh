@@ -1,5 +1,9 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import { resolve } from "$app/paths";
+  import { shuffle, type AccomplishedHuman } from "@accomplishedh/shared";
+
+  import RefreshButton from "#lib/components/RefreshButton.svelte";
 
   import type { PageProps } from "./$types";
 
@@ -7,7 +11,21 @@
 
   let { data }: PageProps = $props();
 
-  let { featureds } = $derived(data);
+  let { featureds: unshuffled_featureds } = $derived(data);
+
+  const featureds = $state<AccomplishedHuman[]>([]);
+
+  function shuffleFeatureds() {
+    const fs = shuffle(unshuffled_featureds);
+    void featureds.splice(0);
+    for (const f of fs) {
+      featureds.push(f);
+    }
+  }
+
+  onMount(() => {
+    shuffleFeatureds();
+  });
 
   let appUrl = "https://accomplishedh-next-web.vercel.app";
 
@@ -42,7 +60,12 @@
       We center the most extraordinary and accomplished people throughout
       history.
     </p>
+  </section>
+
+  <section class="title">
     <h1 id="daily-six-title">Featured Today</h1>
+
+    <RefreshButton onclick={shuffleFeatureds}></RefreshButton>
   </section>
 
   <section class="daily-six" aria-label="Today's six featured people">
@@ -94,5 +117,11 @@
     border: 1px solid var(--line);
     border-radius: 8px;
     padding: 1rem;
+  }
+
+  .title {
+    display: flex;
+    gap: 0.5em;
+    align-items: center;
   }
 </style>
