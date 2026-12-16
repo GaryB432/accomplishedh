@@ -4,6 +4,8 @@
 
 [Wikibase/API - MediaWiki](https://www.mediawiki.org/wiki/Wikibase/API)
 
+[Wikidata Property Explorer](https://prop-explorer.toolforge.org/)
+
 [wikidata.org/w/api.php?action=wbgetentities&ids=Q33725&format=json&languages=en&props=info%7Clabels](https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q33725&format=json&languages=en&props=info%7Clabels)
 
 [Wikibase caching strategy (project doc)](/docs/wiki/WikibaseCaching.md)
@@ -16,13 +18,13 @@
 
 [CONOR.SI ID - Wikidata](https://www.wikidata.org/wiki/Property:P1280?format=json)
 
-### More
+[Wikibase/DataModel - MediaWiki](https://www.mediawiki.org/wiki/Wikibase/DataModel#Entities)
 
-[Wikidata Property Explorer](https://prop-explorer.toolforge.org/)
+### Special pages
 
 [All pages (Property namespace) - Wikidata](https://www.wikidata.org/wiki/Special:AllPages?from=&to=&namespace=120)
 
-[Wikibase/DataModel - MediaWiki](https://www.mediawiki.org/wiki/Wikibase/DataModel#Entities)
+[List of all data types available - Wikidata](https://www.wikidata.org/wiki/Special:ListDatatypes)
 
 ```mermaid
 graph TD

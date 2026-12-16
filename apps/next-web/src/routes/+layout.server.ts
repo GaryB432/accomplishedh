@@ -1,7 +1,13 @@
 import type { AccomplishedHuman } from "@accomplishedh/shared";
 import type { Entities, ItemId } from "@accomplishedh/wikibase";
 
+import { hash } from "node:crypto";
 import { DataFetcher } from "@accomplishedh/wikibase/data/Fetcher";
+import {
+  VERCEL_GIT_COMMIT_MESSAGE,
+  VERCEL_GIT_COMMIT_REF,
+  VERCEL_GIT_COMMIT_SHA,
+} from "$app/env/private";
 
 import featuredJsonData from "#lib/data/featured.json";
 import { toAccomplishedH } from "#lib/wikibase/utils.js";
@@ -18,14 +24,24 @@ type FlatFeaturedInfo = {
 type ISODate = string;
 
 export const load = (async (ctx) => {
+  const theme = ctx.cookies.get("colortheme");
+
   const dtos = featuredJsonData as FeaturedDTO[];
   const featureds = await grabDayFeatureds(
     dtos,
     ctx.locals.todayISO,
     ctx.fetch,
   );
-  const admin = false;
-  return { admin, featureds };
+  return {
+    admin: hashCheck(ctx.locals),
+    featureds,
+    theme,
+    vercelEnv: {
+      GIT_COMMIT_MESSAGE: VERCEL_GIT_COMMIT_MESSAGE,
+      GIT_COMMIT_REF: VERCEL_GIT_COMMIT_REF,
+      GIT_COMMIT_SHA: VERCEL_GIT_COMMIT_SHA,
+    },
+  };
 }) satisfies LayoutServerLoad;
 
 async function grabDayFeatureds(
@@ -59,4 +75,8 @@ async function grabDayFeatureds(
     .map(toAccomplishedH);
 
   return humans;
+}
+
+function hashCheck(locals: App.Locals): boolean {
+  return hash("md5", locals.userid) === "03b083fd0aadc8883198881ba88111ab";
 }
