@@ -1,7 +1,9 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { resolve } from "$app/paths";
-  import { shuffle, type AccomplishedHuman } from "@accomplishedh/shared";
+  import { shuffle } from "@accomplishedh/shared";
+
+  import type { EsteemedEntity } from "#lib/wikibase/utils.ts";
 
   import RefreshButton from "#lib/components/RefreshButton.svelte";
 
@@ -13,7 +15,7 @@
 
   let { featureds: unshuffled_featureds } = $derived(data);
 
-  const featureds = $state<AccomplishedHuman[]>([]);
+  const featureds = $state<EsteemedEntity[]>([]);
 
   function shuffleFeatureds() {
     const fs = shuffle(unshuffled_featureds);
