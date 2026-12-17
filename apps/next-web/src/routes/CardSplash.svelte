@@ -90,11 +90,8 @@
 
   .portrait {
     aspect-ratio: 1;
-    background: linear-gradient(
-        135deg,
-        rgba(31, 186, 186, 0.15),
-        transparent 58%
-      ),
+    background:
+      linear-gradient(135deg, rgba(31, 186, 186, 0.15), transparent 58%),
       var(--tertiary);
     border: 1px solid var(--line);
     border-radius: 8px;
@@ -147,20 +144,5 @@
     transition:
       opacity 0s,
       transform 0s;
-  }
-
-  button[aria-pressed="true"] {
-    background-color: #ddd;
-    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.3);
-    transform: translateY(2px);
-  }
-
-  button {
-    grid-column: 2;
-    max-width: fit-content;
-    justify-self: center;
-    padding: 10px 20px;
-    cursor: pointer;
-    transition: all 0.2s ease;
   }
 </style>

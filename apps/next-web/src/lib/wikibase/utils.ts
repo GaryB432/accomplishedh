@@ -1,11 +1,13 @@
 import {
   DTO,
-  sleep,
   type AccomplishedHuman,
   type EsteemedIndividual,
 } from "@accomplishedh/shared";
 import {
   DataFetcher,
+  WIKIDATA_PERSON_PROPERTIES as P,
+  stringify_snak_value,
+  timevalue,
   type Entities,
   type IDataFetcher,
   type ItemEntity,
@@ -33,8 +35,9 @@ export function fromDictionary(
   }
 }
 
-/** @deprecated */
-export function toAccomplishedH(subject: ItemEntity): AccomplishedHuman {
+export function toAccomplishedH(
+  subject: Pick<ItemEntity, "type" | "id" | "labels">,
+): AccomplishedHuman {
   const name: string = fromDictionary(subject.labels) ?? subject.id;
 
   return {
@@ -134,4 +137,38 @@ export async function grabDayFeatureds(
     .map(to_Stubbed_EsteemedEntity);
 
   return humans;
+}
+
+export function toEsteemedEntity(subject: ItemEntity): EsteemedEntity {
+  const ah = toAccomplishedH(subject);
+
+  const achievements =
+    fromDictionary(subject.descriptions) ?? "undisclosed achievements";
+
+  const claims = subject.claims ?? {};
+
+  const xnks = Object.values(claims)
+    .flat()
+    .map((c) => c.mainsnak)
+    .filter((s) => s.datavalue.type === "string")
+    .map((s) => stringify_snak_value(s));
+
+  const dobClaims = claims[P.DATE_OF_BIRTH];
+
+  let dob = "N/A";
+  if (dobClaims) {
+    const dobc = dobClaims.at(0);
+    if (dobc && dobc.mainsnak.datavalue.type === "time") {
+      dob = timevalue.isoFrom(dobc.mainsnak.datavalue).slice(0, 10);
+    }
+  }
+
+  return {
+    ...ah,
+    dob,
+    images: [],
+    inventory: [],
+    knownFor: achievements,
+    yob: "",
+  };
 }
