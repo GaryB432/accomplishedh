@@ -60,7 +60,9 @@ type TimeValue = {
   value: {
     after?: number;
     before?: number;
-    calendarmodel?: "http://www.wikidata.org/entity/Q1985727";
+    calendarmodel?:
+      | "http://www.wikidata.org/entity/Q1985727"
+      | "http://www.wikidata.org/entity/Q1985786";
     precision: number;
     time: string;
     timezone?: number;
@@ -100,6 +102,7 @@ type UrlSnak = StringSnak & {
 };
 type ValueTypeSnak = {
   datatype: DataType;
+  hash?: string;
   property: string;
   snaktype: "value";
 };
