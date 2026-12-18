@@ -1,11 +1,33 @@
 import { error } from "@sveltejs/kit";
 import { DataFetcher } from "@accomplishedh/wikibase";
-import { isValidISO8601, type WikiHuman } from "@accomplishedh/shared";
 import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
+import {
+  isValidISO8601,
+  type EsteemedIndividual,
+  type WikiHuman,
+} from "@accomplishedh/shared";
 
 import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
 
 import type { RequestHandler } from "./$types";
+
+function w2b(wh: WikiHuman): EsteemedIndividual {
+  const martin: EsteemedIndividual = {
+    dob: "1851-03-16",
+    images: [],
+    inventory: ["Science"],
+    knownFor: "One of the founders of virology",
+    name: "Martinus Beijerinck",
+    serial: "631",
+    wb: {
+      id: "Q25539274",
+      type: "item",
+    },
+    yob: "1851",
+  };
+
+  return martin;
+}
 
 export const GET: RequestHandler = async (ctx) => {
   const width = parseInt(
@@ -33,7 +55,11 @@ export const GET: RequestHandler = async (ctx) => {
     console.error(`Failed to fetch featured humans for ${iso}:`, e);
   }
 
-  await refreshPortraitThumbnails(new DataFetcher(ctx.fetch), featureds, width);
+  await refreshPortraitThumbnails(
+    new DataFetcher(ctx.fetch),
+    featureds.map(w2b),
+    width,
+  );
 
   const headers = new Headers([
     ["content-type", "application/json;charset=UTF-8"],

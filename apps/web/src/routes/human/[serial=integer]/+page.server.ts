@@ -7,6 +7,26 @@ import type { FormDataHuman } from "#lib/data/utils.js";
 import { isGary } from "#lib/utils.js";
 import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
 
+function w2b(wh: WikiHuman): EsteemedIndividual {
+  const martin: EsteemedIndividual = {
+    dob: "1851-03-16",
+    images: [],
+    inventory: ["Science"],
+    knownFor: "One of the founders of virology",
+    name: "Martinus Beijerinck",
+    serial: "631",
+    wb: {
+      id: "Q25539274",
+      type: "item",
+    },
+    yob: "1851",
+  };
+
+  return martin;
+}
+
+import type { EsteemedIndividual, WikiHuman } from "@accomplishedh/shared";
+
 import type { Actions, PageServerLoad } from "./$types";
 
 export const load: PageServerLoad = async (ctx) => {
@@ -23,7 +43,11 @@ export const load: PageServerLoad = async (ctx) => {
   }
   const admin = isGary(ctx.locals);
 
-  await refreshPortraitThumbnails(new DataFetcher(ctx.fetch), [human], 220);
+  await refreshPortraitThumbnails(
+    new DataFetcher(ctx.fetch),
+    [human].map(w2b),
+    220,
+  );
 
   return {
     admin,
