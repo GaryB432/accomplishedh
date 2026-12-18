@@ -1,4 +1,4 @@
-import { DTO, type EsteemedIndividual } from "@accomplishedh/shared";
+import { DTO, type AccomplishedHuman, type EsteemedIndividual } from "@accomplishedh/shared";
 import {
   DataFetcher,
   type Entities,
@@ -6,6 +6,8 @@ import {
   type ItemId,
   type LanguageDictionary,
 } from "@accomplishedh/wikibase";
+
+export type EsteemedEntity = EsteemedIndividual & { wb: ItemEntity };
 
 type ISODate = string;
 
@@ -41,18 +43,17 @@ export function toAccomplishedH(subject: ItemEntity): EsteemedIndividual {
   };
 }
 
-export function toJUNKEsteemedIndividual(e: {
-  id: string;
-  type: "item";
-}): EsteemedIndividual {
+export function toJUNKEsteemedIndividual_reallyEntity(
+  wb: ItemEntity,
+): EsteemedEntity {
   return {
     dob: "tbd",
     images: [],
     inventory: [],
-    knownFor: "",
-    name: "",
+    knownFor: "a temporary status",
+    name: wb.title ?? wb.id,
     serial: undefined,
-    wb: e,
+    wb,
     yob: "",
   };
 }
@@ -76,7 +77,7 @@ export async function grabDayFeatureds(
   featuredJson: FeaturedDTO[],
   date: string,
   fetcher: typeof globalThis.fetch,
-): Promise<EsteemedIndividual[]> {
+): Promise<EsteemedEntity[]> {
   const on = date.slice(0, 10);
 
   const featureds: FlatFeaturedInfo[] = featuredJson
@@ -98,9 +99,9 @@ export async function grabDayFeatureds(
     }
   }
 
-  const humans: EsteemedIndividual[] = Object.values(featuredEntities)
+  const humans: EsteemedEntity[] = Object.values(featuredEntities)
     .filter((h) => h.type === "item")
-    .map(toJUNKEsteemedIndividual);
+    .map(toJUNKEsteemedIndividual_reallyEntity);
 
   return humans;
 }
