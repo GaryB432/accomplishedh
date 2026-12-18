@@ -27,6 +27,7 @@
     display: flex;
     padding: 1em 2em;
     box-shadow: var(--shadow-15);
+    background: var(--surface);
     align-items: center;
     border-radius: 5px;
     justify-content: center;
