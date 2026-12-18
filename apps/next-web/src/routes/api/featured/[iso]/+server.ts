@@ -1,10 +1,14 @@
 import { error } from "@sveltejs/kit";
 import { DataFetcher } from "@accomplishedh/wikibase";
-import { isValidISO8601, type EsteemedIndividual } from "@accomplishedh/shared";
+import { isValidISO8601 } from "@accomplishedh/shared";
 import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 
 import featuredJsonData from "#lib/data/featured.json";
-import { grabDayFeatureds, type FeaturedDTO } from "#lib/wikibase/utils.ts";
+import {
+  fetchDayFeatureds,
+  type EsteemedEntity,
+  type FeaturedDTO,
+} from "#lib/wikibase/utils.ts";
 
 import type { RequestHandler } from "./$types";
 
@@ -25,24 +29,19 @@ export const GET: RequestHandler = async (ctx) => {
     error(400, "Bad Request");
   }
 
-  let featureds: EsteemedIndividual[] = [];
+  let featureds: EsteemedEntity[] = [];
   try {
     const dtos = featuredJsonData as FeaturedDTO[];
-    const tmpf = await grabDayFeatureds(dtos, ctx.locals.todayISO, ctx.fetch);
-    console.log(tmpf);
-    featureds = tmpf;
+    featureds = await fetchDayFeatureds(dtos, ctx.locals.todayISO, df);
 
-    // const rawFeatureds = await dataService.getFeaturedHumans([iso]);
-    // if (rawFeatureds) {
-    //   jumnkFeets = rawFeatureds.map((fh) => fh.human);
-    // } else {
-    //   console.error(`No featured humans found for ISO: ${iso}`);
-    // }
+    if (featureds.length === 0) {
+      console.warn(`No featured humans found for ISO: ${iso}`);
+    }
   } catch (e) {
     console.error(`Failed to fetch featured humans for ${iso}:`, e);
   }
 
-  await refreshPortraitThumbnails(new DataFetcher(ctx.fetch), featureds, width);
+  await refreshPortraitThumbnails(df, featureds, width);
 
   const headers = new Headers([
     ["content-type", "application/json;charset=UTF-8"],

@@ -1,6 +1,5 @@
-import type { ItemId } from "@accomplishedh/wikibase";
-
 import { hash } from "node:crypto";
+import { DataFetcher, type ItemId } from "@accomplishedh/wikibase";
 import {
   VERCEL_GIT_COMMIT_MESSAGE,
   VERCEL_GIT_COMMIT_REF,
@@ -8,7 +7,7 @@ import {
 } from "$app/env/private";
 
 import featuredJsonData from "#lib/data/featured.json";
-import { grabDayFeatureds } from "#lib/wikibase/utils.ts";
+import { fetchDayFeatureds } from "#lib/wikibase/utils.ts";
 
 import type { LayoutServerLoad } from "./$types";
 
@@ -17,14 +16,11 @@ type FeaturedDTO = [ItemId, ISODate];
 type ISODate = string;
 
 export const load = (async (ctx) => {
+  const df = new DataFetcher(ctx.fetch);
   const theme = ctx.cookies.get("colortheme");
 
   const dtos = featuredJsonData as FeaturedDTO[];
-  const featureds = await grabDayFeatureds(
-    dtos,
-    ctx.locals.todayISO,
-    ctx.fetch,
-  );
+  const featureds = await fetchDayFeatureds(dtos, ctx.locals.todayISO, df);
   return {
     admin: hashCheck(ctx.locals),
     featureds,

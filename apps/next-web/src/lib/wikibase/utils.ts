@@ -1,11 +1,13 @@
 import {
   DTO,
+  sleep,
   type AccomplishedHuman,
   type EsteemedIndividual,
 } from "@accomplishedh/shared";
 import {
   DataFetcher,
   type Entities,
+  type IDataFetcher,
   type ItemEntity,
   type ItemId,
   type LanguageDictionary,
@@ -67,6 +69,40 @@ export function userDetailsToIndividual(
   };
 }
 
+export async function fetchDayFeatureds(
+  featuredJson: FeaturedDTO[],
+  date: string,
+  df: IDataFetcher,
+): Promise<EsteemedEntity[]> {
+  const on = date.slice(0, 10);
+
+  const featureds: FlatFeaturedInfo[] = featuredJson
+    .filter(([entity, stamp]) => entity && stamp === on)
+    .map<FlatFeaturedInfo>(([entity, on]) => {
+      return { entity, on };
+    });
+
+  let featuredEntities: Entities = {};
+  if (featureds.length > 0) {
+    try {
+      featuredEntities =
+        (await df.fetchEntities(
+          featureds.map<string>((f) => f.entity),
+          ["labels", "descriptions", "claims"],
+        )) ?? {};
+    } catch (e) {
+      console.error("Failed to fetch featured entities in layout:", e);
+    }
+  }
+
+  const humans: EsteemedEntity[] = Object.values(featuredEntities)
+    .filter((h) => h.type === "item")
+    .map(to_Stubbed_EsteemedEntity);
+
+  return humans;
+}
+
+/** @deprecated */
 export async function grabDayFeatureds(
   featuredJson: FeaturedDTO[],
   date: string,
