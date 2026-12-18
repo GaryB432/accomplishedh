@@ -1,11 +1,7 @@
 import { error } from "@sveltejs/kit";
 import { DataFetcher } from "@accomplishedh/wikibase";
+import { isValidISO8601, type EsteemedIndividual } from "@accomplishedh/shared";
 import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
-import {
-  isValidISO8601,
-  type EsteemedIndividual,
-  type WikiHuman,
-} from "@accomplishedh/shared";
 
 import featuredJsonData from "#lib/data/featured.json";
 import { grabDayFeatureds, type FeaturedDTO } from "#lib/wikibase/utils.ts";

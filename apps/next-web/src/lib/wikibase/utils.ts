@@ -1,8 +1,4 @@
-import {
-  DTO,
-  type EsteemedIndividual,
-  type RequireOneField,
-} from "@accomplishedh/shared";
+import { DTO, type EsteemedIndividual } from "@accomplishedh/shared";
 import {
   DataFetcher,
   type Entities,
@@ -50,7 +46,7 @@ export function toJUNKEsteemedIndividual(e: {
   type: "item";
 }): EsteemedIndividual {
   return {
-    dob: "",
+    dob: "tbd",
     images: [],
     inventory: [],
     knownFor: "",
