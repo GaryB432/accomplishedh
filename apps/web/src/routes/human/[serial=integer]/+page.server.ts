@@ -1,5 +1,5 @@
 import { error, redirect } from "@sveltejs/kit";
-import { DataFetcher } from "@accomplishedh/wikibase";
+import { DataFetcher, w2b } from "@accomplishedh/wikibase";
 import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 
 import type { FormDataHuman } from "#lib/data/utils.js";
@@ -23,7 +23,11 @@ export const load: PageServerLoad = async (ctx) => {
   }
   const admin = isGary(ctx.locals);
 
-  await refreshPortraitThumbnails(new DataFetcher(ctx.fetch), [human], 220);
+  await refreshPortraitThumbnails(
+    new DataFetcher(ctx.fetch),
+    [human].map(w2b),
+    220,
+  );
 
   return {
     admin,

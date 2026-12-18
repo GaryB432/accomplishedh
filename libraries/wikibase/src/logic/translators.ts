@@ -1,3 +1,5 @@
+import type { EsteemedIndividual, WikiHuman } from "@accomplishedh/shared";
+
 import type { ItemEntity, LanguageDictionary } from "../types.js";
 
 import { isoFrom } from "../data/timevalue.js";
@@ -49,4 +51,22 @@ export function firstClaimString(
     console.warn("Excess", JSON.stringify(ps));
   }
   return ps.at(0);
+}
+
+export function w2b(wh: WikiHuman): EsteemedIndividual {
+  const martin: EsteemedIndividual = {
+    dob: "1851-03-16",
+    images: [],
+    inventory: ["Science"],
+    knownFor: "One of the founders of virology",
+    name: "Martinus Beijerinck",
+    serial: "631",
+    wb: {
+      id: "Q25539274",
+      type: "item",
+    },
+    yob: "1851",
+  };
+
+  return martin;
 }

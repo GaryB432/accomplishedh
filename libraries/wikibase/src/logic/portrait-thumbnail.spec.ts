@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { type WikiHuman } from "@accomplishedh/shared";
+import { type EsteemedIndividual } from "@accomplishedh/shared";
 
 import { USER_AGENT } from "../constants";
 import { DataFetcher } from "../data/Fetcher";
@@ -41,45 +41,46 @@ function rfetch(
 
 describe("PortraitThumbnail", () => {
   test("refreshes thumbnails", async () => {
-    const subjects = couplaQids.map<Pick<WikiHuman, "portrait">>((id) => {
+    const subjects = couplaQids.map<
+      Pick<EsteemedIndividual, "wb" | "portrait">
+    >((id) => {
       return {
-        entity: { id, type: "item" },
         portrait: {
           img: { moar: "86", other: "gone", src: "//up/a/old-wide.jpg" },
         },
+        wb: { id, type: "item" },
       };
     });
     await refreshPortraitThumbnails(new DataFetcher(rfetch), subjects, 220);
-    expect(subjects).toMatchInlineSnapshot(`
-      [
-        {
-          "entity": {
-            "id": "Q9847",
-            "type": "item",
-          },
-          "portrait": {
-            "img": {
-              "height": "0",
-              "src": "https://up.wm.org/wp/commons/thumb/a/Q9847.jpg",
-              "width": "220",
+    expect(subjects.map((s) => ({ portrait: s.portrait, wb: { id: s.wb.id } })))
+      .toMatchInlineSnapshot(`
+        [
+          {
+            "portrait": {
+              "img": {
+                "height": "0",
+                "src": "https://up.wm.org/wp/commons/thumb/a/Q9847.jpg",
+                "width": "220",
+              },
+            },
+            "wb": {
+              "id": "Q9847",
             },
           },
-        },
-        {
-          "entity": {
-            "id": "Q7840",
-            "type": "item",
-          },
-          "portrait": {
-            "img": {
-              "height": "0",
-              "src": "https://up.wm.org/wp/commons/thumb/a/Q7840.jpg",
-              "width": "220",
+          {
+            "portrait": {
+              "img": {
+                "height": "0",
+                "src": "https://up.wm.org/wp/commons/thumb/a/Q7840.jpg",
+                "width": "220",
+              },
+            },
+            "wb": {
+              "id": "Q7840",
             },
           },
-        },
-      ]
-    `);
+        ]
+      `);
   });
 });
 
