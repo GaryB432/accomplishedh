@@ -26,7 +26,7 @@ export const load: PageServerLoad = async (ctx) => {
   await refreshPortraitThumbnails(
     new DataFetcher(ctx.fetch),
     [human].map(w2b),
-    220,
+    250,
   );
 
   return {

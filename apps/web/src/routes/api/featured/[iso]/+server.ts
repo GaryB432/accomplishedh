@@ -1,6 +1,6 @@
 import { error } from "@sveltejs/kit";
-import { DataFetcher, w2b } from "@accomplishedh/wikibase";
 import { isValidISO8601, type WikiHuman } from "@accomplishedh/shared";
+import { DataFetcher, w2b, type IDataFetcher } from "@accomplishedh/wikibase";
 import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 
 import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
@@ -12,6 +12,8 @@ export const GET: RequestHandler = async (ctx) => {
     ctx.url.searchParams.get("thumbnail_width") ?? "110",
     10,
   );
+
+  const df = new DataFetcher(ctx.fetch);
   const dataService = await FeDataSvc.create(ctx.fetch);
   const fullISO =
     ctx.params.iso === "today" ? ctx.locals.todayISO : ctx.params.iso;
@@ -33,11 +35,7 @@ export const GET: RequestHandler = async (ctx) => {
     console.error(`Failed to fetch featured humans for ${iso}:`, e);
   }
 
-  await refreshPortraitThumbnails(
-    new DataFetcher(ctx.fetch),
-    featureds.map(w2b),
-    width,
-  );
+  await updatePortraitsToSize(df, featureds, width);
 
   const headers = new Headers([
     ["content-type", "application/json;charset=UTF-8"],
@@ -57,3 +55,12 @@ export const GET: RequestHandler = async (ctx) => {
     statusText: "OK",
   });
 };
+
+async function updatePortraitsToSize(
+  df: IDataFetcher,
+  featureds: WikiHuman[],
+  width: number,
+) {
+  console.log(width);
+  await refreshPortraitThumbnails(df, featureds.map(w2b), width);
+}
