@@ -43,9 +43,7 @@ export function toAccomplishedH(subject: ItemEntity): AccomplishedHuman {
   };
 }
 
-export function toJUNKEsteemedIndividual_reallyEntity(
-  wb: ItemEntity,
-): EsteemedEntity {
+export function to_Stubbed_EsteemedEntity(wb: ItemEntity): EsteemedEntity {
   return {
     dob: "tbd",
     images: [],
@@ -60,16 +58,12 @@ export function toJUNKEsteemedIndividual_reallyEntity(
 
 export function userDetailsToIndividual(
   ud: DTO.UserDetails,
-): EsteemedIndividual {
+): AccomplishedHuman {
   return {
-    dob: ud.dob,
     images: [],
-    inventory: [],
-    knownFor: "",
     name: ud.name,
     serial: undefined,
     wb: { id: ud.wb, type: "item" },
-    yob: "",
   };
 }
 
@@ -101,7 +95,7 @@ export async function grabDayFeatureds(
 
   const humans: EsteemedEntity[] = Object.values(featuredEntities)
     .filter((h) => h.type === "item")
-    .map(toJUNKEsteemedIndividual_reallyEntity);
+    .map(to_Stubbed_EsteemedEntity);
 
   return humans;
 }
