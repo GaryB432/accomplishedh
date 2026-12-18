@@ -1,4 +1,8 @@
-import { DTO, type AccomplishedHuman, type EsteemedIndividual } from "@accomplishedh/shared";
+import {
+  DTO,
+  type AccomplishedHuman,
+  type EsteemedIndividual,
+} from "@accomplishedh/shared";
 import {
   DataFetcher,
   type Entities,
@@ -28,18 +32,14 @@ export function fromDictionary(
 }
 
 /** @deprecated */
-export function toAccomplishedH(subject: ItemEntity): EsteemedIndividual {
+export function toAccomplishedH(subject: ItemEntity): AccomplishedHuman {
   const name: string = fromDictionary(subject.labels) ?? subject.id;
 
   return {
-    dob: "",
     images: [],
-    inventory: [],
-    knownFor: "",
     name,
     serial: undefined,
     wb: subject,
-    yob: "",
   };
 }
 
