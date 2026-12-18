@@ -6,7 +6,7 @@ import perfectionist from "eslint-plugin-perfectionist";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig(
-  globalIgnores(["**/dist/", "**/.svelte-kit/"]),
+  globalIgnores(["**/dist/", "**/.vercel", "**/.svelte-kit"]),
 
   js.configs.recommended,
   ts.configs.recommendedTypeChecked,
@@ -42,8 +42,20 @@ export default defineConfig(
     files: ["**/*.svelte", "**/*.svelte.ts", "**/*.svelte.js"],
     languageOptions: {
       parserOptions: {
+        extraFileExtensions: [".svelte"],
         parser: ts.parser,
+        projectService: true,
       },
+    },
+    rules: {
+      "@typescript-eslint/no-deprecated": "off",
+      "@typescript-eslint/no-floating-promises": "warn",
+      "@typescript-eslint/no-unnecessary-type-assertion": "warn",
+      "@typescript-eslint/no-unsafe-argument": "warn",
+      "@typescript-eslint/no-unsafe-return": "warn",
+      "@typescript-eslint/restrict-template-expressions": "warn",
+      "no-undef": "off",
+      "svelte/no-navigation-without-resolve": ["error", { ignoreLinks: true }],
     },
   },
 

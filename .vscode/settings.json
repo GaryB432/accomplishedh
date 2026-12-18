@@ -1,13 +1,12 @@
 {
   "search.exclude": {
-    "**/next-web/.svelte-kit": true,
-    "**/next-web/.vercel": true,
-    "**/web/.svelte-kit": true,
-    "**/web/.vercel": true,
+    "**/.svelte-kit": true,
+    "**/.vercel": true,
     "**/coverage": true,
     "**/dist": true,
     "**/node_modules": true,
-    "**/*-lock.json": true
+    "**/*-lock.json": true,
+    "**/*-lock.yaml": true
   },
   "editor.inlayHints.enabled": "offUnlessPressed",
   "js/ts.inlayHints.parameterNames.enabled": "all",

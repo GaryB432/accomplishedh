@@ -1,32 +1,29 @@
 <script lang="ts">
-  import type { AccomplishedHuman } from "@accomplishedh/shared";
-
   import { resolve } from "$app/paths";
+
+  import type { EsteemedEntity } from "#lib/wikibase/utils.ts";
 
   import FieldOfWorkIcon from "./FieldOfWorkIcon.svelte";
 
   let {
     featureds,
   }: {
-    featureds: AccomplishedHuman[];
+    featureds: EsteemedEntity[];
   } = $props();
 </script>
 
 <h3>Featured Today</h3>
 <table>
   <tbody>
-    {#each featureds as featured (featured.name)}
+    {#each featureds as featured (featured.wb.id)}
       <tr>
         <td>
-          <a
-            data-sveltekit-reload
-            href={resolve("/human/[id]", { id: featured.wb.id })}
-          >
+          <a data-sveltekit-reload href={resolve("/human/[id]", featured.wb)}>
             {featured.name}
           </a>
         </td>
         <td>
-          <FieldOfWorkIcon subject={{ ...featured.wb, type: "item" }} />
+          <FieldOfWorkIcon subject={featured.wb} />
         </td>
       </tr>
     {/each}

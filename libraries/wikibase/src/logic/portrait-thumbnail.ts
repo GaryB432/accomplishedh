@@ -1,16 +1,16 @@
-import { type Portrait, type WikiHuman } from "@accomplishedh/shared";
+import { type EsteemedIndividual, type Portrait } from "@accomplishedh/shared";
 
 import type { CommonsPage } from "../types";
 import type { IDataFetcher } from "../data/Fetcher";
 
 export async function refreshPortraitThumbnails(
   df: IDataFetcher,
-  humans: Pick<WikiHuman, "entity" | "portrait">[],
+  humans: Pick<EsteemedIndividual, "wb" | "portrait">[],
   width: number,
 ): Promise<void> {
   const filteredEntityIds = humans
-    .filter((h) => h.entity && h.entity.id)
-    .map((h) => h.entity!.id);
+    .filter((h) => h.wb && h.wb.id)
+    .map((h) => h.wb.id);
 
   if (filteredEntityIds.length > 0) {
     const commonsPagesMap = await df.fetchCommonsPages(
@@ -27,10 +27,10 @@ export async function refreshPortraitThumbnails(
     );
 
     humans.forEach((h) => {
-      h.portrait = freshNewPortrait(pageMap[h.entity!.id], width);
+      h.portrait = freshNewPortrait(pageMap[h.wb.id], width);
     });
   } else {
-    console.error(JSON.stringify(humans.at(0)?.entity, undefined, 2));
+    console.error(JSON.stringify(humans.at(0)?.wb, undefined, 2));
     console.error("no entities here");
   }
 }
