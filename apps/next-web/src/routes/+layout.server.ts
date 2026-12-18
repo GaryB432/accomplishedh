@@ -12,23 +12,11 @@ import { grabDayFeatureds } from "#lib/wikibase/utils.ts";
 
 import type { LayoutServerLoad } from "./$types";
 
-export type FeaturedDTO = [ItemId, ISODate];
-
-export type FlatFeaturedInfo = {
-  entity: string;
-  on: string;
-};
+type FeaturedDTO = [ItemId, ISODate];
 
 type ISODate = string;
 
 export const load = (async (ctx) => {
-  // const dtos = featuredJsonData as FeaturedDTO[];
-  // const featureds = await grabDayFeatureds(
-  //   dtos,
-  //   ctx.locals.todayISO,
-  //   ctx.fetch,
-  // );
-
   const theme = ctx.cookies.get("colortheme");
 
   const dtos = featuredJsonData as FeaturedDTO[];

@@ -1,33 +1,11 @@
 import { error } from "@sveltejs/kit";
-import { DataFetcher } from "@accomplishedh/wikibase";
+import { DataFetcher, w2b } from "@accomplishedh/wikibase";
+import { isValidISO8601, type WikiHuman } from "@accomplishedh/shared";
 import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
-import {
-  isValidISO8601,
-  type EsteemedIndividual,
-  type WikiHuman,
-} from "@accomplishedh/shared";
 
 import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
 
 import type { RequestHandler } from "./$types";
-
-function w2b(wh: WikiHuman): EsteemedIndividual {
-  const martin: EsteemedIndividual = {
-    dob: "1851-03-16",
-    images: [],
-    inventory: ["Science"],
-    knownFor: "One of the founders of virology",
-    name: "Martinus Beijerinck",
-    serial: "631",
-    wb: {
-      id: "Q25539274",
-      type: "item",
-    },
-    yob: "1851",
-  };
-
-  return martin;
-}
 
 export const GET: RequestHandler = async (ctx) => {
   const width = parseInt(
