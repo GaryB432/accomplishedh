@@ -208,4 +208,14 @@ async function* simulateDataSource(): AsyncGenerator<number> {
   }
 }
 
-// processBatches();
+export function nextHighest(
+  target_width: number,
+  available_widths: number[],
+): number {
+  for (const wcheck of available_widths) {
+    if (wcheck >= target_width) {
+      return wcheck;
+    }
+  }
+  return available_widths.at(-1) ?? Number.MAX_SAFE_INTEGER;
+}
