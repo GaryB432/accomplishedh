@@ -1,7 +1,11 @@
 import { error } from "@sveltejs/kit";
-import { DataFetcher, w2b } from "@accomplishedh/wikibase";
 import { isValidISO8601, type WikiHuman } from "@accomplishedh/shared";
-import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
+import { fetch_freshest_portraits } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
+import {
+  DataFetcher,
+  individualToWikiHuman,
+  wikiHumanToIndividual,
+} from "@accomplishedh/wikibase";
 
 import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
 
@@ -33,11 +37,28 @@ export const GET: RequestHandler = async (ctx) => {
     console.error(`Failed to fetch featured humans for ${iso}:`, e);
   }
 
-  await refreshPortraitThumbnails(
-    new DataFetcher(ctx.fetch),
-    featureds.map(w2b),
+  const df = new DataFetcher(ctx.fetch);
+  // await refresh_portrait_thumbs_in_place(df, featureds.map(w2b), width);
+
+  const portraited_eis = await fetch_freshest_portraits(
+    df,
+    featureds.map(wikiHumanToIndividual),
     width,
   );
+
+  featureds = portraited_eis.map((ei) => {
+    return individualToWikiHuman(ei);
+  });
+
+  featureds.forEach((f) => {
+    f.props = [];
+    // f.knownFor = "kinda fun";
+  });
+
+  // console.log(
+  //   dfd.map((e) => e.portrait),
+  //   "ftw",
+  // );
 
   const headers = new Headers([
     ["content-type", "application/json;charset=UTF-8"],

@@ -1,6 +1,12 @@
+import type { WikiHuman } from "@accomplishedh/shared";
+
 import { error, redirect } from "@sveltejs/kit";
-import { DataFetcher, w2b } from "@accomplishedh/wikibase";
-import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
+import { fetch_freshest_portraits } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
+import {
+  DataFetcher,
+  toBasics,
+  wikiHumanToIndividual,
+} from "@accomplishedh/wikibase";
 
 import type { FormDataHuman } from "#lib/data/utils.js";
 
@@ -16,18 +22,53 @@ export const load: PageServerLoad = async (ctx) => {
     error(500, "No Featureds");
   }
   const featured = fhs ? fhs.map((fh) => fh.human) : [];
-  const human = await dataService.getHuman(ctx.params.serial);
+  const wh_subject = await dataService.getHuman(ctx.params.serial);
 
-  if (!human) {
+  if (!wh_subject) {
     error(404, "Not found");
   }
   const admin = isGary(ctx.locals);
 
-  await refreshPortraitThumbnails(
-    new DataFetcher(ctx.fetch),
-    [human].map(w2b),
-    220,
+  const df = new DataFetcher(ctx.fetch);
+  const mappedIndividuals = [wh_subject].map(wikiHumanToIndividual);
+
+  const fetched_subject_portrait = await fetch_freshest_portraits(
+    df,
+    mappedIndividuals,
+    250,
   );
+
+  const human = fetched_subject_portrait.map(toBasics).at(0)! as WikiHuman;
+
+  // const fhf = await fetch_freshest_portraits(df, [human].map(w2b), 250);
+
+  // const human = fetched_subject_portrait
+  //   .map<WikiHuman>((e) => {
+  //     const entity: ItemEntity = e.wb;
+  //     const portrait = e.portrait ?? { img: { src: "tbd" } };
+  //     const m: WikiHuman = {
+  //       id: "",
+  //       dob: "",
+  //       era: "",
+  //       yob: "",
+  //       name: "",
+  //       death: "",
+  //       serial: "",
+  //       osfName: "",
+  //       knownFor: "",
+  //       props: [],
+  //       adultbasic: "",
+  //       portrait,
+  //       adultregion: "",
+  //       inventory: "",
+  //       entity,
+  //       sr: undefined,
+  //     };
+  //     return m;
+  //   })
+  //   .at(0)!;
+
+  // await refresh_portrait_thumbs_in_place(df, [human].map(w2b), 250);
 
   return {
     admin,
