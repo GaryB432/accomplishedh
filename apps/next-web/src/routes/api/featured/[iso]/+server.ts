@@ -1,7 +1,7 @@
 import { error } from "@sveltejs/kit";
 import { DataFetcher } from "@accomplishedh/wikibase";
 import { isValidISO8601 } from "@accomplishedh/shared";
-import { fetch_freshest_portraits } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
+import { refresh_portrait_thumbs_in_place } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 
 import featuredJsonData from "#lib/data/featured.json";
 import {
@@ -41,9 +41,7 @@ export const GET: RequestHandler = async (ctx) => {
     console.error(`Failed to fetch featured humans for ${iso}:`, e);
   }
 
-  const fps = await fetch_freshest_portraits(df, featureds, width);
-
-  console.log("do something with", fps);
+  await refresh_portrait_thumbs_in_place(df, featureds, width);
 
   const headers = new Headers([
     ["content-type", "application/json;charset=UTF-8"],

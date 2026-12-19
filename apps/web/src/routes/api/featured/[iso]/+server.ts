@@ -1,6 +1,6 @@
 import { error } from "@sveltejs/kit";
 import { isValidISO8601, type WikiHuman } from "@accomplishedh/shared";
-import { fetch_freshest_portraits } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
+import { refresh_portrait_thumbs_in_place } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 import {
   DataFetcher,
   individualToWikiHuman,
@@ -37,23 +37,27 @@ export const GET: RequestHandler = async (ctx) => {
     console.error(`Failed to fetch featured humans for ${iso}:`, e);
   }
 
-  const df = new DataFetcher(ctx.fetch);
-  // await refresh_portrait_thumbs_in_place(df, featureds.map(w2b), width);
-
-  const portraited_eis = await fetch_freshest_portraits(
-    df,
+  void (await refresh_portrait_thumbs_in_place(
+    new DataFetcher(ctx.fetch),
     featureds.map(wikiHumanToIndividual),
     width,
-  );
+  ));
+  // await refresh_portrait_thumbs_in_place(df, featureds.map(w2b), width);
 
-  featureds = portraited_eis.map((ei) => {
-    return individualToWikiHuman(ei);
-  });
+  // const portraited_eis = await fetch_freshest_portraits(
+  //   df,
+  //   featureds.map(wikiHumanToIndividual),
+  //   width,
+  // );
 
-  featureds.forEach((f) => {
-    f.props = [];
-    // f.knownFor = "kinda fun";
-  });
+  // featureds = portraited_eis.map((ei) => {
+  //   return individualToWikiHuman(ei);
+  // });
+
+  // featureds.forEach((f) => {
+  //   f.props = [];
+  //   // f.knownFor = "kinda fun";
+  // });
 
   // console.log(
   //   dfd.map((e) => e.portrait),

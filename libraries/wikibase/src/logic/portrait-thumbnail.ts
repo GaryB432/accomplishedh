@@ -3,40 +3,6 @@ import { type EsteemedIndividual, type Portrait } from "@accomplishedh/shared";
 import type { CommonsPage } from "../types";
 import type { IDataFetcher } from "../data/Fetcher";
 
-export async function fetch_freshest_portraits(
-  df: IDataFetcher,
-  humans: Readonly<EsteemedIndividual>[],
-  width: number,
-): Promise<EsteemedIndividual[]> {
-  const filteredEntityIds = humans
-    .filter((h) => h.wb && h.wb.id)
-    .map((h) => h.wb.id);
-
-  if (filteredEntityIds.length > 0) {
-    const commonsPagesMap = await df.fetchCommonsPages(
-      filteredEntityIds,
-      width,
-    );
-
-    const pageMap = Object.values(commonsPagesMap).reduce(
-      (a, page) => {
-        a[page.title] = page;
-        return a;
-      },
-      {} as Record<string, CommonsPage>,
-    );
-
-    return humans.map<EsteemedIndividual>((h) => {
-      const portrait = freshNewPortrait(pageMap[h.wb.id], width);
-      return { ...h, portrait };
-    });
-  } else {
-    console.error(JSON.stringify(humans.at(0)?.wb, undefined, 2));
-    console.error("no entities here");
-  }
-  return [];
-}
-
 export async function refresh_portrait_thumbs_in_place(
   df: IDataFetcher,
   humans: Pick<EsteemedIndividual, "wb" | "portrait">[],

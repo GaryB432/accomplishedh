@@ -1,12 +1,6 @@
-import type { WikiHuman } from "@accomplishedh/shared";
-
 import { error, redirect } from "@sveltejs/kit";
-import { fetch_freshest_portraits } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
-import {
-  DataFetcher,
-  toBasics,
-  wikiHumanToIndividual,
-} from "@accomplishedh/wikibase";
+import { DataFetcher, wikiHumanToIndividual } from "@accomplishedh/wikibase";
+import { refresh_portrait_thumbs_in_place } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 
 import type { FormDataHuman } from "#lib/data/utils.js";
 
@@ -30,15 +24,28 @@ export const load: PageServerLoad = async (ctx) => {
   const admin = isGary(ctx.locals);
 
   const df = new DataFetcher(ctx.fetch);
-  const mappedIndividuals = [wh_subject].map(wikiHumanToIndividual);
 
-  const fetched_subject_portrait = await fetch_freshest_portraits(
+  const really_just_the_subject = [wh_subject];
+
+  void refresh_portrait_thumbs_in_place(
     df,
-    mappedIndividuals,
+    really_just_the_subject.map(wikiHumanToIndividual),
     250,
   );
 
-  const human = fetched_subject_portrait.map(toBasics).at(0)! as WikiHuman;
+  const human = really_just_the_subject.at(0)!;
+
+  // refresh_portrait_thumbs_in_place(df, [human], 250);
+
+  // const mappedIndividuals = [wh_subject].map(wikiHumanToIndividual);
+
+  // const fetched_subject_portrait = await fetch_freshest_portraits(
+  //   df,
+  //   mappedIndividuals,
+  //   250,
+  // );
+
+  // const human = fetched_subject_portrait.map(toBasics).at(0)! as WikiHuman;
 
   // const fhf = await fetch_freshest_portraits(df, [human].map(w2b), 250);
 
