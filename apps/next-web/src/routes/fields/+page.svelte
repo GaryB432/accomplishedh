@@ -1,16 +1,21 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { firstAndOnly } from "@accomplishedh/shared";
+  import { DataFetcher } from "@accomplishedh/wikibase";
   import cytoscape, { type NodeSingular } from "cytoscape";
-  import { DataFetcher, type ItemEntity } from "@accomplishedh/wikibase";
+  import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 
   import Headshot from "#lib/components/Headshot.svelte";
   import ToggleButton from "#lib/components/ToggleButton.svelte";
   import SimpleClaimsPanel from "#lib/components/PersonSimpleClaims.svelte";
+  import {
+    toEsteemedEntity,
+    type EsteemedEntity,
+  } from "#lib/wikibase/utils.ts";
 
   import type { PageProps } from "./$types";
 
-  import { style } from "./cytoscape";
+  import { loadEntityInformation, style } from "./cytoscape";
 
   let devmode = $state(false);
 
@@ -22,24 +27,35 @@
 
   let elements = $derived(devmode ? data.elements.slice(0, 50) : data.elements);
 
+  //  loadEntityInformation(elements, [])
+
   let shell = $state<HTMLElement>();
   let cydiv = $state<HTMLDivElement>();
 
   let selectedQid = $state<string>();
 
-  let selectedSubject = $derived.by<Promise<ItemEntity | undefined>>(() => {
-    if (selectedQid) {
-      return new DataFetcher(globalThis.fetch)
-        .fetchEntities([selectedQid], ["claims", "labels"])
-        .then((fetchedPersons) => {
-          const subject = firstAndOnly(fetchedPersons);
-          if (subject?.type === "item") {
-            return subject;
-          }
-        });
-    }
-    return Promise.resolve(undefined);
-  });
+  // let m = await refreshPortraitThumbnails()
+
+  let selectedSubject = $derived.by<Promise<EsteemedEntity | undefined>>(
+    async () => {
+      if (selectedQid) {
+        const df = new DataFetcher(globalThis.fetch);
+        const fetchedPersons = await df.fetchEntities(
+          [selectedQid],
+          ["claims", "labels"],
+        );
+        // void await refreshPortraitThumbnails(fetchedPersons);
+        const subject = firstAndOnly(fetchedPersons);
+        if (subject?.type === "item") {
+          const ee = toEsteemedEntity(subject);
+          return ee;
+        }
+      }
+      return Promise.resolve(undefined);
+    },
+  );
+
+  // let entity = $derived();
 
   let main = $derived(shell?.closest("main"));
   let appShell = $derived(main?.closest(".app-shell"));
@@ -104,6 +120,32 @@
     runVisibleLayout();
   };
 
+  const activateField = (node: NodeSingular) => {
+    const df = new DataFetcher(globalThis.fetch);
+    console.log(node.id());
+    const encss = node.incomers("node");
+
+    // const lndf = node.data();
+
+    const f = encss.map((e) => e.id());
+
+    if (node.isNode()) {
+      const ff = node.position();
+    }
+
+    console.log(f);
+    df.fetchEntities(f, ["claims", "labels"]).then(
+      (ee) => {
+        console.log("ok");
+        console.log(ee);
+      },
+      (e) => {
+        console.log("nope", e);
+      },
+    );
+    toggleIncomingBranch(node);
+  };
+
   const toggleIncomingBranch = (node: NodeSingular) => {
     const graph = cy;
 
@@ -140,15 +182,16 @@
 
     showOnlyCategories();
 
-    cy.on("tap", "node", (evt) => {
-      const node = evt.target as NodeSingular;
-      console.log(node.data());
-    });
+    // cy.on("tap", "node", (evt) => {
+    //   const node = evt.target as NodeSingular;
+    //   console.log(node.data());
+    // });
     cy.on("tap", "node[type='cat']", (evt) => {
       toggleIncomingBranch(evt.target as NodeSingular);
     });
     cy.on("tap", "node[type='field']", (evt) => {
-      toggleIncomingBranch(evt.target as NodeSingular);
+      const node = evt.target as NodeSingular;
+      activateField(node);
     });
     cy.on("tap", "node[type='person']", (evt) => {
       const node = evt.target as NodeSingular;
@@ -190,11 +233,11 @@
   <aside class="panel" aria-label="Selected person details">
     {#await selectedSubject}
       this goes pretty fast!
-    {:then subject}
+    {:then entity}
       <div class="panel-content">
-        {#if subject && subject.type === "item"}
-          <Headshot {subject} width={130}></Headshot>
-          <SimpleClaimsPanel claims={subject.claims ?? {}} labs={new Map()} />
+        {#if entity}
+          <Headshot {entity}></Headshot>
+          <!-- <SimpleClaimsPanel claims={subject.claims ?? {}} labs={new Map()} /> -->
         {/if}
 
         <!-- <SimpleClaimsPanel qid={selectedPersonId} /> -->

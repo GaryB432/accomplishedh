@@ -1,5 +1,6 @@
 import { hash } from "node:crypto";
 import { DataFetcher, type ItemId } from "@accomplishedh/wikibase";
+import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 import {
   VERCEL_GIT_COMMIT_MESSAGE,
   VERCEL_GIT_COMMIT_REF,
@@ -21,6 +22,7 @@ export const load = (async (ctx) => {
 
   const dtos = featuredJsonData as FeaturedDTO[];
   const featureds = await fetchDayFeatureds(dtos, ctx.locals.todayISO, df);
+  void (await refreshPortraitThumbnails(df, featureds, 200));
   return {
     admin: hashCheck(ctx.locals),
     featureds,

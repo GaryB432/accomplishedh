@@ -87,11 +87,11 @@ export function toEsteemedEntity(subject: ItemEntity): EsteemedEntity {
 
   const claims = subject.claims ?? {};
 
-  const xnks = Object.values(claims)
-    .flat()
-    .map((c) => c.mainsnak)
-    .filter((s) => s.datavalue.type === "string")
-    .map((s) => stringify_snak_value(s));
+  // const xnks = Object.values(claims)
+  //   .flat()
+  //   .map((c) => c.mainsnak)
+  //   .filter((s) => s.datavalue.type === "string")
+  //   .map((s) => stringify_snak_value(s));
 
   const dobClaims = claims[P.DATE_OF_BIRTH];
 
