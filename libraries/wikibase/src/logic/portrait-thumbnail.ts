@@ -35,12 +35,21 @@ export async function refreshPortraitThumbnails(
   }
 }
 
+export function portraitFromCommonsPage(
+  subject: CommonsPage,
+  width: number,
+): Portrait {
+  return freshNewPortrait(subject, width);
+}
+
 function freshNewPortrait(
   subjectThumnail: CommonsPage | undefined,
   width: number,
 ): Portrait {
   const commonsPage = { ...subjectThumnail };
   const height = Math.ceil((width * 11) / 9);
+
+  // duplicated
   commonsPage.thumbnail ??= {
     height,
     source: `//placehold.co/${width}x${height}?text=soon`,
@@ -53,7 +62,7 @@ function freshNewPortrait(
     width: String(commonsPage.thumbnail.width),
   };
 
-  return { img };
+  return { alt: "tbd", img };
 }
 
 function inferScheme(source: string): string {

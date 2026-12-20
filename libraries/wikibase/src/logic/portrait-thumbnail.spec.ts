@@ -61,6 +61,7 @@ describe("PortraitThumbnail", () => {
         [
           {
             "portrait": {
+              "alt": "tbd",
               "img": {
                 "height": "0",
                 "src": "https://up.wm.org/wp/commons/thumb/a/Q9847.jpg",
@@ -73,6 +74,7 @@ describe("PortraitThumbnail", () => {
           },
           {
             "portrait": {
+              "alt": "tbd",
               "img": {
                 "height": "0",
                 "src": "https://up.wm.org/wp/commons/thumb/a/Q7840.jpg",
