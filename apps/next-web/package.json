@@ -34,6 +34,7 @@
     "@sveltejs/vite-devtools-svelte": "catalog:",
     "@sveltejs/vite-plugin-svelte": "catalog:",
     "@types/cytoscape-dagre": "^2.3.4",
-    "@vitejs/devtools": "catalog:"
+    "@vitejs/devtools": "catalog:",
+    "svelte": "catalog:"
   }
 }
