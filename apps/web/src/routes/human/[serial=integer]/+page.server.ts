@@ -1,11 +1,11 @@
-import { error, redirect } from "@sveltejs/kit";
 import { DataFetcher, wikiHumanToIndividual } from "@accomplishedh/wikibase";
 import { refresh_portrait_thumbs_in_place } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
+import { error, redirect } from "@sveltejs/kit";
 
 import type { FormDataHuman } from "#lib/data/utils.js";
 
-import { isGary } from "#lib/utils.js";
 import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
+import { isGary } from "#lib/utils.js";
 
 import type { Actions, PageServerLoad } from "./$types";
 
@@ -25,57 +25,17 @@ export const load: PageServerLoad = async (ctx) => {
 
   const df = new DataFetcher(ctx.fetch);
 
-  const really_just_the_subject = [wh_subject];
+  const human = { ...wh_subject };
 
-  void refresh_portrait_thumbs_in_place(
-    df,
-    really_just_the_subject.map(wikiHumanToIndividual),
-    250,
-  );
+  const ei = wikiHumanToIndividual(human);
 
-  const human = really_just_the_subject.at(0)!;
+  if (!ei.portrait) {
+    throw new Error("no portrait");
+  }
 
-  // refresh_portrait_thumbs_in_place(df, [human], 250);
+  void (await refresh_portrait_thumbs_in_place(df, [ei], 250));
 
-  // const mappedIndividuals = [wh_subject].map(wikiHumanToIndividual);
-
-  // const fetched_subject_portrait = await fetch_freshest_portraits(
-  //   df,
-  //   mappedIndividuals,
-  //   250,
-  // );
-
-  // const human = fetched_subject_portrait.map(toBasics).at(0)! as WikiHuman;
-
-  // const fhf = await fetch_freshest_portraits(df, [human].map(w2b), 250);
-
-  // const human = fetched_subject_portrait
-  //   .map<WikiHuman>((e) => {
-  //     const entity: ItemEntity = e.wb;
-  //     const portrait = e.portrait ?? { img: { src: "tbd" } };
-  //     const m: WikiHuman = {
-  //       id: "",
-  //       dob: "",
-  //       era: "",
-  //       yob: "",
-  //       name: "",
-  //       death: "",
-  //       serial: "",
-  //       osfName: "",
-  //       knownFor: "",
-  //       props: [],
-  //       adultbasic: "",
-  //       portrait,
-  //       adultregion: "",
-  //       inventory: "",
-  //       entity,
-  //       sr: undefined,
-  //     };
-  //     return m;
-  //   })
-  //   .at(0)!;
-
-  // await refresh_portrait_thumbs_in_place(df, [human].map(w2b), 250);
+  human.portrait = ei.portrait;
 
   return {
     admin,
