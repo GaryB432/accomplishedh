@@ -422,6 +422,9 @@ importers:
       '@sveltejs/vite-plugin-svelte':
         specifier: 'catalog:'
         version: 7.3.3(svelte@5.62.0(@typescript-eslint/types@8.76.0))(vite@8.4.4)
+      svelte:
+        specifier: ^5.62.0
+        version: 5.62.0(@typescript-eslint/types@8.76.0)
 
   libraries/shared: {}
 
