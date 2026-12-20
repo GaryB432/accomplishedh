@@ -1,0 +1,87 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Translators > individualToWikiHuman 1`] = `
+{
+  "adultbasic": "N/A",
+  "adultregion": "N/A",
+  "death": "N/A",
+  "dob": "11-07",
+  "entity": {
+    "id": "Q366285",
+    "type": "item",
+  },
+  "era": "N/A",
+  "id": "{"id":"Q366285","type":"item"}",
+  "inventory": [
+    "Lit.West",
+  ],
+  "knownFor": "a French symbolist writer. His family called him Mathias",
+  "name": "Auguste Villiers de l'Isle-Adam",
+  "osfName": "N/A",
+  "portrait": {
+    "above": "Auguste Villiers de l'Isle-Adam",
+    "caption": "Auguste Villiers de l'Isle-Adam in 1886",
+    "img": {
+      "alt": "Auguste Villiers de l'Isle-Adam in 1886",
+      "decoding": "async",
+      "height": "307",
+      "src": "//upload.wikimedia.org/wikipedia/commons/thumb/4/42/sle-Adam.jpg",
+      "width": "220",
+    },
+  },
+  "props": [
+    {
+      "name": "Language",
+      "seq": 2,
+      "source": "wikimedia",
+      "value": "French",
+    },
+  ],
+  "serial": "",
+  "sr": {
+    "ns": -1,
+    "pageid": 0,
+    "size": 0,
+    "snippet": "",
+    "timestamp": "1959-05-20T00:00:00Z",
+    "title": "N/A",
+    "wordcount": 0,
+  },
+  "yob": "1838",
+}
+`;
+
+exports[`Translators > wikiHumanToIndividual 1`] = `
+{
+  "dob": "11-07",
+  "images": [
+    {
+      "caption": "SPECIMEN",
+      "size": 0,
+      "src": "tbd.com",
+    },
+  ],
+  "inventory": [
+    "Lit",
+  ],
+  "knownFor": "a French symbolist writer. His family called him Mathias",
+  "name": "Auguste Villiers de l'Isle-Adam",
+  "portrait": {
+    "above": "Auguste Villiers de l'Isle-Adam",
+    "caption": "Auguste Villiers de l'Isle-Adam in 1886",
+    "img": {
+      "alt": "Auguste Villiers de l'Isle-Adam in 1886",
+      "decoding": "async",
+      "height": "307",
+      "src": "//upload.wikimedia.org/wikipedia/commons/thumb/4/42/sle-Adam.jpg",
+      "width": "220",
+    },
+  },
+  "serial": undefined,
+  "wb": {
+    "id": "Q366285",
+    "type": "item",
+  },
+  "yob": "1838",
+}
+`;

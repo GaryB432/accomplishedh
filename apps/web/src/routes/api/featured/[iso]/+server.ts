@@ -1,6 +1,6 @@
 import { error } from "@sveltejs/kit";
-import { DataFetcher, w2b } from "@accomplishedh/wikibase";
 import { isValidISO8601, type WikiHuman } from "@accomplishedh/shared";
+import { DataFetcher, wikiHumanToIndividual } from "@accomplishedh/wikibase";
 import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 
 import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
@@ -33,11 +33,11 @@ export const GET: RequestHandler = async (ctx) => {
     console.error(`Failed to fetch featured humans for ${iso}:`, e);
   }
 
-  await refreshPortraitThumbnails(
+  void (await refreshPortraitThumbnails(
     new DataFetcher(ctx.fetch),
-    featureds.map(w2b),
+    featureds.map(wikiHumanToIndividual),
     width,
-  );
+  ));
 
   const headers = new Headers([
     ["content-type", "application/json;charset=UTF-8"],

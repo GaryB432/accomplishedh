@@ -51,7 +51,7 @@ describe("PortraitThumbnail", () => {
         wb: { id, type: "item" },
       };
     });
-    await refreshPortraitThumbnails(new DataFetcher(rfetch), subjects, 220);
+    await refreshPortraitThumbnails(new DataFetcher(rfetch), subjects, 250);
     expect(subjects.map((s) => ({ portrait: s.portrait, wb: { id: s.wb.id } })))
       .toMatchInlineSnapshot(`
         [
@@ -60,7 +60,7 @@ describe("PortraitThumbnail", () => {
               "img": {
                 "height": "0",
                 "src": "https://up.wm.org/wp/commons/thumb/a/Q9847.jpg",
-                "width": "220",
+                "width": "250",
               },
             },
             "wb": {
@@ -72,7 +72,7 @@ describe("PortraitThumbnail", () => {
               "img": {
                 "height": "0",
                 "src": "https://up.wm.org/wp/commons/thumb/a/Q7840.jpg",
-                "width": "220",
+                "width": "250",
               },
             },
             "wb": {
@@ -96,7 +96,7 @@ function commonsPagesResponse(qids: ItemId[]): CommonsResponse {
             thumbnail: {
               height: 0,
               source: `https://up.wm.org/wp/commons/thumb/a/${title}.jpg`,
-              width: 220,
+              width: 250,
             },
             title,
           };
