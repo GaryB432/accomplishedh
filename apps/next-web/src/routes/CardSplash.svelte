@@ -1,17 +1,13 @@
 <script lang="ts">
-  import type { ItemEntity } from "@accomplishedh/wikibase";
-  import type { AccomplishedHuman } from "@accomplishedh/shared";
-
   import { onMount } from "svelte";
   import { resolve } from "$app/paths";
 
-  import Headshot from "#lib/components/Headshot.svelte";
-  import { fromDictionary } from "#lib/wikibase/utils.js";
+  import type { EsteemedEntity } from "#lib/wikibase/utils.ts";
 
-  type WikiHumanLike = AccomplishedHuman & { wb: ItemEntity };
+  import Headshot from "#lib/components/Headshot.svelte";
 
   type Props = {
-    fellas: WikiHumanLike[];
+    fellas: EsteemedEntity[];
   };
 
   let { fellas }: Props = $props();
@@ -27,37 +23,26 @@
   let topSix = $derived(fellas.slice(0, 6));
 </script>
 
-{#each topSix as df, index (df.wb.id)}
+{#each topSix as he, index (he.wb.id)}
   <a
     class={{ flier: true, "person-card": true, wayout }}
     style="--animate-order: {index};"
-    href={resolve("/human/[id]", { id: df.wb.id })}
+    href={resolve("/human/[id]", he.wb)}
   >
     <span class="rank" aria-hidden="true">
       {String(index + 1).padStart(2, "0")}
     </span>
     <span class="portrait">
-      <Headshot subject={{ ...df.wb, type: "item" }} />
+      <Headshot subject={he.wb} />
     </span>
     <span class="person-copy">
-      <span class="person-name">{df.name}</span>
-      {#if fromDictionary(df.wb.descriptions)}
-        <span class="person-description">
-          {fromDictionary(df.wb.descriptions)}
-        </span>
-      {/if}
+      <span class="person-name">{he.name}</span>
+      <span class="person-description">
+        {he.knownFor}
+      </span>
     </span>
   </a>
 {/each}
-<button
-  type="button"
-  aria-pressed={wayout}
-  onclick={() => {
-    wayout = !wayout;
-  }}
->
-  🎉
-</button>
 
 <style>
   .person-card {
@@ -153,20 +138,5 @@
     transition:
       opacity 0s,
       transform 0s;
-  }
-
-  button[aria-pressed="true"] {
-    background-color: #ddd;
-    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.3);
-    transform: translateY(2px);
-  }
-
-  button {
-    grid-column: 2;
-    max-width: fit-content;
-    justify-self: center;
-    padding: 10px 20px;
-    cursor: pointer;
-    transition: all 0.2s ease;
   }
 </style>

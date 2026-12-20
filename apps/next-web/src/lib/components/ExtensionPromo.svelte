@@ -86,6 +86,7 @@
     display: none;
     align-items: center;
     flex-direction: column;
+    background: var(--surface);
   }
   a.install,
   .unknown-ua {
