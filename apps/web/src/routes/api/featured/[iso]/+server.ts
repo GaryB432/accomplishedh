@@ -13,7 +13,6 @@ export const GET: RequestHandler = async (ctx) => {
     10,
   );
 
-  const df = new DataFetcher(ctx.fetch);
   const dataService = await FeDataSvc.create(ctx.fetch);
   const fullISO =
     ctx.params.iso === "today" ? ctx.locals.todayISO : ctx.params.iso;
