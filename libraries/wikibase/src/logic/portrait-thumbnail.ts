@@ -7,7 +7,6 @@ export async function refreshPortraitThumbnails(
   df: IDataFetcher,
   humans: Pick<EsteemedIndividual, "wb" | "portrait">[],
   width: number,
-  // fun: boolean,
 ): Promise<void> {
   const filteredEntityIds = humans
     .filter((h) => h.wb && h.wb.id)

@@ -38,27 +38,6 @@ export const GET: RequestHandler = async (ctx) => {
     featureds.map(wikiHumanToIndividual),
     width,
   ));
-  // await refresh_portrait_thumbs_in_place(df, featureds.map(w2b), width);
-
-  // const portraited_eis = await fetch_freshest_portraits(
-  //   df,
-  //   featureds.map(wikiHumanToIndividual),
-  //   width,
-  // );
-
-  // featureds = portraited_eis.map((ei) => {
-  //   return individualToWikiHuman(ei);
-  // });
-
-  // featureds.forEach((f) => {
-  //   f.props = [];
-  //   // f.knownFor = "kinda fun";
-  // });
-
-  // console.log(
-  //   dfd.map((e) => e.portrait),
-  //   "ftw",
-  // );
 
   const headers = new Headers([
     ["content-type", "application/json;charset=UTF-8"],

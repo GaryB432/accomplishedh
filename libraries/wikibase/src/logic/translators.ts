@@ -74,7 +74,7 @@ const inventoryFromFow = new Map(
 );
 
 export function individualToWikiHuman(ei: EsteemedIndividual): WikiHuman {
-  const w: WikiHuman = {
+  return {
     ...toBasics(ei),
     adultbasic: "N/A",
     adultregion: "N/A",
@@ -100,7 +100,6 @@ export function individualToWikiHuman(ei: EsteemedIndividual): WikiHuman {
       wordcount: 0,
     },
   };
-  return w;
 }
 
 export function toBasics(ei: EsteemedIndividual): WHBasics {
@@ -110,29 +109,13 @@ export function toBasics(ei: EsteemedIndividual): WHBasics {
   const inventory = ei.inventory.map((v) => inventoryFromFow.get(v)!);
 
   return {
-    // adultbasic: "France",
-    // adultregion: "F.Isle",
-    // death: "1889-08-19T00:00:00.000Z",
     dob: ei.dob, // ensure the format is not iso or ?
     entity,
-    // era: "1800+",
     id: JSON.stringify(ei.wb),
     inventory,
     knownFor: ei.knownFor,
     name: ei.name,
-    // osfName: "Villiers de L'Isle Adam, Auguste",
     portrait,
-    // props: [],
-    // serial: "14215",
-    // sr: {
-    //   ns: 0,
-    //   pageid: 883793,
-    //   size: 13450,
-    //   snippet: "",
-    //   timestamp: "2022-01-03T06:41:07Z",
-    //   title: "Auguste Villiers de l'Isle-Adam",
-    //   wordcount: 1657,
-    // },
     yob: ei.yob,
   };
 }
