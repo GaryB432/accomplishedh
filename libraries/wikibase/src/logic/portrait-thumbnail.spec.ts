@@ -4,7 +4,7 @@ import { type EsteemedIndividual } from "@accomplishedh/shared";
 
 import { USER_AGENT } from "../constants";
 import { DataFetcher } from "../data/Fetcher";
-import { refresh_portrait_thumbs_in_place } from "./portrait-thumbnail";
+import { refreshPortraitThumbnails } from "./portrait-thumbnail";
 import {
   type CommonsPage,
   type CommonsPages,
@@ -51,11 +51,7 @@ describe("PortraitThumbnail", () => {
         wb: { id, type: "item" },
       };
     });
-    await refresh_portrait_thumbs_in_place(
-      new DataFetcher(rfetch),
-      subjects,
-      250,
-    );
+    await refreshPortraitThumbnails(new DataFetcher(rfetch), subjects, 250);
     expect(subjects.map((s) => ({ portrait: s.portrait, wb: { id: s.wb.id } })))
       .toMatchInlineSnapshot(`
         [

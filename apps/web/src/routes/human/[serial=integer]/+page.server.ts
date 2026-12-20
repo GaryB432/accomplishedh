@@ -1,6 +1,6 @@
 import { error, redirect } from "@sveltejs/kit";
 import { DataFetcher, wikiHumanToIndividual } from "@accomplishedh/wikibase";
-import { refresh_portrait_thumbs_in_place } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
+import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 
 import type { FormDataHuman } from "#lib/data/utils.js";
 
@@ -33,7 +33,7 @@ export const load: PageServerLoad = async (ctx) => {
     throw new Error("no portrait");
   }
 
-  void (await refresh_portrait_thumbs_in_place(df, [ei], 250));
+  void (await refreshPortraitThumbnails(df, [ei], 250));
 
   human.portrait = ei.portrait;
 

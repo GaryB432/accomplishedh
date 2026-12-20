@@ -3,7 +3,7 @@ import { type EsteemedIndividual, type Portrait } from "@accomplishedh/shared";
 import type { CommonsPage } from "../types";
 import type { IDataFetcher } from "../data/Fetcher";
 
-export async function refresh_portrait_thumbs_in_place(
+export async function refreshPortraitThumbnails(
   df: IDataFetcher,
   humans: Pick<EsteemedIndividual, "wb" | "portrait">[],
   width: number,
