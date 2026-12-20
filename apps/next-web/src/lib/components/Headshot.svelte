@@ -26,6 +26,9 @@
   {#await fetchThumbnails}
     hang on
   {:then headshotResponse}
+    {Object.keys(headshotResponse.query.pages)}
+    <!-- 
+
     {@const { pages } = headshotResponse.query}
     {@const me = firstAndOnly(pages)}
     {#if me && me.thumbnail}
@@ -36,6 +39,9 @@
         width={thumbnail.width}
         alt=""
       />
-    {/if}
+
+      {/if}
+
+       -->
   {/await}
 {/if}

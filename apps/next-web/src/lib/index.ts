@@ -3,6 +3,7 @@
 import { error } from "@sveltejs/kit";
 import { sleep } from "@accomplishedh/shared";
 
+/** @deprecated use the DataFetcher */
 export async function sleepyFetch<T>(
   input: Request | string | URL,
   init?: RequestInit,

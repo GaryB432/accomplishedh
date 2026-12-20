@@ -64,7 +64,7 @@
             <a class="install-icon" href={info.storeUrl ?? "#"}>
               <img
                 alt="Install"
-                class:available={info.storeUrl}
+                class={{ available: !!info.storeUrl }}
                 src={`/extension/browser/${info.browser}_64x64.png`}
                 title={info.storeUrl ? "Store Listing" : "Coming Soon"}
               />
