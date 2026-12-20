@@ -87,6 +87,7 @@ describe("", () => {
   test("", () => {
     expect(nextHighest(0, ws)).toEqual(20);
     expect(nextHighest(250, ws)).toEqual(250);
+    expect(nextHighest(110, ws)).toEqual(120);
     expect(nextHighest(251, ws)).toEqual(330);
     expect(nextHighest(Number.MAX_SAFE_INTEGER, ws)).toEqual(ws.at(-1));
   });
