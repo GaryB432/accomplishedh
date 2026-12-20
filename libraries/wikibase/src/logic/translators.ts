@@ -1,4 +1,9 @@
-import type { EsteemedIndividual, WikiHuman } from "@accomplishedh/shared";
+import type { FowRootCategoryV1 } from "@accomplishedh/shared/lib/dto.types.js";
+import type {
+  EsteemedIndividual,
+  WHBasics,
+  WikiHuman,
+} from "@accomplishedh/shared";
 
 import type { ItemEntity, LanguageDictionary } from "../types.js";
 
@@ -53,20 +58,99 @@ export function firstClaimString(
   return ps.at(0);
 }
 
-export function w2b(wh: WikiHuman): EsteemedIndividual {
-  const martin: EsteemedIndividual = {
-    dob: "1851-03-16",
-    images: [],
-    inventory: ["Science"],
-    knownFor: "One of the founders of virology",
-    name: "Martinus Beijerinck",
-    serial: "631",
-    wb: {
-      id: "Q25539274",
-      type: "item",
-    },
-    yob: "1851",
-  };
+const cats: [string, FowRootCategoryV1][] = [
+  ["Art.West", "Art"],
+  ["Lit.West", "Lit"],
+  ["Music.West", "Music"],
+  ["Science", "Science"],
+];
 
-  return martin;
+const fowFromString = new Map(cats);
+
+const inventoryFromFow = new Map(
+  cats.map(([n, frc]) => {
+    return [frc, n];
+  }),
+);
+
+export function individualToWikiHuman(ei: EsteemedIndividual): WikiHuman {
+  return {
+    ...toBasics(ei),
+    adultbasic: "N/A",
+    adultregion: "N/A",
+    death: "N/A",
+    era: "N/A",
+    osfName: "N/A",
+    props: [
+      {
+        name: "Language",
+        seq: 2,
+        source: "wikimedia",
+        value: "French",
+      },
+    ],
+    serial: ei.serial ?? "",
+    sr: {
+      ns: -1,
+      pageid: 0,
+      size: 0,
+      snippet: "",
+      timestamp: "1959-05-20T00:00:00Z",
+      title: "N/A",
+      wordcount: 0,
+    },
+  };
+}
+
+export function toBasics(ei: EsteemedIndividual): WHBasics {
+  const entity = ei.wb;
+  const portrait = ei.portrait ?? { img: { src: "missing portrait jfyt5" } };
+
+  const inventory = ei.inventory.map((v) => inventoryFromFow.get(v)!);
+
+  return {
+    dob: ei.dob, // ensure the format is not iso or ?
+    entity,
+    id: JSON.stringify(ei.wb),
+    inventory,
+    knownFor: ei.knownFor,
+    name: ei.name,
+    portrait,
+    yob: ei.yob,
+  };
+}
+
+export function wikiHumanToIndividual(wh: WHBasics): EsteemedIndividual {
+  const wb = wh.entity;
+
+  if (!wb) {
+    throw new Error("no wb provided");
+  }
+
+  const { dob, knownFor, name, portrait, yob } = wh;
+
+  const flattenedInventory = Array.isArray(wh.inventory)
+    ? wh.inventory
+    : [wh.inventory];
+  const inventory: FowRootCategoryV1[] = flattenedInventory.map((v) =>
+    fowFromString.get(v ?? "Art")!,
+  );
+
+  return {
+    dob: dob ?? "unknown dob",
+    images: [
+      {
+        caption: "SPECIMEN",
+        size: 0,
+        src: "tbd.com",
+      },
+    ],
+    inventory,
+    knownFor,
+    name,
+    portrait,
+    serial: undefined,
+    wb,
+    yob,
+  };
 }

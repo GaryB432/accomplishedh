@@ -1,20 +1,24 @@
 import type { Laureate } from "./nobel.types.js";
 
-export interface EuroHuman {
+export interface EuroBasics {
   id: string;
   dob: string;
-  era: string;
   yob: string;
   name: string;
+  knownFor: string;
+  portrait: Portrait;
+  inventory: string | string[];
+}
+
+export interface EuroHuman extends EuroBasics {
+  id: string;
+  era: string;
   death: string;
   serial: string;
   osfName: string;
-  knownFor: string;
   props: Property[];
   adultbasic: string;
-  portrait: Portrait;
   adultregion: string;
-  inventory: string | string[];
   nobel?:
     | undefined
     | {
@@ -58,12 +62,14 @@ export interface Property {
   source: "ha" | "osf" | "wikimedia";
 }
 
-export interface WikiHuman extends EuroHuman {
+export interface WHBasics extends EuroBasics {
   entity?: {
     id: string;
     type: "item";
   };
 }
+
+export interface WikiHuman extends EuroHuman, WHBasics {}
 
 // tested here. copied to apps/extension/src/scripts/sw.ts
 export function diffCount(newIds: string[], savedIds: string[]): number {
@@ -208,4 +214,14 @@ async function* simulateDataSource(): AsyncGenerator<number> {
   }
 }
 
-// processBatches();
+export function nextHighest(
+  target_width: number,
+  available_widths: number[],
+): number {
+  for (const wcheck of available_widths) {
+    if (wcheck >= target_width) {
+      return wcheck;
+    }
+  }
+  return available_widths.at(-1) ?? Number.MAX_SAFE_INTEGER;
+}

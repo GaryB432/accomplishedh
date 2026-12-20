@@ -1,5 +1,5 @@
 import { error, redirect } from "@sveltejs/kit";
-import { DataFetcher, w2b } from "@accomplishedh/wikibase";
+import { DataFetcher, wikiHumanToIndividual } from "@accomplishedh/wikibase";
 import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 
 import type { FormDataHuman } from "#lib/data/utils.js";
@@ -16,18 +16,26 @@ export const load: PageServerLoad = async (ctx) => {
     error(500, "No Featureds");
   }
   const featured = fhs ? fhs.map((fh) => fh.human) : [];
-  const human = await dataService.getHuman(ctx.params.serial);
+  const wh_subject = await dataService.getHuman(ctx.params.serial);
 
-  if (!human) {
+  if (!wh_subject) {
     error(404, "Not found");
   }
   const admin = isGary(ctx.locals);
 
-  await refreshPortraitThumbnails(
-    new DataFetcher(ctx.fetch),
-    [human].map(w2b),
-    220,
-  );
+  const df = new DataFetcher(ctx.fetch);
+
+  const human = { ...wh_subject };
+
+  const ei = wikiHumanToIndividual(human);
+
+  if (!ei.portrait) {
+    throw new Error("no portrait");
+  }
+
+  void (await refreshPortraitThumbnails(df, [ei], 250));
+
+  human.portrait = ei.portrait;
 
   return {
     admin,

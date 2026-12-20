@@ -76,7 +76,7 @@ export class DataFetcher implements IDataFetcher {
 
   public async fetchCommonsPages(
     ids: Record<string, unknown> | string[],
-    width = 200,
+    width: number,
   ): Promise<CommonsPages> {
     const idList = Array.isArray(ids) ? ids : Object.keys(ids);
     if (idList.length === 0) {
