@@ -1,7 +1,10 @@
-import type { PropertyEntity } from "@accomplishedh/wikibase";
+import type { ItemEntity, PropertyEntity } from "@accomplishedh/wikibase";
 
 import { error } from "@sveltejs/kit";
 import { DataFetcher } from "@accomplishedh/wikibase/data/Fetcher";
+import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
+
+import { toEsteemedEntity } from "#lib/wikibase/utils.ts";
 
 import type { PageLoad, PageLoadEvent } from "./$types";
 
@@ -16,8 +19,19 @@ export const load: PageLoad = async (ctx: PageLoadEvent) => {
   if (!subjects) {
     error(404, "Page not found");
   }
-
   const subject = subjects[id];
+
+  if (subject.type !== "item") {
+    error(404, "Page not found");
+  }
+
+  const entity = toEsteemedEntity(subject);
+
+  void (await refreshPortraitThumbnails(
+    new DataFetcher(ctx.fetch),
+    [entity],
+    250,
+  ));
 
   let wikibaseProperties: PropertyEntity[] = [];
 
@@ -36,6 +50,7 @@ export const load: PageLoad = async (ctx: PageLoadEvent) => {
   const featureds = (await ctx.parent()).featureds;
 
   return {
+    entity,
     featureds,
     subject,
     wikibaseProperties,

@@ -10,7 +10,7 @@
 
   let { data }: PageProps = $props();
 
-  let { featureds, subject } = $derived(data);
+  let { entity, featureds, subject } = $derived(data);
 
   let subjectLabel = $derived(fromDictionary(subject.labels));
 </script>
@@ -21,7 +21,7 @@
     <EntityDescription {subject} />
     <div class="mid">
       <div>
-        <Headshot {subject} width={300} />
+        <Headshot {entity} />
         <FeaturedToday {featureds} />
       </div>
       <div>
