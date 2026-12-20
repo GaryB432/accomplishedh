@@ -14,7 +14,7 @@ import {
 
 const couplaQids = ["Q9847", "Q7840"];
 
-function rfetch(
+function limited_fetch(
   input: Request | string | URL,
   init?: RequestInit,
 ): Promise<Response> {
@@ -51,7 +51,11 @@ describe("PortraitThumbnail", () => {
         wb: { id, type: "item" },
       };
     });
-    await refreshPortraitThumbnails(new DataFetcher(rfetch), subjects, 250);
+    await refreshPortraitThumbnails(
+      new DataFetcher(limited_fetch),
+      subjects,
+      250,
+    );
     expect(subjects.map((s) => ({ portrait: s.portrait, wb: { id: s.wb.id } })))
       .toMatchInlineSnapshot(`
         [

@@ -1,3 +1,5 @@
+import { nextHighest } from "@accomplishedh/shared";
+
 import type { Claim, WikibaseConfig } from "../types.js";
 
 export type EntityPropertyName =
@@ -103,6 +105,15 @@ export function thumbnail_query_url(
   titles: (Claim | string)[],
   size: number,
 ): string {
+  // action=query
+  // prop=imageinfo
+  // iiprop=url
+  // iiurlwidth=250
+  const adjustedSize = nextHighest(
+    size,
+    [20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840],
+  );
+
   const url = new URL(urlsBases.wikidata);
   url.searchParams.append("action", "query");
   url.searchParams.append(
@@ -110,7 +121,7 @@ export function thumbnail_query_url(
     titles.filter((m) => typeof m === "string").join("|"),
   );
   url.searchParams.append("prop", "pageimages");
-  url.searchParams.append("pithumbsize", `${size}`);
+  url.searchParams.append("pithumbsize", `${adjustedSize}`);
   url.searchParams.append("format", "json");
   url.searchParams.append("origin", "*");
 

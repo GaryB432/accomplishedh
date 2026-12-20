@@ -1,7 +1,11 @@
 import { error } from "@sveltejs/kit";
 import { isValidISO8601, type WikiHuman } from "@accomplishedh/shared";
-import { DataFetcher, wikiHumanToIndividual } from "@accomplishedh/wikibase";
 import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
+import {
+  DataFetcher,
+  individualToWikiHuman,
+  wikiHumanToIndividual,
+} from "@accomplishedh/wikibase";
 
 import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
 
@@ -12,6 +16,7 @@ export const GET: RequestHandler = async (ctx) => {
     ctx.url.searchParams.get("thumbnail_width") ?? "110",
     10,
   );
+
   const dataService = await FeDataSvc.create(ctx.fetch);
   const fullISO =
     ctx.params.iso === "today" ? ctx.locals.todayISO : ctx.params.iso;
@@ -33,11 +38,15 @@ export const GET: RequestHandler = async (ctx) => {
     console.error(`Failed to fetch featured humans for ${iso}:`, e);
   }
 
+  const individualFeaturedHumans = featureds.map(wikiHumanToIndividual);
+
   void (await refreshPortraitThumbnails(
     new DataFetcher(ctx.fetch),
-    featureds.map(wikiHumanToIndividual),
+    individualFeaturedHumans,
     width,
   ));
+
+  featureds = individualFeaturedHumans.map(individualToWikiHuman);
 
   const headers = new Headers([
     ["content-type", "application/json;charset=UTF-8"],

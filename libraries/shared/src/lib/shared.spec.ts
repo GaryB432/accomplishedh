@@ -4,6 +4,7 @@ import {
   batchify,
   diffCount,
   firstAndOnly,
+  nextHighest,
   padSerialForKey,
   shardKeyFor,
 } from "./shared";
@@ -78,5 +79,16 @@ describe("batches", () => {
       ['A', 'B'], ['C', 'D'], ['E', 'F'], ['G', 'H'], ['I', 'J'], ['K', 'L'], ['M', 'N'],
       ['O', 'P'], ['Q', 'R'], ['S', 'T'], ['U', 'V'], ['W', 'X'], ['Y', 'Z']
     ]);
+  });
+});
+
+describe("", () => {
+  const ws = [20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840];
+  test("", () => {
+    expect(nextHighest(0, ws)).toEqual(20);
+    expect(nextHighest(250, ws)).toEqual(250);
+    expect(nextHighest(110, ws)).toEqual(120);
+    expect(nextHighest(251, ws)).toEqual(330);
+    expect(nextHighest(Number.MAX_SAFE_INTEGER, ws)).toEqual(ws.at(-1));
   });
 });
