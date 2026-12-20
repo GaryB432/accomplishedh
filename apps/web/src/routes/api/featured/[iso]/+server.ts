@@ -1,10 +1,7 @@
-import { isValidISO8601, type WikiHuman } from "@accomplishedh/shared";
-import {
-  DataFetcher,
-  wikiHumanToIndividual
-} from "@accomplishedh/wikibase";
-import { refresh_portrait_thumbs_in_place } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 import { error } from "@sveltejs/kit";
+import { isValidISO8601, type WikiHuman } from "@accomplishedh/shared";
+import { DataFetcher, wikiHumanToIndividual } from "@accomplishedh/wikibase";
+import { refresh_portrait_thumbs_in_place } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 
 import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
 

@@ -1,11 +1,11 @@
+import { error, redirect } from "@sveltejs/kit";
 import { DataFetcher, wikiHumanToIndividual } from "@accomplishedh/wikibase";
 import { refresh_portrait_thumbs_in_place } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
-import { error, redirect } from "@sveltejs/kit";
 
 import type { FormDataHuman } from "#lib/data/utils.js";
 
-import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
 import { isGary } from "#lib/utils.js";
+import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
 
 import type { Actions, PageServerLoad } from "./$types";
 
