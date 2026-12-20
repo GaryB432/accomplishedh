@@ -1,10 +1,8 @@
 import {
-  DTO,
   type AccomplishedHuman,
   type EsteemedIndividual,
 } from "@accomplishedh/shared";
 import {
-  DataFetcher,
   WIKIDATA_PERSON_PROPERTIES as P,
   stringify_snak_value,
   timevalue,
@@ -35,7 +33,7 @@ export function fromDictionary(
   }
 }
 
-export function toAccomplishedH(
+function toAccomplishedH(
   subject: Pick<ItemEntity, "type" | "id" | "labels">,
 ): AccomplishedHuman {
   const name: string = fromDictionary(subject.labels) ?? subject.id;
@@ -45,17 +43,6 @@ export function toAccomplishedH(
     name,
     serial: undefined,
     wb: subject,
-  };
-}
-
-export function userDetailsToIndividual(
-  ud: DTO.UserDetails,
-): AccomplishedHuman {
-  return {
-    images: [],
-    name: ud.name,
-    serial: undefined,
-    wb: { id: ud.wb, type: "item" },
   };
 }
 
@@ -109,10 +96,13 @@ export function toEsteemedEntity(subject: ItemEntity): EsteemedEntity {
   const dobClaims = claims[P.DATE_OF_BIRTH];
 
   let dob = "N/A";
+  let yob = "N/A";
   if (dobClaims) {
     const dobc = dobClaims.at(0);
     if (dobc && dobc.mainsnak.datavalue.type === "time") {
-      dob = timevalue.isoFrom(dobc.mainsnak.datavalue).slice(0, 10);
+      const isoDateOfBirth = timevalue.isoFrom(dobc.mainsnak.datavalue);
+      dob = isoDateOfBirth.slice(0, 10);
+      yob = isoDateOfBirth.slice(0, 4);
     }
   }
 
@@ -122,6 +112,6 @@ export function toEsteemedEntity(subject: ItemEntity): EsteemedEntity {
     images: [],
     inventory: [],
     knownFor: achievements,
-    yob: "",
+    yob,
   };
 }

@@ -60,7 +60,7 @@ describe("Utils", () => {
           },
           "type": "item",
         },
-        "yob": "",
+        "yob": "1879",
       }
     `);
   });
