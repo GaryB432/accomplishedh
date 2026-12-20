@@ -1,47 +1,50 @@
 <script lang="ts">
-  import type { CommonsResponse, ItemEntity } from "@accomplishedh/wikibase";
+  import type { Portrait } from "@accomplishedh/shared";
 
-  import { firstAndOnly } from "@accomplishedh/shared";
+  import { type EsteemedEntity } from "#lib/wikibase/utils.ts";
 
-  import { sleepyFetch } from "#lib";
-  import { thumbnail_query_url } from "#lib/wikibase/urls.js";
+  function placeholderImage(width: number, height: number): Portrait {
+    return {
+      alt: "tbd",
+      img: {
+        height: String(height),
+        src: `https://placehold.co/${width}x${height}`,
+        width: String(width),
+      },
+    };
+  }
 
-  type Props = {
-    subject: ItemEntity;
-    width?: number;
-  };
+  type Thumbnail = { src: string; height: number; width: number };
 
-  let { subject, width = 400 }: Props = $props();
+  interface Props {
+    entity: EsteemedEntity;
+  }
 
-  const fetchThumbnails = $derived<Promise<CommonsResponse>>(
-    sleepyFetch<CommonsResponse>(
-      thumbnail_query_url([subject.id], width),
-      undefined,
-      0,
-    ),
+  let { entity }: Props = $props();
+
+  let portrait = $derived(
+    entity && entity.portrait ? entity.portrait : placeholderImage(240, 360),
   );
+
+  let { img } = $derived(portrait);
+  let thumbnail = $derived.by<Thumbnail>(() => {
+    return {
+      height: Number(img["height"]),
+      src: img["src"],
+      width: Number(img["width"]),
+    };
+  });
 </script>
 
-{#if fetchThumbnails}
-  {#await fetchThumbnails}
-    hang on
-  {:then headshotResponse}
-    {Object.keys(headshotResponse.query.pages)}
-    <!-- 
+<article>
+  {portrait?.caption}
+  <img {...thumbnail} alt={portrait.alt} />
+</article>
 
-    {@const { pages } = headshotResponse.query}
-    {@const me = firstAndOnly(pages)}
-    {#if me && me.thumbnail}
-      {@const { thumbnail } = me}
-      <img
-        src={thumbnail.source}
-        height={thumbnail.height}
-        width={thumbnail.width}
-        alt=""
-      />
-
-      {/if}
-
-       -->
-  {/await}
-{/if}
+<style>
+  article {
+    display: flex;
+    justify-content: center;
+    border: thin solid silver;
+  }
+</style>

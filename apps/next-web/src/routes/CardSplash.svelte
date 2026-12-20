@@ -33,7 +33,7 @@
       {String(index + 1).padStart(2, "0")}
     </span>
     <span class="portrait">
-      <Headshot subject={he.wb} />
+      <Headshot entity={he} />
     </span>
     <span class="person-copy">
       <span class="person-name">{he.name}</span>
