@@ -5,7 +5,7 @@ export type RequireOneField<T, K extends keyof T> = Partial<T> &
   Required<Pick<T, K>>;
 
 export type AccomplishedHuman = {
-  serial: string | undefined;
+  serial?: string | undefined;
   wb: { id: string; type: "item" };
   name: string;
   images: { caption: string; size: number; src: string }[];

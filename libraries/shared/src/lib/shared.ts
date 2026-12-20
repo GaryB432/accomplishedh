@@ -50,6 +50,7 @@ export interface Life {
 }
 
 export interface Portrait {
+  alt: string | undefined;
   above?: string | undefined;
   img: Record<string, string>;
   caption?: string | undefined;
