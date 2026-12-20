@@ -59,12 +59,3 @@ export const GET: RequestHandler = async (ctx) => {
     statusText: "OK",
   });
 };
-
-async function updatePortraitsToSize(
-  df: IDataFetcher,
-  featureds: WikiHuman[],
-  width: number,
-) {
-  console.log(width);
-  await refreshPortraitThumbnails(df, featureds.map(w2b), width);
-}

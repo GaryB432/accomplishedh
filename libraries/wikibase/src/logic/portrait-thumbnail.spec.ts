@@ -51,7 +51,11 @@ describe("PortraitThumbnail", () => {
         wb: { id, type: "item" },
       };
     });
-    await refreshPortraitThumbnails(new DataFetcher(rfetch), subjects, 250);
+    await refreshPortraitThumbnails(
+      new DataFetcher(limited_fetch),
+      subjects,
+      250,
+    );
     expect(subjects.map((s) => ({ portrait: s.portrait, wb: { id: s.wb.id } })))
       .toMatchInlineSnapshot(`
         [
