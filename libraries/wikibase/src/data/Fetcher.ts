@@ -99,6 +99,9 @@ export class DataFetcher implements IDataFetcher {
       }
 
       const pages = Object.values(resp.query.pages).reduce((a, page) => {
+        if (page.title && !page.title.startsWith("Q")) {
+          throw new Error("unexpected title ", { cause: page });
+        }
         const entityPage = page as CommonsItemEntity;
         entityPage.id = entityPage.title; // hang on.  is the title reliably the QID?
         a[entityPage.id] = entityPage;

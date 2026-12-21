@@ -110,7 +110,7 @@ function commonsPagesResponse(ids: ItemId[]): CommonsResponse {
               source: `https://up.wm.org/wp/commons/thumb/a/${id}.jpg`,
               width: 250,
             },
-            title: `med pic of ${id}`,
+            title: id, // `med pic of ${id}`,
             type: "item",
           };
         })
