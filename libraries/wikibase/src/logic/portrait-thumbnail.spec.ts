@@ -64,7 +64,7 @@ describe("PortraitThumbnail", () => {
         [
           {
             "portrait": {
-              "caption": undefined,
+              "above": undefined,
               "img": {
                 "height": "306",
                 "src": "https://placehold.co/250x306?text=soon",
@@ -77,7 +77,7 @@ describe("PortraitThumbnail", () => {
           },
           {
             "portrait": {
-              "caption": undefined,
+              "above": undefined,
               "img": {
                 "height": "306",
                 "src": "https://placehold.co/250x306?text=soon",
@@ -95,42 +95,14 @@ describe("PortraitThumbnail", () => {
 
 describe("commonsPagesResponse portraits", () => {
   test("commonsPagesResponse", () => {
-    const m = commonsPagesResponse(couplaQids);
-
-    expect(m).toMatchInlineSnapshot(`
-      {
-        "batchcomplete": "",
-        "query": {
-          "pages": {
-            "500": {
-              "ns": 0,
-              "pageid": 500,
-              "thumbnail": {
-                "height": 0,
-                "source": "https://up.wm.org/wp/commons/thumb/a/Q9847x250.jpg",
-                "width": 250,
-              },
-              "title": "med pic of Q9847",
-            },
-            "501": {
-              "ns": 0,
-              "pageid": 501,
-              "thumbnail": {
-                "height": 0,
-                "source": "https://up.wm.org/wp/commons/thumb/a/Q7840x250.jpg",
-                "width": 250,
-              },
-              "title": "med pic of Q7840",
-            },
-          },
-        },
-      }
-    `);
-    const tt = Object.values(m.query.pages).map(portraitFromCommonsPage);
-    expect(tt).toMatchInlineSnapshot(`
+    expect(
+      Object.values(commonsPagesResponse(couplaQids).query.pages).map(
+        portraitFromCommonsPage,
+      ),
+    ).toMatchInlineSnapshot(`
       [
         {
-          "caption": "med pic of Q9847",
+          "above": "med pic of Q9847",
           "img": {
             "height": "0",
             "src": "https://up.wm.org/wp/commons/thumb/a/Q9847x250.jpg",
@@ -138,7 +110,7 @@ describe("commonsPagesResponse portraits", () => {
           },
         },
         {
-          "caption": "med pic of Q7840",
+          "above": "med pic of Q7840",
           "img": {
             "height": "0",
             "src": "https://up.wm.org/wp/commons/thumb/a/Q7840x250.jpg",
@@ -147,8 +119,6 @@ describe("commonsPagesResponse portraits", () => {
         },
       ]
     `);
-
-    // const ss = portraitFromCommonsPage(tt,220)
   });
 });
 
@@ -158,7 +128,6 @@ function commonsPagesResponse(qids: ItemId[]): CommonsResponse {
     query: {
       pages: qids
         .map<CommonsPage>((qq, n) => {
-          // const title = ``
           return {
             ns: 0,
             pageid: 500 + n,

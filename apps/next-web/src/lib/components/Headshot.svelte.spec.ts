@@ -56,13 +56,14 @@ describe("Headshot", () => {
     await expect.element(hs).toHaveAttribute("src", src);
   });
 
-  it("renders with claims", async () => {
+  it("renders with caption", async () => {
     const sut = { ...specimen };
-    sut.entity.wb.claims = { ...imageClaims };
+    sut.entity.portrait!.above = "ftw";
     const screen = await render(Headshot, sut);
 
     const h1 = screen.getByRole("heading", { level: 1 });
 
     await expect.element(h1).not.toHaveTextContent("n/a do not print this");
+    await expect.element(h1).toHaveTextContent("ftw");
   });
 });

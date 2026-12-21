@@ -36,8 +36,8 @@
 </script>
 
 <article>
-  {#if portrait.caption}
-    <h1>{portrait.caption}</h1>
+  {#if portrait.above}
+    <h1>{portrait.above}</h1>
   {/if}
   <img {...thumbnail} {alt} />
 </article>
