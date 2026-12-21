@@ -1,17 +1,7 @@
 <script lang="ts">
-  import type { Portrait } from "@accomplishedh/shared";
+  import { placeholderImage } from "@accomplishedh/shared";
 
   import { type EsteemedEntity } from "#lib/wikibase/utils.ts";
-
-  function placeholderImage(width: number, height: number): Portrait {
-    return {
-      img: {
-        height: String(height),
-        src: `https://placehold.co/${width}x${height}`,
-        width: String(width),
-      },
-    };
-  }
 
   type Thumbnail = { src: string; height: number; width: number };
 
