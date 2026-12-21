@@ -36,17 +36,6 @@
   let selectedSubject = $derived<EsteemedEntity | undefined>(
     selectedQid ? entitiesForSelectedField.get(selectedQid) : undefined,
   );
-  // selectedQid ? entitiesForSelectedField.get(selectedQid) : undefined,
-
-  // async () => {
-  //   if (selectedQid) {
-  //     return entitiesForSelectedField.get(selectedQid);
-  //   }
-  //   return Promise.resolve(undefined);
-  // },
-  // );
-
-  // let entity = $derived();
 
   let main = $derived(shell?.closest("main"));
   let appShell = $derived(main?.closest(".app-shell"));
@@ -113,20 +102,13 @@
 
   const activateField = (node: NodeSingular) => {
     const df = new DataFetcher(globalThis.fetch);
-    console.log(node.id());
     const encss = node.incomers("node");
 
-    // const lndf = node.data();
-
-    const f = encss.map((e) => e.id());
-
-    if (node.isNode()) {
-      const ff = node.position();
-    }
-
-    df.fetchEntities(f, ["claims", "labels"]).then(
+    df.fetchEntities(
+      encss.map((e) => e.id()),
+      ["claims", "labels"],
+    ).then(
       (plainEntitiesRecord) => {
-        console.log("ok");
         if (plainEntitiesRecord) {
           const ees = Object.values(plainEntitiesRecord)
             .filter((e) => e.type === "item")
@@ -135,24 +117,15 @@
           refreshPortraitThumbnails(df, ees, 300).then(
             () => {
               ees.forEach((ee) => entitiesForSelectedField.set(ee.wb.id, ee));
-
-              console.log("ready to go");
             },
-            () => {},
+            () => {
+              console.error("portraits unavailable");
+            },
           );
-
-          // const ff = Object.entries(plainEntitiesRecord).map(([a, b]) => {
-          //   console.log(b);
-          //   if (b.type === "item") {
-          //     return toEsteemedEntity(b);
-          //   }
-          // });
-          // console.log(ff);
-          // pogsdfgs.set("asdf", )
         }
       },
       (e) => {
-        console.log("nope", e);
+        console.log("entities unailable", e);
       },
     );
     toggleIncomingBranch(node);
