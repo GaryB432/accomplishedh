@@ -5,16 +5,16 @@ import type { WikibaseResponse } from "../types/responses";
 import { USER_AGENT } from "../constants";
 import { fromDictionary } from "../logic/translators";
 import {
+  entities_get_url,
+  thumbnail_query_url,
+  type EntityPropertyName,
+} from "./urls";
+import {
   type CommonsPage,
   type CommonsResponse,
   type Entities,
   type ItemEntity,
 } from "../types";
-import {
-  entities_get_url,
-  thumbnail_query_url,
-  type EntityPropertyName,
-} from "./urls";
 
 const headers = {
   Accept: "application/sparql-results+json",
@@ -102,8 +102,15 @@ export class DataFetcher implements IDataFetcher {
         if (page.title && !page.title.startsWith("Q")) {
           throw new Error("unexpected title ", { cause: page });
         }
+
         const entityPage = page as CommonsItemEntity;
+
         entityPage.id = entityPage.title; // hang on.  is the title reliably the QID?
+
+        if (!idList.includes(entityPage.id)) {
+          throw new Error("id mismatch", { cause: idList });
+        }
+
         a[entityPage.id] = entityPage;
         return a;
       }, {} as CommonsItemMap);
