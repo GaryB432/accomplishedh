@@ -52,7 +52,6 @@ export const load: PageLoad = async (ctx: PageLoadEvent) => {
   return {
     entity,
     featureds,
-    subject,
     wikibaseProperties,
   };
 };

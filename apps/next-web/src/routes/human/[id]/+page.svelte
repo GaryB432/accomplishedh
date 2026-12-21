@@ -10,7 +10,9 @@
 
   let { data }: PageProps = $props();
 
-  let { entity, featureds, subject } = $derived(data);
+  let { entity, featureds } = $derived(data);
+
+  let subject = $derived(entity.wb);
 
   let subjectLabel = $derived(fromDictionary(subject.labels));
 </script>

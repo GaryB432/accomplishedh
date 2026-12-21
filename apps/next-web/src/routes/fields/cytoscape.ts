@@ -4,15 +4,6 @@ import type {
   PersonQid,
 } from "@accomplishedh/shared/lib/dto.types";
 
-import { sleep } from "@accomplishedh/shared";
-
-export async function loadEntityInformation(
-  nodes: Array<NodeDefinition | EdgeDefinition>,
-): Promise<void> {
-  await sleep(100);
-  const mf = nodes.map((n) => n.data);
-}
-
 export function createElements(
   recordByPerson: Record<PersonQid, FieldsOfWorkSummaryV1>,
 ): Array<NodeDefinition | EdgeDefinition> {
