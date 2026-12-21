@@ -1,4 +1,3 @@
-import { page } from "vitest/browser";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-svelte";
 
@@ -6,7 +5,7 @@ import type { EsteemedEntity } from "#lib/wikibase/utils.ts";
 
 import Headshot from "./Headshot.svelte";
 
-describe.skip("Headshot", () => {
+describe("Headshot", () => {
   const alt = "test sample";
   const src =
     "https://th.wm.org/wp/c/thumb/2/20/e_face_-_tester.jpg/120px-&utm_campaign=api&utm_content=thumbnail";
@@ -44,6 +43,7 @@ describe.skip("Headshot", () => {
   };
 
   const specimen = {
+    alt,
     entity: claimless_manet,
   };
 

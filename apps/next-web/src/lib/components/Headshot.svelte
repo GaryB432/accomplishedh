@@ -16,10 +16,11 @@
   type Thumbnail = { src: string; height: number; width: number };
 
   interface Props {
+    alt?: string;
     entity: EsteemedEntity;
   }
 
-  let { entity }: Props = $props();
+  let { alt = "", entity }: Props = $props();
 
   let portrait = $derived(
     entity && entity.portrait ? entity.portrait : placeholderImage(240, 360),
@@ -37,7 +38,7 @@
 
 <article>
   {portrait?.caption}
-  <img {...thumbnail} alt="" />
+  <img {...thumbnail} {alt} />
 </article>
 
 <style>
