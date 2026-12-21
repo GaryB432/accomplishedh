@@ -27,24 +27,34 @@
   );
 
   let { img } = $derived(portrait);
-  let thumbnail = $derived.by<Thumbnail>(() => {
-    return {
-      height: Number(img["height"]),
-      src: img["src"],
-      width: Number(img["width"]),
-    };
+
+  let thumbnail = $derived<Thumbnail>({
+    height: Number(img["height"]),
+    src: img["src"],
+    width: Number(img["width"]),
   });
+
+  let caption = $derived(portrait.caption ?? "n/a do not print this");
 </script>
 
 <article>
-  {portrait?.caption}
+  <h1>{caption}</h1>
   <img {...thumbnail} {alt} />
 </article>
 
 <style>
   article {
     display: flex;
+    flex-direction: column;
     justify-content: center;
+    align-items: center;
     border: thin solid silver;
+  }
+  h1 {
+    font-size: 1em;
+    width: 100%;
+    text-align: center;
+    border-bottom: thin solid silver;
+    line-height: 1.1;
   }
 </style>

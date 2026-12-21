@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-svelte";
+import { imageClaims } from "@accomplishedh/wikibase/mocks/claims";
 
 import type { EsteemedEntity } from "#lib/wikibase/utils.ts";
 
@@ -53,5 +54,15 @@ describe("Headshot", () => {
     const hs = screen.getByRole("img");
 
     await expect.element(hs).toHaveAttribute("src", src);
+  });
+
+  it("renders with claims", async () => {
+    const sut = { ...specimen };
+    sut.entity.wb.claims = { ...imageClaims };
+    const screen = await render(Headshot, sut);
+
+    const h1 = screen.getByRole("heading", { level: 1 });
+
+    await expect.element(h1).toHaveTextContent("n/a do not print this");
   });
 });

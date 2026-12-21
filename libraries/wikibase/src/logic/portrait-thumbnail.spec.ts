@@ -4,7 +4,10 @@ import { type EsteemedIndividual } from "@accomplishedh/shared";
 
 import { USER_AGENT } from "../constants";
 import { DataFetcher } from "../data/Fetcher";
-import { refreshPortraitThumbnails } from "./portrait-thumbnail";
+import {
+  portraitFromCommonsPage,
+  refreshPortraitThumbnails,
+} from "./portrait-thumbnail";
 import {
   type CommonsPage,
   type CommonsPages,
@@ -61,9 +64,10 @@ describe("PortraitThumbnail", () => {
         [
           {
             "portrait": {
+              "caption": undefined,
               "img": {
-                "height": "0",
-                "src": "https://up.wm.org/wp/commons/thumb/a/Q9847.jpg",
+                "height": "306",
+                "src": "https://placehold.co/250x306?text=soon",
                 "width": "250",
               },
             },
@@ -73,9 +77,10 @@ describe("PortraitThumbnail", () => {
           },
           {
             "portrait": {
+              "caption": undefined,
               "img": {
-                "height": "0",
-                "src": "https://up.wm.org/wp/commons/thumb/a/Q7840.jpg",
+                "height": "306",
+                "src": "https://placehold.co/250x306?text=soon",
                 "width": "250",
               },
             },
@@ -88,21 +93,81 @@ describe("PortraitThumbnail", () => {
   });
 });
 
+describe("commonsPagesResponse portraits", () => {
+  test("commonsPagesResponse", () => {
+    const m = commonsPagesResponse(couplaQids);
+
+    expect(m).toMatchInlineSnapshot(`
+      {
+        "batchcomplete": "",
+        "query": {
+          "pages": {
+            "500": {
+              "ns": 0,
+              "pageid": 500,
+              "thumbnail": {
+                "height": 0,
+                "source": "https://up.wm.org/wp/commons/thumb/a/Q9847x250.jpg",
+                "width": 250,
+              },
+              "title": "med pic of Q9847",
+            },
+            "501": {
+              "ns": 0,
+              "pageid": 501,
+              "thumbnail": {
+                "height": 0,
+                "source": "https://up.wm.org/wp/commons/thumb/a/Q7840x250.jpg",
+                "width": 250,
+              },
+              "title": "med pic of Q7840",
+            },
+          },
+        },
+      }
+    `);
+    const tt = Object.values(m.query.pages).map(portraitFromCommonsPage);
+    expect(tt).toMatchInlineSnapshot(`
+      [
+        {
+          "caption": "med pic of Q9847",
+          "img": {
+            "height": "0",
+            "src": "https://up.wm.org/wp/commons/thumb/a/Q9847x250.jpg",
+            "width": "250",
+          },
+        },
+        {
+          "caption": "med pic of Q7840",
+          "img": {
+            "height": "0",
+            "src": "https://up.wm.org/wp/commons/thumb/a/Q7840x250.jpg",
+            "width": "250",
+          },
+        },
+      ]
+    `);
+
+    // const ss = portraitFromCommonsPage(tt,220)
+  });
+});
+
 function commonsPagesResponse(qids: ItemId[]): CommonsResponse {
   return {
     batchcomplete: "",
     query: {
       pages: qids
-        .map<CommonsPage>((title, n) => {
+        .map<CommonsPage>((qq, n) => {
+          // const title = ``
           return {
             ns: 0,
             pageid: 500 + n,
             thumbnail: {
               height: 0,
-              source: `https://up.wm.org/wp/commons/thumb/a/${title}.jpg`,
+              source: `https://up.wm.org/wp/commons/thumb/a/${qq}x250.jpg`,
               width: 250,
             },
-            title,
+            title: `med pic of ${qq}`,
           };
         })
         .reduce((a, b) => {

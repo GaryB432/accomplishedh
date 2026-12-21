@@ -62,7 +62,9 @@ function freshNewPortrait(
     width: String(commonsPage.thumbnail.width),
   };
 
-  return { img };
+  const caption = commonsPage.title;
+
+  return { caption, img };
 }
 
 function inferScheme(source: string): string {
