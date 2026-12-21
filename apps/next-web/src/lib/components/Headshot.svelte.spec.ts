@@ -63,6 +63,6 @@ describe("Headshot", () => {
 
     const h1 = screen.getByRole("heading", { level: 1 });
 
-    await expect.element(h1).toHaveTextContent("n/a do not print this");
+    await expect.element(h1).not.toHaveTextContent("n/a do not print this");
   });
 });

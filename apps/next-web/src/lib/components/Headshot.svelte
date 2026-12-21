@@ -33,12 +33,12 @@
     src: img["src"],
     width: Number(img["width"]),
   });
-
-  let caption = $derived(portrait.caption ?? "n/a do not print this");
 </script>
 
 <article>
-  <h1>{caption}</h1>
+  {#if portrait.caption}
+    <h1>{portrait.caption}</h1>
+  {/if}
   <img {...thumbnail} {alt} />
 </article>
 
