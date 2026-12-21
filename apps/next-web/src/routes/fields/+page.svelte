@@ -1,13 +1,12 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { firstAndOnly } from "@accomplishedh/shared";
+  import { SvelteMap } from "svelte/reactivity";
   import { DataFetcher } from "@accomplishedh/wikibase";
   import cytoscape, { type NodeSingular } from "cytoscape";
   import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
 
   import Headshot from "#lib/components/Headshot.svelte";
   import ToggleButton from "#lib/components/ToggleButton.svelte";
-  import SimpleClaimsPanel from "#lib/components/PersonSimpleClaims.svelte";
   import {
     toEsteemedEntity,
     type EsteemedEntity,
@@ -15,7 +14,7 @@
 
   import type { PageProps } from "./$types";
 
-  import { loadEntityInformation, style } from "./cytoscape";
+  import { style } from "./cytoscape";
 
   let devmode = $state(false);
 
@@ -27,33 +26,25 @@
 
   let elements = $derived(devmode ? data.elements.slice(0, 50) : data.elements);
 
-  //  loadEntityInformation(elements, [])
-
   let shell = $state<HTMLElement>();
   let cydiv = $state<HTMLDivElement>();
 
   let selectedQid = $state<string>();
 
-  // let m = await refreshPortraitThumbnails()
+  let entitiesForSelectedField = new SvelteMap<string, EsteemedEntity>();
 
-  let selectedSubject = $derived.by<Promise<EsteemedEntity | undefined>>(
-    async () => {
-      if (selectedQid) {
-        const df = new DataFetcher(globalThis.fetch);
-        const fetchedPersons = await df.fetchEntities(
-          [selectedQid],
-          ["claims", "labels"],
-        );
-        // void await refreshPortraitThumbnails(fetchedPersons);
-        const subject = firstAndOnly(fetchedPersons);
-        if (subject?.type === "item") {
-          const ee = toEsteemedEntity(subject);
-          return ee;
-        }
-      }
-      return Promise.resolve(undefined);
-    },
+  let selectedSubject = $derived<EsteemedEntity | undefined>(
+    selectedQid ? entitiesForSelectedField.get(selectedQid) : undefined,
   );
+  // selectedQid ? entitiesForSelectedField.get(selectedQid) : undefined,
+
+  // async () => {
+  //   if (selectedQid) {
+  //     return entitiesForSelectedField.get(selectedQid);
+  //   }
+  //   return Promise.resolve(undefined);
+  // },
+  // );
 
   // let entity = $derived();
 
@@ -133,11 +124,32 @@
       const ff = node.position();
     }
 
-    console.log(f);
     df.fetchEntities(f, ["claims", "labels"]).then(
-      (ee) => {
+      (plainEntitiesRecord) => {
         console.log("ok");
-        console.log(ee);
+        if (plainEntitiesRecord) {
+          const ees = Object.values(plainEntitiesRecord)
+            .filter((e) => e.type === "item")
+            .map(toEsteemedEntity);
+
+          refreshPortraitThumbnails(df, ees, 300).then(
+            () => {
+              ees.forEach((ee) => entitiesForSelectedField.set(ee.wb.id, ee));
+
+              console.log("ready to go");
+            },
+            () => {},
+          );
+
+          // const ff = Object.entries(plainEntitiesRecord).map(([a, b]) => {
+          //   console.log(b);
+          //   if (b.type === "item") {
+          //     return toEsteemedEntity(b);
+          //   }
+          // });
+          // console.log(ff);
+          // pogsdfgs.set("asdf", )
+        }
       },
       (e) => {
         console.log("nope", e);
