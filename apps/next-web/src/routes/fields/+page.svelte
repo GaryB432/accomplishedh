@@ -2,8 +2,11 @@
   import { onMount } from "svelte";
   import { SvelteMap } from "svelte/reactivity";
   import { DataFetcher } from "@accomplishedh/wikibase";
-  import cytoscape, { type NodeSingular } from "cytoscape";
   import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
+  import cytoscape, {
+    type CollectionReturnValue,
+    type NodeSingular,
+  } from "cytoscape";
 
   import Headshot from "#lib/components/Headshot.svelte";
   import ToggleButton from "#lib/components/ToggleButton.svelte";
@@ -102,31 +105,11 @@
 
   const activateField = (node: NodeSingular) => {
     const df = new DataFetcher(globalThis.fetch);
-    const encss = node.incomers("node");
+    const fieldsEntityNodes = node.incomers("node");
 
-    df.fetchEntities(
-      encss.map((e) => e.id()),
-      ["claims", "labels"],
-    ).then(
-      (plainEntitiesRecord) => {
-        if (plainEntitiesRecord) {
-          const ees = Object.values(plainEntitiesRecord)
-            .filter((e) => e.type === "item")
-            .map(toEsteemedEntity);
-
-          refreshPortraitThumbnails(df, ees, 300).then(
-            () => {
-              ees.forEach((ee) => entitiesForSelectedField.set(ee.wb.id, ee));
-            },
-            () => {
-              console.error("portraits unavailable");
-            },
-          );
-        }
-      },
-      (e) => {
-        console.log("entities unailable", e);
-      },
+    updateEntityMapWithPortraits(
+      df,
+      fieldsEntityNodes.map((e) => e.id()),
     );
     toggleIncomingBranch(node);
   };
@@ -211,6 +194,36 @@
       cy?.destroy();
     };
   });
+
+  function updateEntityMapWithPortraits(
+    df: DataFetcher,
+    entityNodes: CollectionReturnValue | string[],
+  ): void {
+    df.fetchEntities(
+      Array.isArray(entityNodes) ? entityNodes : entityNodes.map((e) => e.id()),
+      ["claims", "labels"],
+    ).then(
+      (emap) => {
+        if (emap) {
+          const ees = Object.values(emap)
+            .filter((e) => e.type === "item")
+            .map(toEsteemedEntity);
+
+          refreshPortraitThumbnails(df, ees, 200).then(
+            () => {
+              ees.forEach((ee) => entitiesForSelectedField.set(ee.wb.id, ee));
+            },
+            () => {
+              console.error("portraits unavailable");
+            },
+          );
+        }
+      },
+      (e) => {
+        console.log("entities unailable", e);
+      },
+    );
+  }
 </script>
 
 <section class="fields-shell" bind:this={shell}>
