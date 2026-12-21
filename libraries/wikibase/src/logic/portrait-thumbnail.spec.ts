@@ -4,18 +4,18 @@ import { type EsteemedIndividual } from "@accomplishedh/shared";
 
 import { USER_AGENT } from "../constants";
 import { DataFetcher } from "../data/Fetcher";
+import { refreshPortraitThumbnails } from "./portrait-thumbnail";
 import {
-  portraitFromCommonsPage,
-  refreshPortraitThumbnails,
-} from "./portrait-thumbnail";
-import {
-  type CommonsPage,
+  type CommonsPage as CommonsPageBasics,
   type CommonsPages,
   type CommonsResponse,
+  type ItemEntity,
   type ItemId,
 } from "../types";
 
 const couplaQids = ["Q9847", "Q7840"];
+
+type ECommonsPage = CommonsPageBasics & ItemEntity;
 
 function limited_fetch(
   input: Request | string | URL,
@@ -64,10 +64,10 @@ describe("PortraitThumbnail", () => {
         [
           {
             "portrait": {
-              "above": undefined,
+              "above": "med pic of Q9847",
               "img": {
-                "height": "306",
-                "src": "https://placehold.co/250x306?text=soon",
+                "height": "0",
+                "src": "https://up.wm.org/wp/commons/thumb/a/Q9847.jpg",
                 "width": "250",
               },
             },
@@ -77,10 +77,10 @@ describe("PortraitThumbnail", () => {
           },
           {
             "portrait": {
-              "above": undefined,
+              "above": "med pic of Q7840",
               "img": {
-                "height": "306",
-                "src": "https://placehold.co/250x306?text=soon",
+                "height": "0",
+                "src": "https://up.wm.org/wp/commons/thumb/a/Q7840.jpg",
                 "width": "250",
               },
             },
@@ -93,54 +93,27 @@ describe("PortraitThumbnail", () => {
   });
 });
 
-describe("commonsPagesResponse portraits", () => {
-  test("commonsPagesResponse", () => {
-    expect(
-      Object.values(commonsPagesResponse(couplaQids).query.pages).map(
-        portraitFromCommonsPage,
-      ),
-    ).toMatchInlineSnapshot(`
-      [
-        {
-          "above": "med pic of Q9847",
-          "img": {
-            "height": "0",
-            "src": "https://up.wm.org/wp/commons/thumb/a/Q9847x250.jpg",
-            "width": "250",
-          },
-        },
-        {
-          "above": "med pic of Q7840",
-          "img": {
-            "height": "0",
-            "src": "https://up.wm.org/wp/commons/thumb/a/Q7840x250.jpg",
-            "width": "250",
-          },
-        },
-      ]
-    `);
-  });
-});
-
-function commonsPagesResponse(qids: ItemId[]): CommonsResponse {
+function commonsPagesResponse(ids: ItemId[]): CommonsResponse {
   return {
     batchcomplete: "",
     query: {
-      pages: qids
-        .map<CommonsPage>((qq, n) => {
+      pages: ids
+        .map<ECommonsPage>((id, n) => {
           return {
+            id,
             ns: 0,
             pageid: 500 + n,
             thumbnail: {
               height: 0,
-              source: `https://up.wm.org/wp/commons/thumb/a/${qq}x250.jpg`,
+              source: `https://up.wm.org/wp/commons/thumb/a/${id}.jpg`,
               width: 250,
             },
-            title: `med pic of ${qq}`,
+            title: `med pic of ${id}`,
+            type: "item",
           };
         })
         .reduce((a, b) => {
-          a[b.pageid] = b;
+          a[b.id] = b;
           return a;
         }, {} as CommonsPages),
     },

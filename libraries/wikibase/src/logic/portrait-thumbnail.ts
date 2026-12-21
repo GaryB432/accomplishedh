@@ -1,4 +1,8 @@
-import { type EsteemedIndividual, type Portrait } from "@accomplishedh/shared";
+import {
+  placeholderImage,
+  type EsteemedIndividual,
+  type Portrait,
+} from "@accomplishedh/shared";
 
 import type { CommonsPage } from "../types";
 import type { IDataFetcher } from "../data/Fetcher";
@@ -18,16 +22,16 @@ export async function refreshPortraitThumbnails(
       width,
     );
 
-    const pageMap = Object.values(commonsPagesMap).reduce(
-      (a, page) => {
-        a[page.title] = page;
-        return a;
-      },
-      {} as Record<string, CommonsPage>,
-    );
-
     humans.forEach((h) => {
-      h.portrait = freshNewPortrait(pageMap[h.wb.id], width);
+      const commonsPage = commonsPagesMap[h.wb.id];
+
+   
+      if (!commonsPage) {
+        throw new Error("you need a commonspage for this", {
+          cause: JSON.stringify(commonsPagesMap).concat("wtf"),
+        });
+      }
+      h.portrait = freshNewPortrait(commonsPage, width);
     });
   } else {
     console.error(JSON.stringify(humans.at(0)?.wb, undefined, 2));
@@ -42,25 +46,24 @@ export function portraitFromCommonsPage(
   return freshNewPortrait(subject, width);
 }
 
-function freshNewPortrait(
-  subjectThumnail: CommonsPage | undefined,
-  width: number,
-): Portrait {
-  const commonsPage = { ...subjectThumnail };
+function freshNewPortrait(thumbnailPage: CommonsPage, width: number): Portrait {
+  const commonsPage = { ...thumbnailPage };
+
+  if (!commonsPage.thumbnail) {
+    throw new Error("you need a thumbnail for this", {
+      cause: JSON.stringify(commonsPage).concat(" <- hmm f8djh"),
+    });
+  }
+
   const height = Math.ceil((width * 11) / 9);
-
-  // duplicated
-  commonsPage.thumbnail ??= {
-    height,
-    source: `//placehold.co/${width}x${height}?text=soon`,
-    width,
+  const img = placeholderImage(width, height).img as {
+    height: string;
+    width: string;
+    src: string;
   };
-
-  const img = {
-    height: String(commonsPage.thumbnail.height),
-    src: inferScheme(commonsPage.thumbnail.source),
-    width: String(commonsPage.thumbnail.width),
-  };
+  img.src = inferScheme(commonsPage.thumbnail.source);
+  img.height = String(commonsPage.thumbnail.height);
+  img.width = String(commonsPage.thumbnail.width);
 
   const above = commonsPage.title;
 
