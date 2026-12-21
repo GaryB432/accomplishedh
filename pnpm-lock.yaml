@@ -407,8 +407,8 @@ importers:
         specifier: 'catalog:'
         version: 5.3.1
       '@types/google.visualization':
-        specifier: ^0.0.74
-        version: 0.0.74
+        specifier: ^0.0.75
+        version: 0.0.75
       xml:
         specifier: 'catalog:'
         version: 1.0.1
@@ -1589,8 +1589,8 @@ packages:
   '@types/filewriter@0.0.33':
     resolution: {integrity: sha512-xFU8ZXTw4gd358lb2jw25nxY9QAgqn2+bKKjKOYfNCzN4DKCFetK7sPtrlpg66Ywe3vWY9FNxprZawAh9wfJ3g==}
 
-  '@types/google.visualization@0.0.74':
-    resolution: {integrity: sha512-vcBDi9AF7bPGf7v+WvTUUyuF7KT/kdnOg0qyI8UsQtEuW8dYQcQTG3atejfy8Vwb9bzpa42IE80d9571QXy8jg==}
+  '@types/google.visualization@0.0.75':
+    resolution: {integrity: sha512-peW14v/x3YNaqT3Pco28GAGpTjWDNvJliJREyMU29skntBVQEuNh6clgZuh72BSJ/zT5euvRmBBGd8plgQlZVw==}
 
   '@types/har-format@1.2.16':
     resolution: {integrity: sha512-fluxdy7ryD3MV6h8pTfTYpy/xQzCFC7m89nOH9y94cNqJ1mDIDPut7MnRHI3F6qRmh/cT2fUjG1MLdCNb4hE9A==}
@@ -5495,7 +5495,7 @@ snapshots:
 
   '@types/filewriter@0.0.33': {}
 
-  '@types/google.visualization@0.0.74': {}
+  '@types/google.visualization@0.0.75': {}
 
   '@types/har-format@1.2.16': {}
 
