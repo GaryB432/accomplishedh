@@ -5,7 +5,6 @@
 
   function placeholderImage(width: number, height: number): Portrait {
     return {
-      alt: "tbd",
       img: {
         height: String(height),
         src: `https://placehold.co/${width}x${height}`,
@@ -38,7 +37,7 @@
 
 <article>
   {portrait?.caption}
-  <img {...thumbnail} alt={portrait.alt} />
+  <img {...thumbnail} alt="" />
 </article>
 
 <style>

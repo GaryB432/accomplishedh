@@ -62,7 +62,7 @@ function freshNewPortrait(
     width: String(commonsPage.thumbnail.width),
   };
 
-  return { alt: "tbd", img };
+  return { img };
 }
 
 function inferScheme(source: string): string {
