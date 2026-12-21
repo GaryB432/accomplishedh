@@ -6,7 +6,7 @@ import { USER_AGENT } from "../constants";
 import { DataFetcher } from "../data/Fetcher";
 import { refreshPortraitThumbnails } from "./portrait-thumbnail";
 import {
-  type CommonsPage as CommonsPageBasics,
+  type CommonsPage,
   type CommonsPages,
   type CommonsResponse,
   type ItemEntity,
@@ -15,7 +15,7 @@ import {
 
 const couplaQids = ["Q9847", "Q7840"];
 
-type ECommonsPage = CommonsPageBasics & ItemEntity;
+type ECommonsPage = CommonsPage & ItemEntity;
 
 function limited_fetch(
   input: Request | string | URL,
@@ -64,7 +64,8 @@ describe("PortraitThumbnail", () => {
         [
           {
             "portrait": {
-              "above": "med pic of Q9847",
+              "above": undefined,
+              "caption": undefined,
               "img": {
                 "height": "0",
                 "src": "https://up.wm.org/wp/commons/thumb/a/Q9847.jpg",
@@ -77,7 +78,8 @@ describe("PortraitThumbnail", () => {
           },
           {
             "portrait": {
-              "above": "med pic of Q7840",
+              "above": undefined,
+              "caption": undefined,
               "img": {
                 "height": "0",
                 "src": "https://up.wm.org/wp/commons/thumb/a/Q7840.jpg",

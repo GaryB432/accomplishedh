@@ -17,18 +17,14 @@ export async function refreshPortraitThumbnails(
     .map((h) => h.wb.id);
 
   if (filteredEntityIds.length > 0) {
-    const commonsPagesMap = await df.fetchCommonsPages(
-      filteredEntityIds,
-      width,
-    );
+    const pages = await df.fetchCommonsPages(filteredEntityIds, width);
 
     humans.forEach((h) => {
-      const commonsPage = commonsPagesMap[h.wb.id];
+      const commonsPage = pages[h.wb.id];
 
-   
       if (!commonsPage) {
         throw new Error("you need a commonspage for this", {
-          cause: JSON.stringify(commonsPagesMap).concat("wtf"),
+          cause: JSON.stringify(pages).concat("wtf"),
         });
       }
       h.portrait = freshNewPortrait(commonsPage, width);
@@ -65,9 +61,7 @@ function freshNewPortrait(thumbnailPage: CommonsPage, width: number): Portrait {
   img.height = String(commonsPage.thumbnail.height);
   img.width = String(commonsPage.thumbnail.width);
 
-  const above = commonsPage.title;
-
-  return { above, img };
+  return { above: undefined, caption: undefined, img };
 }
 
 function inferScheme(source: string): string {

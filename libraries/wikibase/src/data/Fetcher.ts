@@ -5,9 +5,10 @@ import type { WikibaseResponse } from "../types/responses";
 import { USER_AGENT } from "../constants";
 import { fromDictionary } from "../logic/translators";
 import {
-  type CommonsPages,
+  type CommonsPage,
   type CommonsResponse,
   type Entities,
+  type ItemEntity,
 } from "../types";
 import {
   entities_get_url,
@@ -20,6 +21,9 @@ const headers = {
   "User-Agent": USER_AGENT,
 };
 
+type CommonsItemEntity = CommonsPage & ItemEntity;
+type CommonsItemMap = Record<string, CommonsItemEntity>;
+
 export interface IDataFetcher {
   fetchLabels(
     ids: Record<string, unknown> | string[],
@@ -27,7 +31,7 @@ export interface IDataFetcher {
   fetchCommonsPages(
     ids: Record<string, unknown> | string[],
     width?: number,
-  ): Promise<CommonsPages>;
+  ): Promise<CommonsItemMap>;
   fetchEntities(
     ids: Record<string, unknown> | string[],
     props: EntityPropertyName[],
@@ -77,7 +81,7 @@ export class DataFetcher implements IDataFetcher {
   public async fetchCommonsPages(
     ids: Record<string, unknown> | string[],
     width: number,
-  ): Promise<CommonsPages> {
+  ): Promise<CommonsItemMap> {
     const idList = Array.isArray(ids) ? ids : Object.keys(ids);
     if (idList.length === 0) {
       throw new Error("Fetching empty lists is not supported. Pre-filter.");
@@ -94,7 +98,14 @@ export class DataFetcher implements IDataFetcher {
         throw new Error("wb response had no query for pages");
       }
 
-      return resp.query.pages;
+      const pages = Object.values(resp.query.pages).reduce((a, page) => {
+        const entityPage = page as CommonsItemEntity;
+        entityPage.id = entityPage.title; // hang on.  is the title reliably the QID?
+        a[entityPage.id] = entityPage;
+        return a;
+      }, {} as CommonsItemMap);
+
+      return pages;
     } else {
       console.error(resp.error);
     }
