@@ -74,20 +74,17 @@ const inventoryFromFow = new Map(
 );
 
 export function individualToWikiHuman(ei: FlatExperimentalGuy): WikiHuman {
-  // ei.type
+  const basics = toBasics(ei);
 
-  const tf_wh = toBasics(ei);
+  basics.entity ??= { id: "WTF", type: "item" };
 
-  const mmbb_old_lguid = tf_wh.id;
-  console.log(mmbb_old_lguid, "DDDDDDDDDDDDDDDDDDDDDDDD");
+  basics.entity.id = ei.id;
+  basics.id = JSON.stringify(ei.wb);
 
-  tf_wh.entity ??= { id: "WTF", type: "item" };
-
-  tf_wh.entity.id = ei.id;
-  tf_wh.id = JSON.stringify(ei.wb);
+  const serial = ei.serial ?? "MISSING";
 
   const wh: WikiHuman = {
-    ...tf_wh,
+    ...basics,
     adultbasic: "N/A",
     adultregion: "N/A",
     death: "N/A",
@@ -101,7 +98,7 @@ export function individualToWikiHuman(ei: FlatExperimentalGuy): WikiHuman {
         value: "French",
       },
     ],
-    serial: ei.serial ?? "",
+    serial,
     sr: {
       ns: -1,
       pageid: 0,

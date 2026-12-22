@@ -37,7 +37,7 @@ exports[`Translators > individualToWikiHuman 1`] = `
       "value": "French",
     },
   ],
-  "serial": "",
+  "serial": "MISSING",
   "sr": {
     "ns": -1,
     "pageid": 0,
