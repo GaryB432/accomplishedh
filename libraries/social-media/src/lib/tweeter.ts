@@ -1,5 +1,8 @@
 import { onlyDefined } from "@accomplishedh/shared";
-import { DTO, type BullshitIndividual } from "@accomplishedh/shared";
+
+import { type FlatExperimentalGuy } from "@accomplishedh/wikibase";
+
+import { DTO } from "@accomplishedh/shared";
 
 import { coolors } from "./style-functions.js";
 
@@ -26,7 +29,7 @@ type CheckedTweet = {
   valid: boolean;
 };
 
-export function checkForTweet(human: BullshitIndividual): CheckedTweet {
+export function checkForTweet(human: FlatExperimentalGuy): CheckedTweet {
   const { inventory } = human;
 
   const tags = [
@@ -81,7 +84,7 @@ export function checkForTweet(human: BullshitIndividual): CheckedTweet {
   return { enhancedText, raw, valid };
 }
 
-export function humanUrl(human: BullshitIndividual): string {
+export function humanUrl(human: FlatExperimentalGuy): string {
   return human.serial
     ? `https://humanaccomplishment.com/human/${human.serial}`
     : `https://accomplishedh-next-web.vercel.app/human/${human.wb.id}`;
