@@ -73,7 +73,9 @@ const inventoryFromFow = new Map(
   }),
 );
 
-export function individualToWikiHuman(ei: BullshitEsteemedIndividual): WikiHuman {
+export function individualToWikiHuman(
+  ei: BullshitEsteemedIndividual,
+): WikiHuman {
   return {
     ...toBasics(ei),
     adultbasic: "N/A",
@@ -120,7 +122,9 @@ export function toBasics(ei: BullshitEsteemedIndividual): WHBasics {
   };
 }
 
-export function wikiHumanToIndividual(wh: WHBasics): BullshitEsteemedIndividual {
+export function wikiHumanToIndividual(
+  wh: WHBasics,
+): BullshitEsteemedIndividual {
   const wb = wh.entity;
 
   if (!wb) {

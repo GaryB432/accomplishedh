@@ -1,6 +1,9 @@
 import { describe, expect, test } from "vitest";
 
-import type { BullshitEsteemedIndividual, WikiHuman } from "@accomplishedh/shared";
+import type {
+  BullshitEsteemedIndividual,
+  WikiHuman,
+} from "@accomplishedh/shared";
 
 import { lifeDateClaims, schoolClaims } from "../mocks/claims";
 import {
