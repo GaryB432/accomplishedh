@@ -23,7 +23,7 @@
     "@accomplishedh/social-media": "workspace:^",
     "@accomplishedh/wikibase": "workspace:^",
     "@fontsource/montserrat": "catalog:",
-    "@types/google.visualization": "^0.0.74",
+    "@types/google.visualization": "^0.0.75",
     "xml": "catalog:"
   },
   "devDependencies": {
