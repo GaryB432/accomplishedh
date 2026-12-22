@@ -54,9 +54,9 @@ jobs:
       - name: Install Playwright browsers and OS dependencies
         run: |
           if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
-            pnpm --filter=@accomplishedh/next-web exec playwright install --with-deps
+            pnpm --filter=@accomplishedh/web exec playwright install --with-deps
           else
-            pnpm --filter=@accomplishedh/next-web exec playwright install-deps
+            pnpm --filter=@accomplishedh/web exec playwright install-deps
           fi
 
       - name: Check
