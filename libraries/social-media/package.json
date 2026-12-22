@@ -17,6 +17,7 @@
     "test": "vitest --run"
   },
   "dependencies": {
-    "@accomplishedh/shared": "workspace:^"
+    "@accomplishedh/shared": "workspace:^",
+    "@accomplishedh/wikibase": "workspace:^"
   }
 }
