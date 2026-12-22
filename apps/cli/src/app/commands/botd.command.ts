@@ -3,24 +3,19 @@ import { confirm } from "@inquirer/prompts";
 
 import type { FowRootCategoryV1 } from "@accomplishedh/shared/lib/dto.types";
 
+import { firstAndOnly } from "@accomplishedh/shared";
 import { checkForTweet, humanUrl } from "@accomplishedh/social-media";
-import { firstAndOnly, type BullshitIndividual } from "@accomplishedh/shared";
 import {
   DataFetcher,
   fromDictionary,
+  type FlatExperimentalGuy,
   type IDataFetcher,
   type ItemEntity,
 } from "@accomplishedh/wikibase";
 
 import { ProgressBar } from "../ProgressBar";
 import { type CommandArgs } from "./botd.types";
-import { readFows, readAll } from "../data/wb/fs-reader";
-
-type EnrichedPerson = BullshitIndividual & {
-  inventory: string[];
-  knownFor: string;
-  yob: string;
-};
+import { readAll, readFows } from "../data/wb/fs-reader";
 
 const CI = false;
 
@@ -66,7 +61,7 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
       console.log(colors.cyan(`${botdp.name} ${botdp.dob}`));
       console.log(bar.show(postCount + 1) + "\n");
 
-      let enriched = { ...botdp } as EnrichedPerson;
+      let enriched = { ...botdp } as FlatExperimentalGuy;
       enriched = await enrichPersonData(enriched, data_access);
 
       const { enhancedText, raw, valid } = checkForTweet(enriched);
@@ -100,9 +95,9 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
 }
 
 async function enrichPersonData(
-  subject: BullshitIndividual,
+  subject: FlatExperimentalGuy,
   df: IDataFetcher,
-): Promise<EnrichedPerson> {
+): Promise<FlatExperimentalGuy> {
   if (CI) {
     return {
       ...subject,
