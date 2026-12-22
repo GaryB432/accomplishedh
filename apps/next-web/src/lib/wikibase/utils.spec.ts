@@ -1,9 +1,6 @@
 import type { ItemEntity } from "@accomplishedh/wikibase";
 
 import { describe, expect, test } from "vitest";
-
-import { toEsteemedEntity } from "./utils";
-// import type { EsteemedIndividual } from "@accomplishedh/shared";
 import {
   fieldClaims,
   imageClaims,
@@ -11,6 +8,8 @@ import {
   otherClaims,
   schoolClaims,
 } from "@accomplishedh/wikibase/mocks/claims";
+
+import { toEsteemedEntity } from "./utils";
 
 describe("Utils", () => {
   const johann: ItemEntity = {

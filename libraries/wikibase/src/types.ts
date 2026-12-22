@@ -1,4 +1,4 @@
-import type { BullshitHuman as AH } from "@accomplishedh/shared";
+import type { BullshitIndividual as AH } from "@accomplishedh/shared";
 
 import type { Snak } from "./types/snaks";
 export type Claim = {

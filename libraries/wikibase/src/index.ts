@@ -2,6 +2,7 @@ export {
   type Claims,
   type CommonsResponse,
   type Entities,
+  type FlatExperimentalGuy,
   type ItemEntity,
   type ItemId,
   type LanguageDictionary,

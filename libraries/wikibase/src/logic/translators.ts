@@ -1,14 +1,18 @@
-import type { FowRootCategoryV1 } from "@accomplishedh/shared/lib/dto.types.js";
 import type {
   BullshitIndividual,
   WHBasics,
   WikiHuman,
 } from "@accomplishedh/shared";
+import type { FowRootCategoryV1 } from "@accomplishedh/shared/lib/dto.types.js";
 
-import type { ItemEntity, LanguageDictionary } from "../types.js";
+import type {
+  FlatExperimentalGuy,
+  ItemEntity,
+  LanguageDictionary,
+} from "../types.js";
 
-import { isoFrom } from "../data/timevalue.js";
 import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
+import { isoFrom } from "../data/timevalue.js";
 
 export function entityDateOfBirthIso(
   entity: Pick<ItemEntity, "claims">,
@@ -73,7 +77,7 @@ const inventoryFromFow = new Map(
   }),
 );
 
-export function individualToWikiHuman(ei: BullshitIndividual): WikiHuman {
+export function individualToWikiHuman(ei: FlatExperimentalGuy): WikiHuman {
   return {
     ...toBasics(ei),
     adultbasic: "N/A",
@@ -102,7 +106,7 @@ export function individualToWikiHuman(ei: BullshitIndividual): WikiHuman {
   };
 }
 
-export function toBasics(ei: BullshitIndividual): WHBasics {
+export function toBasics(ei: FlatExperimentalGuy): WHBasics {
   const entity = ei.wb;
   const portrait = ei.portrait ?? { img: { src: "missing portrait jfyt5" } };
 
@@ -132,8 +136,8 @@ export function wikiHumanToIndividual(wh: WHBasics): BullshitIndividual {
   const flattenedInventory = Array.isArray(wh.inventory)
     ? wh.inventory
     : [wh.inventory];
-  const inventory: FowRootCategoryV1[] = flattenedInventory.map((v) =>
-    fowFromString.get(v ?? "Art")!,
+  const inventory: FowRootCategoryV1[] = flattenedInventory.map(
+    (v) => fowFromString.get(v ?? "Art")!,
   );
 
   return {
