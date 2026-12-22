@@ -1,3 +1,5 @@
+import type { BullshitHuman as AH } from "@accomplishedh/shared";
+
 import type { Snak } from "./types/snaks";
 export type Claim = {
   id: string;
@@ -162,3 +164,5 @@ type Summary = {
   };
 };
 export type SummarizedEntity = ItemEntity & Summary;
+
+export type FlatExperimentalGuy = AH & ItemEntity;
