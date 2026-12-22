@@ -1,8 +1,4 @@
-import type {
-  BullshitIndividual,
-  WHBasics,
-  WikiHuman,
-} from "@accomplishedh/shared";
+import type { WHBasics, WikiHuman } from "@accomplishedh/shared";
 import type { FowRootCategoryV1 } from "@accomplishedh/shared/lib/dto.types.js";
 
 import type {
@@ -11,8 +7,8 @@ import type {
   LanguageDictionary,
 } from "../types.js";
 
-import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
 import { isoFrom } from "../data/timevalue.js";
+import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
 
 export function entityDateOfBirthIso(
   entity: Pick<ItemEntity, "claims">,
@@ -78,8 +74,20 @@ const inventoryFromFow = new Map(
 );
 
 export function individualToWikiHuman(ei: FlatExperimentalGuy): WikiHuman {
-  return {
-    ...toBasics(ei),
+  // ei.type
+
+  const tf_wh = toBasics(ei);
+
+  const mmbb_old_lguid = tf_wh.id;
+  console.log(mmbb_old_lguid, "DDDDDDDDDDDDDDDDDDDDDDDD");
+
+  tf_wh.entity ??= { id: "WTF", type: "item" };
+
+  tf_wh.entity.id = ei.id;
+  tf_wh.id = JSON.stringify(ei.wb);
+
+  const wh: WikiHuman = {
+    ...tf_wh,
     adultbasic: "N/A",
     adultregion: "N/A",
     death: "N/A",
@@ -104,6 +112,8 @@ export function individualToWikiHuman(ei: FlatExperimentalGuy): WikiHuman {
       wordcount: 0,
     },
   };
+
+  return wh;
 }
 
 export function toBasics(ei: FlatExperimentalGuy): WHBasics {
@@ -124,7 +134,7 @@ export function toBasics(ei: FlatExperimentalGuy): WHBasics {
   };
 }
 
-export function wikiHumanToIndividual(wh: WHBasics): BullshitIndividual {
+export function wikiHumanToIndividual(wh: WHBasics): FlatExperimentalGuy {
   const wb = wh.entity;
 
   if (!wb) {
@@ -136,12 +146,13 @@ export function wikiHumanToIndividual(wh: WHBasics): BullshitIndividual {
   const flattenedInventory = Array.isArray(wh.inventory)
     ? wh.inventory
     : [wh.inventory];
-  const inventory: FowRootCategoryV1[] = flattenedInventory.map(
-    (v) => fowFromString.get(v ?? "Art")!,
+  const inventory: FowRootCategoryV1[] = flattenedInventory.map((v) =>
+    fowFromString.get(v ?? "Art")!,
   );
 
   return {
     dob: dob ?? "unknown dob",
+    id: wb.id,
     images: [
       {
         caption: "SPECIMEN",
@@ -154,7 +165,8 @@ export function wikiHumanToIndividual(wh: WHBasics): BullshitIndividual {
     name,
     portrait,
     serial: undefined,
-    wb,
+    type: wb.type,
+    wb: { id: "DO_NOT_USE", type: "item" },
     yob,
   };
 }

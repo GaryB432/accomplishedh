@@ -54,6 +54,7 @@ exports[`Translators > individualToWikiHuman 1`] = `
 exports[`Translators > wikiHumanToIndividual 1`] = `
 {
   "dob": "11-07",
+  "id": "Q366285",
   "images": [
     {
       "caption": "SPECIMEN",
@@ -78,8 +79,9 @@ exports[`Translators > wikiHumanToIndividual 1`] = `
     },
   },
   "serial": undefined,
+  "type": "item",
   "wb": {
-    "id": "Q366285",
+    "id": "DO_NOT_USE",
     "type": "item",
   },
   "yob": "1838",

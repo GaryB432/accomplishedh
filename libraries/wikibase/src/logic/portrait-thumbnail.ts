@@ -1,15 +1,11 @@
-import {
-  placeholderImage,
-  type BullshitIndividual,
-  type Portrait,
-} from "@accomplishedh/shared";
+import { placeholderImage, type Portrait } from "@accomplishedh/shared";
 
-import type { CommonsPage } from "../types";
 import type { IDataFetcher } from "../data/Fetcher";
+import type { CommonsPage, FlatExperimentalGuy } from "../types";
 
 export async function refreshPortraitThumbnails(
   df: IDataFetcher,
-  humans: Pick<BullshitIndividual, "wb" | "portrait">[],
+  humans: Pick<FlatExperimentalGuy, "wb" | "portrait">[],
   width: number,
 ): Promise<void> {
   const filteredEntityIds = humans

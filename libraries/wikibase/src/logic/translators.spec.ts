@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import type { BullshitIndividual, WikiHuman } from "@accomplishedh/shared";
+import type { WikiHuman } from "@accomplishedh/shared";
+
+import type { FlatExperimentalGuy } from "../types";
 
 import { lifeDateClaims, schoolClaims } from "../mocks/claims";
 import {
@@ -54,8 +56,9 @@ describe("Translators", () => {
   });
 });
 
-const individuaal: BullshitIndividual = {
+const individuaal: FlatExperimentalGuy = {
   dob: "11-07",
+  id: "Q366285",
   images: [
     {
       caption: "SPECIMEN",
@@ -78,8 +81,9 @@ const individuaal: BullshitIndividual = {
     },
   },
   serial: undefined,
+  type: "item",
   wb: {
-    id: "Q366285",
+    id: "",
     type: "item",
   },
   yob: "1838",
