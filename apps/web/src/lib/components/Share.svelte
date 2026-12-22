@@ -35,19 +35,27 @@
     }
   }
   let messageIndex = $state(0);
-  let nextMessageIndex = $derived((messageIndex + 1) % messages.length);
 
   let moving = $state(false);
 
-  if (browser) {
-    setInterval(() => {
+  $effect(() => {
+    if (!browser) return;
+
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    const interval = setInterval(() => {
       moving = true;
-      setTimeout(() => {
+      timeout = setTimeout(() => {
         moving = false;
-        messageIndex = nextMessageIndex;
+        messageIndex = (messageIndex + 1) % messages.length;
+        timeout = undefined;
       }, 500);
     }, 5000);
-  }
+
+    return () => {
+      clearInterval(interval);
+      if (timeout) clearTimeout(timeout);
+    };
+  });
 </script>
 
 <button onclick={doShare}>
@@ -69,7 +77,7 @@
   <div class="sharer-viewport">
     <div class="fullbox sharer-messages" class:moving>
       <strong class="fullbox hidden" aria-hidden="true">
-        {messages[nextMessageIndex]}
+        {messages[(messageIndex + 1) % messages.length]}
       </strong>
       <strong class="fullbox">{messages[messageIndex]}</strong>
     </div>
