@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 
-import type { EsteemedIndividual } from "@accomplishedh/shared";
+import type { BullshitIndividual as EsteemedIndividual } from "@accomplishedh/shared";
 
 import { checkForTweet, humanUrl } from "./tweeter";
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import type { EsteemedIndividual, WikiHuman } from "@accomplishedh/shared";
+import type { BullshitIndividual, WikiHuman } from "@accomplishedh/shared";
 
 import { lifeDateClaims, schoolClaims } from "../mocks/claims";
 import {
@@ -54,7 +54,7 @@ describe("Translators", () => {
   });
 });
 
-const individuaal: EsteemedIndividual = {
+const individuaal: BullshitIndividual = {
   dob: "11-07",
   images: [
     {

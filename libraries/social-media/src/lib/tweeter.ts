@@ -1,5 +1,5 @@
 import { onlyDefined } from "@accomplishedh/shared";
-import { DTO, type EsteemedIndividual } from "@accomplishedh/shared";
+import { DTO, type BullshitIndividual } from "@accomplishedh/shared";
 
 import { coolors } from "./style-functions.js";
 
@@ -26,7 +26,7 @@ type CheckedTweet = {
   valid: boolean;
 };
 
-export function checkForTweet(human: EsteemedIndividual): CheckedTweet {
+export function checkForTweet(human: BullshitIndividual): CheckedTweet {
   const { inventory } = human;
 
   const tags = [
@@ -81,7 +81,7 @@ export function checkForTweet(human: EsteemedIndividual): CheckedTweet {
   return { enhancedText, raw, valid };
 }
 
-export function humanUrl(human: EsteemedIndividual): string {
+export function humanUrl(human: BullshitIndividual): string {
   return human.serial
     ? `https://humanaccomplishment.com/human/${human.serial}`
     : `https://accomplishedh-next-web.vercel.app/human/${human.wb.id}`;

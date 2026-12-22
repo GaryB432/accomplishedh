@@ -4,7 +4,7 @@ import { confirm } from "@inquirer/prompts";
 import type { FowRootCategoryV1 } from "@accomplishedh/shared/lib/dto.types";
 
 import { checkForTweet, humanUrl } from "@accomplishedh/social-media";
-import { firstAndOnly, type EsteemedIndividual } from "@accomplishedh/shared";
+import { firstAndOnly, type BullshitIndividual } from "@accomplishedh/shared";
 import {
   DataFetcher,
   fromDictionary,
@@ -16,7 +16,7 @@ import { ProgressBar } from "../ProgressBar";
 import { type CommandArgs } from "./botd.types";
 import { readFows, readAll } from "../data/wb/fs-reader";
 
-type EnrichedPerson = EsteemedIndividual & {
+type EnrichedPerson = BullshitIndividual & {
   inventory: string[];
   knownFor: string;
   yob: string;
@@ -100,7 +100,7 @@ export async function botdCommand({ opts, today }: CommandArgs): Promise<void> {
 }
 
 async function enrichPersonData(
-  subject: EsteemedIndividual,
+  subject: BullshitIndividual,
   df: IDataFetcher,
 ): Promise<EnrichedPerson> {
   if (CI) {

@@ -1,6 +1,6 @@
 import {
   type BullshitHuman as AccomplishedHuman,
-  type EsteemedIndividual,
+  type BullshitIndividual,
 } from "@accomplishedh/shared";
 import {
   WIKIDATA_PERSON_PROPERTIES as P,
@@ -13,7 +13,7 @@ import {
   type LanguageDictionary,
 } from "@accomplishedh/wikibase";
 
-export type EsteemedEntity = EsteemedIndividual & { wb: ItemEntity };
+export type EsteemedEntity = BullshitIndividual & { wb: ItemEntity };
 
 type ISODate = string;
 

@@ -12,7 +12,7 @@ export type BullshitHuman = {
   notes?: string[];
 };
 
-export type EsteemedIndividual = BullshitHuman & {
+export type BullshitIndividual = BullshitHuman & {
   inventory: FowRootCategoryV1[];
   portrait?: Portrait;
   knownFor: string;

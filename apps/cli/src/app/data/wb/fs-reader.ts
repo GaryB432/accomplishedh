@@ -2,13 +2,13 @@ import { join, normalize } from "node:path";
 
 import {
   DTO,
-  type EsteemedIndividual,
+  type BullshitIndividual,
   type RequireOneField,
 } from "@accomplishedh/shared";
 
 import { readJSONSync } from "../../shared";
 
-type Individual = RequireOneField<EsteemedIndividual, "wb">;
+type Individual = RequireOneField<BullshitIndividual, "wb">;
 
 export const dataPath = "apps/next-web/src/lib/data";
 
