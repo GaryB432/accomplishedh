@@ -9,7 +9,7 @@ import perfectionist from "eslint-plugin-perfectionist";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig(
-  globalIgnores(["**/dist/", "**/.vercel", "**/.svelte-kit"]),
+  globalIgnores(["**/dist/", "**/.vercel", "**/.svelte-kit", "**/legacy-web"]),
 
   {
     ...js.configs.recommended,
