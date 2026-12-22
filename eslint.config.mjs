@@ -1,6 +1,9 @@
 import js from "@eslint/js";
 import globals from "globals";
+import json from "@eslint/json";
 import ts from "typescript-eslint";
+import yml from "eslint-plugin-yml";
+import markdown from "@eslint/markdown";
 import svelte from "eslint-plugin-svelte";
 import perfectionist from "eslint-plugin-perfectionist";
 import { defineConfig, globalIgnores } from "eslint/config";
@@ -8,12 +11,45 @@ import { defineConfig, globalIgnores } from "eslint/config";
 export default defineConfig(
   globalIgnores(["**/dist/", "**/.vercel", "**/.svelte-kit"]),
 
-  js.configs.recommended,
-  ts.configs.recommendedTypeChecked,
-  svelte.configs["flat/recommended"],
+  {
+    ...js.configs.recommended,
+    files: ["**/*.{js,cjs,mjs,jsx}"],
+  },
+  ...ts.configs.recommendedTypeChecked,
+  ...svelte.configs["flat/recommended"].map((config) => ({
+    ...config,
+    files: config.files ?? ["**/*.svelte", "**/*.svelte.ts", "**/*.svelte.js"],
+  })),
+  {
+    files: ["**/*.json"],
+    language: "json/json",
+    plugins: json.configs.recommended.plugins,
+    rules: json.configs.recommended.rules,
+  },
+  {
+    files: ["**/*.jsonc"],
+    language: "json/jsonc",
+    plugins: json.configs.recommended.plugins,
+    rules: json.configs.recommended.rules,
+  },
+  {
+    files: ["**/*.json5"],
+    language: "json/json5",
+    plugins: json.configs.recommended.plugins,
+    rules: json.configs.recommended.rules,
+  },
+  ...markdown.configs.recommended,
+  ...yml.configs["flat/recommended"],
+
+  // Data and documentation formats do not participate in TypeScript type-checking.
+  {
+    extends: [ts.configs.disableTypeChecked],
+    files: ["**/*.{json,jsonc,json5,yml,yaml,md}"],
+  },
 
   // Shared language & parser options for all files (including .svelte)
   {
+    files: ["**/*.{js,cjs,mjs,jsx,ts,mts,cts,tsx,svelte}"],
     languageOptions: {
       globals: {
         ...globals.browser,
@@ -87,6 +123,7 @@ export default defineConfig(
 
   // Perfectionist sorting rules & global settings
   {
+    files: ["**/*.{js,cjs,mjs,jsx,ts,mts,cts,tsx,svelte}"],
     plugins: {
       perfectionist,
     },
