@@ -86,8 +86,8 @@ export function checkForTweet(human: TweetableEntity): CheckedTweet {
 
 export function humanUrl(human: TweetableEntity): string {
   return human.serial
-    ? `https://humanaccomplishment.com/human/${human.serial}`
-    : `https://accomplishedh-next-web.vercel.app/human/${human.wb.id}`;
+    ? `https://example.com/human/${human.serial}`
+    : `https://humanaccomplishment.com/human/${human.wb.id}`;
 }
 
 function checkForFootnotes(text: string): CheckedTweet {
