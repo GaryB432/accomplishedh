@@ -1,10 +1,9 @@
 import {
-  type BullshitHuman as AccomplishedHuman,
+  type BullshitHuman,
   type BullshitIndividual,
 } from "@accomplishedh/shared";
 import {
   WIKIDATA_PERSON_PROPERTIES as P,
-  stringify_snak_value,
   timevalue,
   type Entities,
   type IDataFetcher,
@@ -35,7 +34,7 @@ export function fromDictionary(
 
 function toAccomplishedH(
   subject: Pick<ItemEntity, "type" | "id" | "labels">,
-): AccomplishedHuman {
+): BullshitHuman {
   const name: string = fromDictionary(subject.labels) ?? subject.id;
 
   return {

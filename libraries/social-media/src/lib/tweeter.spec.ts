@@ -1,6 +1,11 @@
 import { describe, expect, test, vi } from "vitest";
 
-import type { FlatExperimentalGuy } from "@accomplishedh/wikibase";
+import type { FlatExperimentalGuy, ItemEntity } from "@accomplishedh/wikibase";
+import type {
+  BullshitIndividual,
+  BullshitIndividual as EsteemedIndividual,
+} from "@accomplishedh/shared";
+
 import { checkForTweet, humanUrl } from "./tweeter";
 
 vi.mock("./style-functions", () => {
@@ -12,20 +17,23 @@ vi.mock("./style-functions", () => {
   };
 });
 
-const martin: FlatExperimentalGuy = {
+const martin_bullshit: BullshitIndividual = {
   dob: "1851-03-16",
   images: [],
   inventory: ["Science"],
   knownFor: "One of the founders of virology",
   name: "Martinus Beijerinck",
   serial: "631",
-  id: "Q25539274",
-  type: "item",
   wb: {
-    id: "",
+    id: "Q25539274",
     type: "item",
   },
   yob: "1851",
+};
+
+const martin: FlatExperimentalGuy = {
+  ...martin_bullshit.wb,
+  ...martin_bullshit,
 };
 
 describe("Tweeter", () => {

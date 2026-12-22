@@ -1,10 +1,10 @@
-import { onlyDefined } from "@accomplishedh/shared";
+import type { FlatExperimentalGuy } from "@accomplishedh/wikibase";
 
-import { type FlatExperimentalGuy } from "@accomplishedh/wikibase";
-
-import { DTO } from "@accomplishedh/shared";
+import { DTO, onlyDefined } from "@accomplishedh/shared";
 
 import { coolors } from "./style-functions.js";
+
+type TweetableEntity = FlatExperimentalGuy;
 
 const twitter = {
   parseTweet: (t: string) => {
@@ -29,7 +29,7 @@ type CheckedTweet = {
   valid: boolean;
 };
 
-export function checkForTweet(human: FlatExperimentalGuy): CheckedTweet {
+export function checkForTweet(human: TweetableEntity): CheckedTweet {
   const { inventory } = human;
 
   const tags = [
@@ -84,7 +84,7 @@ export function checkForTweet(human: FlatExperimentalGuy): CheckedTweet {
   return { enhancedText, raw, valid };
 }
 
-export function humanUrl(human: FlatExperimentalGuy): string {
+export function humanUrl(human: TweetableEntity): string {
   return human.serial
     ? `https://humanaccomplishment.com/human/${human.serial}`
     : `https://accomplishedh-next-web.vercel.app/human/${human.wb.id}`;
