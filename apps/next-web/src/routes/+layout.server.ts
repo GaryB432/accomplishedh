@@ -7,6 +7,7 @@ import {
   VERCEL_GIT_COMMIT_SHA,
 } from "$app/env/private";
 
+import { banner } from "#lib";
 import featuredJsonData from "#lib/data/featured.json";
 import { fetchDayFeatureds } from "#lib/wikibase/utils.ts";
 
@@ -17,6 +18,7 @@ type FeaturedDTO = [ItemId, ISODate];
 type ISODate = string;
 
 export const load = (async (ctx) => {
+  console.log(banner);
   const df = new DataFetcher(ctx.fetch);
   const theme = ctx.cookies.get("colortheme");
 
