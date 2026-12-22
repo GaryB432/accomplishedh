@@ -38,7 +38,7 @@ const martin: FlatExperimentalGuy = {
 
 describe("Tweeter", () => {
   test("humanUrl serial", () => {
-    expect(humanUrl(martin)).toEqual("https://example.com/human/631");
+    expect(humanUrl(martin)).toEqual("https://no-longer-a-thing.net/sku/631");
   });
   test("humanUrl", () => {
     expect(humanUrl({ ...martin, serial: undefined })).toEqual(
@@ -114,10 +114,10 @@ describe("Tweeter", () => {
     });
     expect(valid).toBeFalsy();
     expect(raw).toEqual(
-      "Born this day 1851. an important figure[1] in the world of unit testing[205] #botd #humans #science #humanaccomplishment https://example.com/human/631",
+      "Born this day 1851. an important figure[1] in the world of unit testing[205] #botd #humans #science #humanaccomplishment https://no-longer-a-thing.net/sku/631",
     );
     expect(enhancedText).toEqual(
-      "g[Born this day 1851. an important figure]w[[1]]g[ in the world of unit testing]w[[205]]g[ #botd #humans #science #humanaccomplishment https://example.com/human/631]",
+      "g[Born this day 1851. an important figure]w[[1]]g[ in the world of unit testing]w[[205]]g[ #botd #humans #science #humanaccomplishment https://no-longer-a-thing.net/sku/631]",
     );
   });
 });

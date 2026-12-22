@@ -86,7 +86,7 @@ export function checkForTweet(human: TweetableEntity): CheckedTweet {
 
 export function humanUrl(human: TweetableEntity): string {
   return human.serial
-    ? `https://example.com/human/${human.serial}`
+    ? `https://no-longer-a-thing.net/sku/${human.serial}`
     : `https://humanaccomplishment.com/human/${human.wb.id}`;
 }
 
