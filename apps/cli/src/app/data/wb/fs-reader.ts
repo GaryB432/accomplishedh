@@ -6,7 +6,7 @@ import { DTO } from "@accomplishedh/shared";
 
 import { readJSONSync } from "../../shared";
 
-export const dataPath = "apps/next-web/src/lib/data";
+export const dataPath = "apps/web/src/lib/data";
 
 let everybody: Individual[] | undefined;
 let fowData: DTO.FieldsOfWorkDatasetV1 | undefined;

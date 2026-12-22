@@ -4,6 +4,6 @@ import { dataRoot } from "./fs-reader";
 
 describe("FsReader", () => {
   test("dataPath", () => {
-    expect(dataRoot.slice(-27)).toEqual("/apps/next-web/src/lib/data");
+    expect(dataRoot.slice(-22)).toEqual("/apps/web/src/lib/data");
   });
 });
