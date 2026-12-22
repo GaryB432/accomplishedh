@@ -29,15 +29,8 @@ exports[`Translators > individualToWikiHuman 1`] = `
       "width": "220",
     },
   },
-  "props": [
-    {
-      "name": "Language",
-      "seq": 2,
-      "source": "wikimedia",
-      "value": "French",
-    },
-  ],
-  "serial": "MISSING",
+  "props": [],
+  "serial": "0000",
   "sr": {
     "ns": -1,
     "pageid": 0,

@@ -81,7 +81,9 @@ export function individualToWikiHuman(ei: FlatExperimentalGuy): WikiHuman {
   basics.entity.id = ei.id;
   basics.id = JSON.stringify(ei.wb);
 
-  const serial = ei.serial ?? "MISSING";
+  if (ei.serial) {
+    throw new Error("Serials are ignored", { cause: JSON.stringify(ei) });
+  }
 
   const wh: WikiHuman = {
     ...basics,
@@ -90,15 +92,8 @@ export function individualToWikiHuman(ei: FlatExperimentalGuy): WikiHuman {
     death: "N/A",
     era: "N/A",
     osfName: "N/A",
-    props: [
-      {
-        name: "Language",
-        seq: 2,
-        source: "wikimedia",
-        value: "French",
-      },
-    ],
-    serial,
+    props: [],
+    serial: "0000",
     sr: {
       ns: -1,
       pageid: 0,
