@@ -13,6 +13,8 @@ catalog:
   '@sveltejs/vite-plugin-svelte': ^7.3.1
   '@vitejs/devtools': ^0.9.2
   svelte: ^5.62.0
+  svelte-check: ^4.7.8
+  typescript: ^6.0.3
   vite: ^8.3.8
   vite-plugin-devtools-json: ^1.0.0
   xml: ^1.0.1
@@ -20,7 +22,6 @@ catalog:
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
-
 peerDependencyRules:
   allowedVersions:
     vite: "*"
