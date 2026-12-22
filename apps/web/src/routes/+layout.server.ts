@@ -18,7 +18,7 @@ type FeaturedDTO = [ItemId, ISODate];
 type ISODate = string;
 
 export const load = (async (ctx) => {
-  console.log(banner);
+  console.log(banner.join("\n"));
   const df = new DataFetcher(ctx.fetch);
   const theme = ctx.cookies.get("colortheme");
 
