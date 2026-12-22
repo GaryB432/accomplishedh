@@ -14,6 +14,7 @@
 </script>
 
 <svelte:head>
+  <title>Human Accomplishment</title>
   <link rel="icon" href={favicon} />
 </svelte:head>
 

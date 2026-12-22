@@ -1,25 +1,26 @@
 <script lang="ts">
   import Headshot from "#lib/components/Headshot.svelte";
-  import { fromDictionary } from "#lib/wikibase/utils.js";
 
   import type { PageProps } from "./$types";
 
-  import LifeSpan from "../LifeSpan.svelte";
-  import FeaturedToday from "../FeaturedToday.svelte";
   import EntityDescription from "../EntityDescription.svelte";
+  import FeaturedToday from "../FeaturedToday.svelte";
+  import LifeSpan from "../LifeSpan.svelte";
 
   let { data }: PageProps = $props();
 
   let { entity, featureds } = $derived(data);
 
   let subject = $derived(entity.wb);
-
-  let subjectLabel = $derived(fromDictionary(subject.labels));
 </script>
+
+<svelte:head>
+  <title>{entity.name}: Human Accomplishment</title>
+</svelte:head>
 
 <section>
   {#if subject.type === "item"}
-    <h1>{subjectLabel}</h1>
+    <h1>{entity.name}</h1>
     <EntityDescription {subject} />
     <div class="mid">
       <div>
