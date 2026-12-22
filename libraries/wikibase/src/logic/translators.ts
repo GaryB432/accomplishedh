@@ -76,7 +76,9 @@ const inventoryFromFow = new Map(
 export function individualToWikiHuman(ei: FlatExperimentalGuy): WikiHuman {
   const basics = toBasics(ei);
 
-  basics.entity ??= { id: "WTF", type: "item" };
+  if (!basics.entity) {
+    throw new Error("no entity from wb");
+  }
 
   basics.entity.id = ei.id;
   basics.id = JSON.stringify(ei.wb);
@@ -128,6 +130,7 @@ export function toBasics(ei: FlatExperimentalGuy): WHBasics {
 
 export function wikiHumanToIndividual(wh: WHBasics): FlatExperimentalGuy {
   const item_entity = wh.entity as ItemEntity;
+  console.warn("here now");
 
   const { dob, knownFor, name, portrait, yob } = wh;
 
