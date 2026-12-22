@@ -3,9 +3,9 @@
 
   import type { PageProps } from "./$types";
 
-  import EntityDescription from "../EntityDescription.svelte";
-  import FeaturedToday from "../FeaturedToday.svelte";
   import LifeSpan from "../LifeSpan.svelte";
+  import FeaturedToday from "../FeaturedToday.svelte";
+  import EntityDescription from "../EntityDescription.svelte";
 
   let { data }: PageProps = $props();
 
