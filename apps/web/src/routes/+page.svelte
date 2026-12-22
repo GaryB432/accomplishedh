@@ -29,7 +29,7 @@
     shuffleFeatureds();
   });
 
-  let appUrl = "https://accomplishedh-next-web.vercel.app";
+  let appUrl = "https://www.humanaccomplishment.com";
 
   let image = new URL("HA science.2400x2400.jpeg", appUrl).href;
 

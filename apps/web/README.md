@@ -1,4 +1,4 @@
-# next-web
+# web
 
 This library provides the website for the project
 

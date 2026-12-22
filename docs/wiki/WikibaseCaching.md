@@ -8,12 +8,12 @@ Keep long-lived product data separate from generated Wikibase cache artifacts, w
 
 1. **Do not comingle canonical app data and generated cache data in the same file set.**
 2. Keep canonical data files as-is:
-   - `apps/next-web/src/data/identifiers.json`
-   - `apps/next-web/src/data/featured.json`
+   - `apps/web/src/data/identifiers.json`
+   - `apps/web/src/data/featured.json`
 3. Keep generated Wikibase cache files in a dedicated cache namespace under `src/data`, for example:
-   - `apps/next-web/src/data/wikibase/fields-of-work.json`
-   - `apps/next-web/src/data/wikibase/lifespan.json`
-   - `apps/next-web/src/data/wikibase/manifest.json` (metadata: generatedAt/source/schemaVersion)
+   - `apps/web/src/data/wikibase/fields-of-work.json`
+   - `apps/web/src/data/wikibase/lifespan.json`
+   - `apps/web/src/data/wikibase/manifest.json` (metadata: generatedAt/source/schemaVersion)
 
 This keeps ownership and lifecycle clear:
 
