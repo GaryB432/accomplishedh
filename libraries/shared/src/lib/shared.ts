@@ -225,3 +225,13 @@ export function nextHighest(
   }
   return available_widths.at(-1) ?? Number.MAX_SAFE_INTEGER;
 }
+
+export function placeholderImage(width: number, height: number): Portrait {
+  return {
+    img: {
+      height: String(height),
+      src: `https://placehold.co/${width}x${height}`,
+      width: String(width),
+    },
+  };
+}

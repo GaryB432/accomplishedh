@@ -1,11 +1,11 @@
+import type { WHBasics, WikiHuman } from "@accomplishedh/shared";
 import type { FowRootCategoryV1 } from "@accomplishedh/shared/lib/dto.types.js";
-import type {
-  EsteemedIndividual,
-  WHBasics,
-  WikiHuman,
-} from "@accomplishedh/shared";
 
-import type { ItemEntity, LanguageDictionary } from "../types.js";
+import type {
+  FlatExperimentalGuy,
+  ItemEntity,
+  LanguageDictionary,
+} from "../types.js";
 
 import { isoFrom } from "../data/timevalue.js";
 import { WIKIDATA_PERSON_PROPERTIES as P } from "../constants.js";
@@ -73,23 +73,29 @@ const inventoryFromFow = new Map(
   }),
 );
 
-export function individualToWikiHuman(ei: EsteemedIndividual): WikiHuman {
-  return {
-    ...toBasics(ei),
+export function individualToWikiHuman(ei: FlatExperimentalGuy): WikiHuman {
+  const basics = toBasics(ei);
+
+  if (!basics.entity) {
+    throw new Error("no entity from wb");
+  }
+
+  basics.entity.id = ei.id;
+  basics.id = JSON.stringify(ei.wb);
+
+  if (ei.serial) {
+    throw new Error("Serials are ignored", { cause: JSON.stringify(ei) });
+  }
+
+  const wh: WikiHuman = {
+    ...basics,
     adultbasic: "N/A",
     adultregion: "N/A",
     death: "N/A",
     era: "N/A",
     osfName: "N/A",
-    props: [
-      {
-        name: "Language",
-        seq: 2,
-        source: "wikimedia",
-        value: "French",
-      },
-    ],
-    serial: ei.serial ?? "",
+    props: [],
+    serial: "0000",
     sr: {
       ns: -1,
       pageid: 0,
@@ -100,9 +106,11 @@ export function individualToWikiHuman(ei: EsteemedIndividual): WikiHuman {
       wordcount: 0,
     },
   };
+
+  return wh;
 }
 
-export function toBasics(ei: EsteemedIndividual): WHBasics {
+export function toBasics(ei: FlatExperimentalGuy): WHBasics {
   const entity = ei.wb;
   const portrait = ei.portrait ?? { img: { src: "missing portrait jfyt5" } };
 
@@ -120,23 +128,22 @@ export function toBasics(ei: EsteemedIndividual): WHBasics {
   };
 }
 
-export function wikiHumanToIndividual(wh: WHBasics): EsteemedIndividual {
-  const wb = wh.entity;
-
-  if (!wb) {
-    throw new Error("no wb provided");
-  }
+export function wikiHumanToIndividual(wh: WHBasics): FlatExperimentalGuy {
+  const item_entity = wh.entity as ItemEntity;
+  console.warn("here now");
 
   const { dob, knownFor, name, portrait, yob } = wh;
 
-  const flattenedInventory = Array.isArray(wh.inventory)
-    ? wh.inventory
-    : [wh.inventory];
-  const inventory: FowRootCategoryV1[] = flattenedInventory.map((v) =>
-    fowFromString.get(v ?? "Art")!,
+  if (!item_entity) {
+    throw new Error("no wb provided");
+  }
+
+  const inventory: FowRootCategoryV1[] = normalizeToArray(wh.inventory).map(
+    (v) => fowFromString.get(v)!,
   );
 
   return {
+    ...item_entity,
     dob: dob ?? "unknown dob",
     images: [
       {
@@ -150,7 +157,11 @@ export function wikiHumanToIndividual(wh: WHBasics): EsteemedIndividual {
     name,
     portrait,
     serial: undefined,
-    wb,
+    wb: item_entity,
     yob,
   };
+}
+
+function normalizeToArray<T>(a: T | T[]): T[] {
+  return Array.isArray(a) ? a : [a];
 }

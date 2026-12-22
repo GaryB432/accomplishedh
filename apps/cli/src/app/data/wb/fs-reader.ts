@@ -1,19 +1,16 @@
 import { join, normalize } from "node:path";
 
-import {
-  DTO,
-  type EsteemedIndividual,
-  type RequireOneField,
-} from "@accomplishedh/shared";
+import type { FlatExperimentalGuy } from "@accomplishedh/wikibase";
+
+import { DTO } from "@accomplishedh/shared";
 
 import { readJSONSync } from "../../shared";
-
-type Individual = RequireOneField<EsteemedIndividual, "wb">;
 
 export const dataPath = "apps/next-web/src/lib/data";
 
 let everybody: Individual[] | undefined;
 let fowData: DTO.FieldsOfWorkDatasetV1 | undefined;
+type Individual = Pick<FlatExperimentalGuy, "dob" | "name" | "serial" | "wb">;
 
 export function toEsteemedIndividual(ud: DTO.UserDetails): Individual {
   return {

@@ -1,5 +1,3 @@
-import { type Portrait } from "@accomplishedh/shared";
-
 import type { Claim, CommonsResponse } from "../../types.js";
 
 import { image_query_url, thumbnail_query_url } from "../../data/urls.js";

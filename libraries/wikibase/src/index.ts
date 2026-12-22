@@ -2,6 +2,7 @@ export {
   type Claims,
   type CommonsResponse,
   type Entities,
+  type FlatExperimentalGuy,
   type ItemEntity,
   type ItemId,
   type LanguageDictionary,
@@ -10,9 +11,9 @@ export {
   type SummarizedEntity,
 } from "./types";
 
-export { WIKIDATA_PERSON_PROPERTIES, propertiesOfInterest } from "./constants";
+export { propertiesOfInterest, WIKIDATA_PERSON_PROPERTIES } from "./constants";
 
 export * from "./data/Fetcher";
+export * as timevalue from "./data/timevalue";
 export * from "./logic/summarizer";
 export * from "./logic/translators";
-export * as timevalue from "./data/timevalue";

@@ -1,3 +1,5 @@
+import type { BullshitIndividual as AH } from "@accomplishedh/shared";
+
 import type { Snak } from "./types/snaks";
 export type Claim = {
   id: string;
@@ -11,6 +13,7 @@ export type Claim = {
 export type Claims = Record<string, Claim[]>;
 export interface CommonsPage {
   ns: number;
+  missing?: "";
   title: string;
   pageid: number;
   pageimage?: string;
@@ -120,6 +123,7 @@ interface CommonsImageInfo {
 }
 
 interface CommonsQuery {
+  // missing: unknown;
   pages: CommonsPages;
   normalized?: Commons[];
 }
@@ -162,3 +166,5 @@ type Summary = {
   };
 };
 export type SummarizedEntity = ItemEntity & Summary;
+
+export type FlatExperimentalGuy = AH & ItemEntity;

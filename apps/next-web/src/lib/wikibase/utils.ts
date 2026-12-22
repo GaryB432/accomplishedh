@@ -1,10 +1,9 @@
 import {
-  type AccomplishedHuman,
-  type EsteemedIndividual,
+  type BullshitHuman,
+  type BullshitIndividual,
 } from "@accomplishedh/shared";
 import {
   WIKIDATA_PERSON_PROPERTIES as P,
-  stringify_snak_value,
   timevalue,
   type Entities,
   type IDataFetcher,
@@ -13,7 +12,7 @@ import {
   type LanguageDictionary,
 } from "@accomplishedh/wikibase";
 
-export type EsteemedEntity = EsteemedIndividual & { wb: ItemEntity };
+export type EsteemedEntity = BullshitIndividual & { wb: ItemEntity };
 
 type ISODate = string;
 
@@ -35,7 +34,7 @@ export function fromDictionary(
 
 function toAccomplishedH(
   subject: Pick<ItemEntity, "type" | "id" | "labels">,
-): AccomplishedHuman {
+): BullshitHuman {
   const name: string = fromDictionary(subject.labels) ?? subject.id;
 
   return {
@@ -87,11 +86,11 @@ export function toEsteemedEntity(subject: ItemEntity): EsteemedEntity {
 
   const claims = subject.claims ?? {};
 
-  const xnks = Object.values(claims)
-    .flat()
-    .map((c) => c.mainsnak)
-    .filter((s) => s.datavalue.type === "string")
-    .map((s) => stringify_snak_value(s));
+  // const xnks = Object.values(claims)
+  //   .flat()
+  //   .map((c) => c.mainsnak)
+  //   .filter((s) => s.datavalue.type === "string")
+  //   .map((s) => stringify_snak_value(s));
 
   const dobClaims = claims[P.DATE_OF_BIRTH];
 

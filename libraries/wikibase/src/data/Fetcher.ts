@@ -5,20 +5,24 @@ import type { WikibaseResponse } from "../types/responses";
 import { USER_AGENT } from "../constants";
 import { fromDictionary } from "../logic/translators";
 import {
-  type CommonsPages,
-  type CommonsResponse,
-  type Entities,
-} from "../types";
-import {
   entities_get_url,
   thumbnail_query_url,
   type EntityPropertyName,
 } from "./urls";
+import {
+  type CommonsPage,
+  type CommonsResponse,
+  type Entities,
+  type ItemEntity,
+} from "../types";
 
 const headers = {
   Accept: "application/sparql-results+json",
   "User-Agent": USER_AGENT,
 };
+
+type CommonsItemEntity = CommonsPage & ItemEntity;
+type CommonsItemMap = Record<string, CommonsItemEntity>;
 
 export interface IDataFetcher {
   fetchLabels(
@@ -27,7 +31,7 @@ export interface IDataFetcher {
   fetchCommonsPages(
     ids: Record<string, unknown> | string[],
     width?: number,
-  ): Promise<CommonsPages>;
+  ): Promise<CommonsItemMap>;
   fetchEntities(
     ids: Record<string, unknown> | string[],
     props: EntityPropertyName[],
@@ -77,12 +81,13 @@ export class DataFetcher implements IDataFetcher {
   public async fetchCommonsPages(
     ids: Record<string, unknown> | string[],
     width: number,
-  ): Promise<CommonsPages> {
+  ): Promise<CommonsItemMap> {
     const idList = Array.isArray(ids) ? ids : Object.keys(ids);
     if (idList.length === 0) {
       throw new Error("Fetching empty lists is not supported. Pre-filter.");
     }
-    const response = await this.fetcher(thumbnail_query_url(idList, width), {
+    const tnq = thumbnail_query_url(idList, width);
+    const response = await this.fetcher(tnq, {
       headers,
     });
 
@@ -94,7 +99,29 @@ export class DataFetcher implements IDataFetcher {
         throw new Error("wb response had no query for pages");
       }
 
-      return resp.query.pages;
+      const pages = Object.values(resp.query.pages).reduce((a, page) => {
+        if (page.missing === "") {
+          throw new Error("ok this is missing", { cause: tnq });
+        }
+
+        if (page.title && !page.title.startsWith("Q")) {
+          console.log(JSON.stringify(page));
+          throw new Error("unexpected title ", { cause: JSON.stringify(page) });
+        }
+
+        const entityPage = page as CommonsItemEntity;
+
+        entityPage.id = entityPage.title; // hang on.  is the title reliably the QID?
+
+        if (!idList.includes(entityPage.id)) {
+          throw new Error("id mismatch", { cause: idList });
+        }
+
+        a[entityPage.id] = entityPage;
+        return a;
+      }, {} as CommonsItemMap);
+
+      return pages;
     } else {
       console.error(resp.error);
     }

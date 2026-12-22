@@ -1,41 +1,50 @@
 <script lang="ts">
-  import type { CommonsResponse, ItemEntity } from "@accomplishedh/wikibase";
+  import { placeholderImage } from "@accomplishedh/shared";
 
-  import { firstAndOnly } from "@accomplishedh/shared";
+  import { type EsteemedEntity } from "#lib/wikibase/utils.ts";
 
-  import { sleepyFetch } from "#lib";
-  import { thumbnail_query_url } from "#lib/wikibase/urls.js";
+  type Thumbnail = { src: string; height: number; width: number };
 
-  type Props = {
-    subject: ItemEntity;
-    width?: number;
-  };
+  interface Props {
+    alt?: string;
+    entity: EsteemedEntity;
+  }
 
-  let { subject, width = 400 }: Props = $props();
+  let { alt = "", entity }: Props = $props();
 
-  const fetchThumbnails = $derived<Promise<CommonsResponse>>(
-    sleepyFetch<CommonsResponse>(
-      thumbnail_query_url([subject.id], width),
-      undefined,
-      0,
-    ),
+  let portrait = $derived(
+    entity && entity.portrait ? entity.portrait : placeholderImage(240, 360),
   );
+
+  let { img } = $derived(portrait);
+
+  let thumbnail = $derived<Thumbnail>({
+    height: Number(img["height"]),
+    src: img["src"],
+    width: Number(img["width"]),
+  });
 </script>
 
-{#if fetchThumbnails}
-  {#await fetchThumbnails}
-    hang on
-  {:then headshotResponse}
-    {@const { pages } = headshotResponse.query}
-    {@const me = firstAndOnly(pages)}
-    {#if me && me.thumbnail}
-      {@const { thumbnail } = me}
-      <img
-        src={thumbnail.source}
-        height={thumbnail.height}
-        width={thumbnail.width}
-        alt=""
-      />
-    {/if}
-  {/await}
-{/if}
+<article>
+  {#if portrait.above}
+    <h1>{portrait.above}</h1>
+  {/if}
+  <img {...thumbnail} {alt} />
+</article>
+
+<style>
+  article {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: thin solid silver;
+  }
+  h1 {
+    font-size: 1em;
+    width: 100%;
+    text-align: center;
+    border-bottom: thin solid silver;
+    line-height: 1.1;
+  }
+</style>

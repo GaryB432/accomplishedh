@@ -11,19 +11,7 @@ import {
 
 import { type FormDataHuman, getShardPathFor } from "./utils";
 
-const banner = [
-  "",
-  "                                        _ _     _              _ _    _ ",
-  "     /\\                                | (_)   | |            | | |  | |",
-  "    /  \\   ___ ___ ___  _ __ ___  _ __ | |_ ___| |__   ___  __| | |__| |",
-  "   / /\\ \\ / __/ __/ _ \\| '_ ` _ \\| '_ \\| | / __| '_ \\ / _ \\/ _` |  __  |",
-  "  / ____ \\ (_| (_| (_) | | | | | | |_) | | \\__ \\ | | |  __/ (_| | |  | |",
-  " /_/    \\_\\___\\___\\___/|_| |_| |_| .__/|_|_|___/_| |_|\\___|\\__,_|_|  |_|",
-  "                                 | |                                    ",
-  "                                 |_|                                    ",
-  "",
-];
-console.log(banner.join("\n"));
+console.log("\x1b[1;33mV E R S I O N   2 0 2 6\x1b[0m\n");
 
 export class FeDataSvc {
   private digestedHumans: Record<string, WikiHuman>;

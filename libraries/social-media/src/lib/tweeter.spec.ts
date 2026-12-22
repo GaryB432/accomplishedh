@@ -1,6 +1,10 @@
 import { describe, expect, test, vi } from "vitest";
 
-import type { EsteemedIndividual } from "@accomplishedh/shared";
+import type { FlatExperimentalGuy, ItemEntity } from "@accomplishedh/wikibase";
+import type {
+  BullshitIndividual,
+  BullshitIndividual as EsteemedIndividual,
+} from "@accomplishedh/shared";
 
 import { checkForTweet, humanUrl } from "./tweeter";
 
@@ -13,7 +17,7 @@ vi.mock("./style-functions", () => {
   };
 });
 
-const martin: EsteemedIndividual = {
+const martin_bullshit: BullshitIndividual = {
   dob: "1851-03-16",
   images: [],
   inventory: ["Science"],
@@ -25,6 +29,11 @@ const martin: EsteemedIndividual = {
     type: "item",
   },
   yob: "1851",
+};
+
+const martin: FlatExperimentalGuy = {
+  ...martin_bullshit.wb,
+  ...martin_bullshit,
 };
 
 describe("Tweeter", () => {

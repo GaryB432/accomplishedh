@@ -23,22 +23,22 @@
   let topSix = $derived(fellas.slice(0, 6));
 </script>
 
-{#each topSix as he, index (he.wb.id)}
+{#each topSix as featuredItem, index (featuredItem.wb.id)}
   <a
     class={{ flier: true, "person-card": true, wayout }}
     style="--animate-order: {index};"
-    href={resolve("/human/[id]", he.wb)}
+    href={resolve("/human/[id]", featuredItem.wb)}
   >
     <span class="rank" aria-hidden="true">
       {String(index + 1).padStart(2, "0")}
     </span>
     <span class="portrait">
-      <Headshot subject={he.wb} />
+      <Headshot entity={featuredItem} />
     </span>
     <span class="person-copy">
-      <span class="person-name">{he.name}</span>
+      <span class="person-name">{featuredItem.name}</span>
       <span class="person-description">
-        {he.knownFor}
+        {featuredItem.knownFor}
       </span>
     </span>
   </a>

@@ -1,11 +1,11 @@
-import { type EsteemedIndividual, type Portrait } from "@accomplishedh/shared";
+import { placeholderImage, type Portrait } from "@accomplishedh/shared";
 
-import type { CommonsPage } from "../types";
 import type { IDataFetcher } from "../data/Fetcher";
+import type { CommonsPage, FlatExperimentalGuy } from "../types";
 
 export async function refreshPortraitThumbnails(
   df: IDataFetcher,
-  humans: Pick<EsteemedIndividual, "wb" | "portrait">[],
+  humans: Pick<FlatExperimentalGuy, "wb" | "portrait">[],
   width: number,
 ): Promise<void> {
   const filteredEntityIds = humans
@@ -13,21 +13,17 @@ export async function refreshPortraitThumbnails(
     .map((h) => h.wb.id);
 
   if (filteredEntityIds.length > 0) {
-    const commonsPagesMap = await df.fetchCommonsPages(
-      filteredEntityIds,
-      width,
-    );
-
-    const pageMap = Object.values(commonsPagesMap).reduce(
-      (a, page) => {
-        a[page.title] = page;
-        return a;
-      },
-      {} as Record<string, CommonsPage>,
-    );
+    const pages = await df.fetchCommonsPages(filteredEntityIds, width);
 
     humans.forEach((h) => {
-      h.portrait = freshNewPortrait(pageMap[h.wb.id], width);
+      const commonsPage = pages[h.wb.id];
+
+      if (!commonsPage) {
+        throw new Error("you need a commonspage for this", {
+          cause: JSON.stringify(pages).concat("wtf"),
+        });
+      }
+      h.portrait = freshNewPortrait(commonsPage, width);
     });
   } else {
     console.error(JSON.stringify(humans.at(0)?.wb, undefined, 2));
@@ -35,25 +31,33 @@ export async function refreshPortraitThumbnails(
   }
 }
 
-function freshNewPortrait(
-  subjectThumnail: CommonsPage | undefined,
+export function portraitFromCommonsPage(
+  subject: CommonsPage,
   width: number,
 ): Portrait {
-  const commonsPage = { ...subjectThumnail };
+  return freshNewPortrait(subject, width);
+}
+
+function freshNewPortrait(thumbnailPage: CommonsPage, width: number): Portrait {
+  const commonsPage = { ...thumbnailPage };
+
+  if (!commonsPage.thumbnail) {
+    throw new Error("you need a thumbnail for this", {
+      cause: JSON.stringify(commonsPage).concat(" <- hmm f8djh"),
+    });
+  }
+
   const height = Math.ceil((width * 11) / 9);
-  commonsPage.thumbnail ??= {
-    height,
-    source: `//placehold.co/${width}x${height}?text=soon`,
-    width,
+  const img = placeholderImage(width, height).img as {
+    height: string;
+    width: string;
+    src: string;
   };
+  img.src = inferScheme(commonsPage.thumbnail.source);
+  img.height = String(commonsPage.thumbnail.height);
+  img.width = String(commonsPage.thumbnail.width);
 
-  const img = {
-    height: String(commonsPage.thumbnail.height),
-    src: inferScheme(commonsPage.thumbnail.source),
-    width: String(commonsPage.thumbnail.width),
-  };
-
-  return { img };
+  return { above: undefined, caption: undefined, img };
 }
 
 function inferScheme(source: string): string {

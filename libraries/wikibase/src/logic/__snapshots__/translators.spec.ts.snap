@@ -29,15 +29,8 @@ exports[`Translators > individualToWikiHuman 1`] = `
       "width": "220",
     },
   },
-  "props": [
-    {
-      "name": "Language",
-      "seq": 2,
-      "source": "wikimedia",
-      "value": "French",
-    },
-  ],
-  "serial": "",
+  "props": [],
+  "serial": "0000",
   "sr": {
     "ns": -1,
     "pageid": 0,
@@ -54,6 +47,7 @@ exports[`Translators > individualToWikiHuman 1`] = `
 exports[`Translators > wikiHumanToIndividual 1`] = `
 {
   "dob": "11-07",
+  "id": "Q366285",
   "images": [
     {
       "caption": "SPECIMEN",
@@ -78,6 +72,7 @@ exports[`Translators > wikiHumanToIndividual 1`] = `
     },
   },
   "serial": undefined,
+  "type": "item",
   "wb": {
     "id": "Q366285",
     "type": "item",

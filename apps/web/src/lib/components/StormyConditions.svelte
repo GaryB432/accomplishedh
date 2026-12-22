@@ -6,7 +6,7 @@
 <svg class="stormy" width="90" viewBox="0 0 24 24">
   <g class="drops">
     {#each mjs as i (i)}
-      {@const d = `M${i * 4 + 8} 18 l-1.5 3`}
+      {const d = $derived(`M${i * 4 + 8} 18 l-1.5 3`)}
       <path {d} style="--drip:{Math.hypot(3, 1.5)}"></path>
     {/each}
   </g>
