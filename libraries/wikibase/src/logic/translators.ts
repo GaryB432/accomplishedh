@@ -132,24 +132,21 @@ export function toBasics(ei: FlatExperimentalGuy): WHBasics {
 }
 
 export function wikiHumanToIndividual(wh: WHBasics): FlatExperimentalGuy {
-  const wb = wh.entity;
-
-  if (!wb) {
-    throw new Error("no wb provided");
-  }
+  const item_entity = wh.entity as ItemEntity;
 
   const { dob, knownFor, name, portrait, yob } = wh;
 
-  const flattenedInventory = Array.isArray(wh.inventory)
-    ? wh.inventory
-    : [wh.inventory];
-  const inventory: FowRootCategoryV1[] = flattenedInventory.map((v) =>
-    fowFromString.get(v ?? "Art")!,
+  if (!item_entity) {
+    throw new Error("no wb provided");
+  }
+
+  const inventory: FowRootCategoryV1[] = normalizeToArray(wh.inventory).map(
+    (v) => fowFromString.get(v)!,
   );
 
   return {
+    ...item_entity,
     dob: dob ?? "unknown dob",
-    id: wb.id,
     images: [
       {
         caption: "SPECIMEN",
@@ -162,8 +159,11 @@ export function wikiHumanToIndividual(wh: WHBasics): FlatExperimentalGuy {
     name,
     portrait,
     serial: undefined,
-    type: wb.type,
-    wb: { id: "DO_NOT_USE", type: "item" },
+    wb: item_entity,
     yob,
   };
+}
+
+function normalizeToArray<T>(a: T | T[]): T[] {
+  return Array.isArray(a) ? a : [a];
 }

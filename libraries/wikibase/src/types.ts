@@ -13,6 +13,7 @@ export type Claim = {
 export type Claims = Record<string, Claim[]>;
 export interface CommonsPage {
   ns: number;
+  missing?: "";
   title: string;
   pageid: number;
   pageimage?: string;
@@ -122,6 +123,7 @@ interface CommonsImageInfo {
 }
 
 interface CommonsQuery {
+  // missing: unknown;
   pages: CommonsPages;
   normalized?: Commons[];
 }

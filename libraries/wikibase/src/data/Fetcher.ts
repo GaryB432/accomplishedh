@@ -16,30 +16,6 @@ import {
   type ItemEntity,
 } from "../types";
 
-const reset = "\x1b[0m";
-
-const banner = [
-  "",
-  "                                        _ _     _              _ _    _ ",
-  "     /\\                                | (_)   | |            | | |  | |",
-  "    /  \\   ___ ___ ___  _ __ ___  _ __ | |_ ___| |__   ___  __| | |__| |",
-  "   / /\\ \\ / __/ __/ _ \\| '_ ` _ \\| '_ \\| | / __| '_ \\ / _ \\/ _` |  __  |",
-  "  / ____ \\ (_| (_| (_) | | | | | | |_) | | \\__ \\ | | |  __/ (_| | |  | |",
-  " /_/    \\_\\___\\___\\___/|_| |_| |_| .__/|_|_|___/_| |_|\\___|\\__,_|_|  |_|",
-  "                                 | |                                    ",
-  [
-    "  ",
-    `\x1b[32mO S F${reset}`,
-    "  |  ",
-    `\x1b[1;33mW I K I D A T A${reset}`,
-    "  |_|",
-    "                                   ",
-  ].join(" "),
-  "",
-];
-
-console.log(banner.join("\n"));
-
 const headers = {
   Accept: "application/sparql-results+json",
   "User-Agent": USER_AGENT,
@@ -110,7 +86,8 @@ export class DataFetcher implements IDataFetcher {
     if (idList.length === 0) {
       throw new Error("Fetching empty lists is not supported. Pre-filter.");
     }
-    const response = await this.fetcher(thumbnail_query_url(idList, width), {
+    const tnq = thumbnail_query_url(idList, width);
+    const response = await this.fetcher(tnq, {
       headers,
     });
 
@@ -123,8 +100,13 @@ export class DataFetcher implements IDataFetcher {
       }
 
       const pages = Object.values(resp.query.pages).reduce((a, page) => {
+        if (page.missing === "") {
+          throw new Error("ok this is missing", { cause: tnq });
+        }
+
         if (page.title && !page.title.startsWith("Q")) {
-          throw new Error("unexpected title ", { cause: page });
+          console.log(JSON.stringify(page));
+          throw new Error("unexpected title ", { cause: JSON.stringify(page) });
         }
 
         const entityPage = page as CommonsItemEntity;
