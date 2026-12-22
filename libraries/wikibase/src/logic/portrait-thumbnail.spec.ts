@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { type BullshitEsteemedIndividual } from "@accomplishedh/shared";
+import { type EsteemedIndividual } from "@accomplishedh/shared";
 
 import { USER_AGENT } from "../constants";
 import { DataFetcher } from "../data/Fetcher";
@@ -45,7 +45,7 @@ function limited_fetch(
 describe("PortraitThumbnail", () => {
   test("refreshes thumbnails", async () => {
     const subjects = couplaQids.map<
-      Pick<BullshitEsteemedIndividual, "wb" | "portrait">
+      Pick<EsteemedIndividual, "wb" | "portrait">
     >((id) => {
       return {
         portrait: {

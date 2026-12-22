@@ -1,6 +1,6 @@
 import {
   placeholderImage,
-  type BullshitEsteemedIndividual,
+  type EsteemedIndividual,
   type Portrait,
 } from "@accomplishedh/shared";
 
@@ -9,7 +9,7 @@ import type { IDataFetcher } from "../data/Fetcher";
 
 export async function refreshPortraitThumbnails(
   df: IDataFetcher,
-  humans: Pick<BullshitEsteemedIndividual, "wb" | "portrait">[],
+  humans: Pick<EsteemedIndividual, "wb" | "portrait">[],
   width: number,
 ): Promise<void> {
   const filteredEntityIds = humans

@@ -1,5 +1,5 @@
 import {
-  type AccomplishedHuman,
+  type BullshitHuman as AccomplishedHuman,
   type EsteemedIndividual,
 } from "@accomplishedh/shared";
 import {

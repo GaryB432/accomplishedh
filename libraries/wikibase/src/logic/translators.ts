@@ -1,6 +1,6 @@
 import type { FowRootCategoryV1 } from "@accomplishedh/shared/lib/dto.types.js";
 import type {
-  BullshitEsteemedIndividual,
+  EsteemedIndividual,
   WHBasics,
   WikiHuman,
 } from "@accomplishedh/shared";
@@ -73,9 +73,7 @@ const inventoryFromFow = new Map(
   }),
 );
 
-export function individualToWikiHuman(
-  ei: BullshitEsteemedIndividual,
-): WikiHuman {
+export function individualToWikiHuman(ei: EsteemedIndividual): WikiHuman {
   return {
     ...toBasics(ei),
     adultbasic: "N/A",
@@ -104,7 +102,7 @@ export function individualToWikiHuman(
   };
 }
 
-export function toBasics(ei: BullshitEsteemedIndividual): WHBasics {
+export function toBasics(ei: EsteemedIndividual): WHBasics {
   const entity = ei.wb;
   const portrait = ei.portrait ?? { img: { src: "missing portrait jfyt5" } };
 
@@ -122,9 +120,7 @@ export function toBasics(ei: BullshitEsteemedIndividual): WHBasics {
   };
 }
 
-export function wikiHumanToIndividual(
-  wh: WHBasics,
-): BullshitEsteemedIndividual {
+export function wikiHumanToIndividual(wh: WHBasics): EsteemedIndividual {
   const wb = wh.entity;
 
   if (!wb) {
