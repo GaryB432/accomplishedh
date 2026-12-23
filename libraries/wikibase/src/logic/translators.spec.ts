@@ -80,7 +80,7 @@ const individuaal: FlatExperimentalGuy = {
       width: "220",
     },
   },
-  serial: undefined,
+  serial: "25",
   type: "item",
   wb: {
     id: "",

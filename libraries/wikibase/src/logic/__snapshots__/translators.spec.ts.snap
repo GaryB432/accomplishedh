@@ -30,7 +30,7 @@ exports[`Translators > individualToWikiHuman 1`] = `
     },
   },
   "props": [],
-  "serial": "0000",
+  "serial": "25",
   "sr": {
     "ns": -1,
     "pageid": 0,
@@ -48,13 +48,7 @@ exports[`Translators > wikiHumanToIndividual 1`] = `
 {
   "dob": "11-07",
   "id": "Q366285",
-  "images": [
-    {
-      "caption": "SPECIMEN",
-      "size": 0,
-      "src": "tbd.com",
-    },
-  ],
+  "images": [],
   "inventory": [
     "Lit",
   ],
@@ -71,7 +65,7 @@ exports[`Translators > wikiHumanToIndividual 1`] = `
       "width": "220",
     },
   },
-  "serial": undefined,
+  "serial": "14215",
   "type": "item",
   "wb": {
     "id": "Q366285",

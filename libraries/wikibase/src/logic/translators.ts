@@ -83,8 +83,8 @@ export function individualToWikiHuman(ei: FlatExperimentalGuy): WikiHuman {
   basics.entity.id = ei.id;
   basics.id = JSON.stringify(ei.wb);
 
-  if (ei.serial) {
-    throw new Error("Serials are ignored", { cause: JSON.stringify(ei) });
+  if (!ei.serial) {
+    throw new Error("Serials are required", { cause: JSON.stringify(ei) });
   }
 
   const wh: WikiHuman = {
@@ -95,7 +95,7 @@ export function individualToWikiHuman(ei: FlatExperimentalGuy): WikiHuman {
     era: "N/A",
     osfName: "N/A",
     props: [],
-    serial: "0000",
+    serial: ei.serial,
     sr: {
       ns: -1,
       pageid: 0,
@@ -128,11 +128,10 @@ export function toBasics(ei: FlatExperimentalGuy): WHBasics {
   };
 }
 
-export function wikiHumanToIndividual(wh: WHBasics): FlatExperimentalGuy {
+export function wikiHumanToIndividual(wh: WikiHuman): FlatExperimentalGuy {
   const item_entity = wh.entity as ItemEntity;
-  console.warn("here now");
 
-  const { dob, knownFor, name, portrait, yob } = wh;
+  const { dob, knownFor, name, portrait, serial, yob } = wh;
 
   if (!item_entity) {
     throw new Error("no wb provided");
@@ -145,18 +144,12 @@ export function wikiHumanToIndividual(wh: WHBasics): FlatExperimentalGuy {
   return {
     ...item_entity,
     dob: dob ?? "unknown dob",
-    images: [
-      {
-        caption: "SPECIMEN",
-        size: 0,
-        src: "tbd.com",
-      },
-    ],
+    images: [],
     inventory,
     knownFor,
     name,
     portrait,
-    serial: undefined,
+    serial,
     wb: item_entity,
     yob,
   };
