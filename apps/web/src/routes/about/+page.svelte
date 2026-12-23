@@ -1,7 +1,10 @@
 <script lang="ts">
-  import VenvStamp from "#lib/components/VenvStamp.svelte";
+  import VenvStamp from "./VenvStamp.svelte";
+  // import DataSources from "#lib/components/DataSources.svelte";
+  // import JsonDataLogo from "#lib/components/JsonDataLogo.svelte";
+  // import ExtensionPromo from "#lib/components/ExtensionPromo.svelte";
+
   import DataSources from "#lib/components/DataSources.svelte";
-  import JsonDataLogo from "#lib/components/JsonDataLogo.svelte";
   import ExtensionPromo from "#lib/components/ExtensionPromo.svelte";
 
   import type { PageData } from "../$types";
@@ -68,15 +71,25 @@
     <div>
       <img class="profile" src="/SVG/profile.svg" alt="profile" />
     </div>
-    <div>
-      <JsonDataLogo></JsonDataLogo>
-    </div>
+
+    <div class="bye">there was stuff here.</div>
+
     <div>
       <ExtensionPromo></ExtensionPromo>
     </div>
     <div>
       <DataSources></DataSources>
     </div>
+
+    <!--  
+ 
+ 
+    <div>
+      <JsonDataLogo></JsonDataLogo>
+    </div>
+
+
+     -->
   </section>
   <MusicWiki></MusicWiki>
 </div>

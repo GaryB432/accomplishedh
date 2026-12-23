@@ -4,7 +4,7 @@ This is the command line application for the project.
 
 Use `node ./apps/cli/dist/main` to see commands and options for maintenance of the workspace
 
-```
+```text
   Usage
     $ ha <command> [options]
 

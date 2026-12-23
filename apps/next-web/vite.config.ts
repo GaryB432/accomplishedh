@@ -1,13 +1,9 @@
-import { defineConfig } from "vitest/config";
+import { defineConfig } from "vite";
 import adapter from "@sveltejs/adapter-vercel";
 import { sveltekit } from "@sveltejs/kit/vite";
-import { playwright } from "@vitest/browser-playwright";
-import { svelteDevtools } from "@sveltejs/vite-devtools-svelte";
 
 export default defineConfig({
-  devtools: { apply: "serve" },
   plugins: [
-    svelteDevtools(),
     sveltekit({
       adapter: adapter(),
       compilerOptions: {
@@ -17,31 +13,4 @@ export default defineConfig({
       },
     }),
   ],
-  test: {
-    expect: { requireAssertions: true },
-    projects: [
-      {
-        extends: "./vite.config.ts",
-        test: {
-          browser: {
-            enabled: true,
-            instances: [{ browser: "chromium", headless: true }],
-            provider: playwright(),
-          },
-          exclude: ["src/lib/server/**"],
-          include: ["src/**/*.svelte.{test,spec}.{js,ts}"],
-          name: "client",
-        },
-      },
-      {
-        extends: "./vite.config.ts",
-        test: {
-          environment: "node",
-          exclude: ["src/**/*.svelte.{test,spec}.{js,ts}"],
-          include: ["src/**/*.{test,spec}.{js,ts}"],
-          name: "server",
-        },
-      },
-    ],
-  },
 });

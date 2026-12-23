@@ -99,7 +99,6 @@
   #pop {
     position-anchor: --preview-btn;
     font-size: 11px;
-    inset: auto;
     box-shadow: var(--shadow-15);
     inset-block-start: anchor(--preview-btn top);
     inset-inline-start: anchor(--preview-btn right);

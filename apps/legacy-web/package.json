@@ -1,0 +1,35 @@
+{
+  "name": "@accomplishedh/legacy-web",
+  "private": true,
+  "version": "6.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "prepare": "svelte-kit sync || echo ''",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "lint": "eslint .",
+    "test:unit": "vitest",
+    "test": "vitest --run"
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
+  },
+  "dependencies": {
+    "@accomplishedh/shared": "workspace:^",
+    "@accomplishedh/social-media": "workspace:^",
+    "@accomplishedh/wikibase": "workspace:^",
+    "@fontsource/montserrat": "catalog:",
+    "@types/google.visualization": "^0.0.75",
+    "xml": "catalog:"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-vercel": "catalog:",
+    "@sveltejs/kit": "catalog:",
+    "@sveltejs/vite-plugin-svelte": "catalog:",
+    "svelte": "catalog:"
+  }
+}

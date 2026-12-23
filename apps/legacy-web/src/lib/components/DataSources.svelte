@@ -17,7 +17,7 @@
       target="_blank"
       aria-label="Wikidata.org logo"
     >
-      <img src="/SVG/Wikidata_Stamp_Rec_Light.svg" alt="Powered by Wikidata" />
+      <img src="/SVG/Wikidata_Stamp_Rec_Light.svg" alt="" />
     </a>
   </div>
 </section>
@@ -27,31 +27,50 @@
     display: flex;
     padding: 1em 2em;
     box-shadow: var(--shadow-15);
-    background: var(--surface);
     align-items: center;
     border-radius: 5px;
     justify-content: center;
     gap: 2.5em;
   }
 
-  a {
+  .wb,
+  .osf {
+    max-width: 100px;
+  }
+
+  .wb a,
+  .osf a {
+    display: flex;
+    flex-direction: column;
     text-decoration: none;
-    color: unset;
+    align-items: center;
   }
 
   .wb a {
     & img {
-      max-width: 150px;
+      width: 150px;
+    }
+  }
+
+  .osf a {
+    font-variant: small-caps;
+    & .words {
+      font-size: 0.7em;
+      line-height: 1em;
+      text-align: center;
+    }
+    & img {
+      width: 50px;
     }
   }
 
   .osf a {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    text-decoration: none;
     font-variant: small-caps;
     & img {
-      max-width: 70px;
+      width: 100%;
     }
     & .words {
       font-size: 0.7em;

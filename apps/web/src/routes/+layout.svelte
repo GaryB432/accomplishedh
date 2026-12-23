@@ -1,20 +1,13 @@
 <script lang="ts">
-  import type { Snippet } from "svelte";
-
-  import { version } from "$app/env";
-  import { resolve } from "$app/paths";
-
+  import favicon from "#lib/assets/favicon.svg";
+  import Footer from "#lib/components/Footer.svelte";
   import Header from "#lib/components/Header.svelte";
 
-  import "../app.css";
-  import type { LayoutData } from "./$types";
+  import type { LayoutProps } from "./$types";
 
-  interface Props {
-    data: LayoutData;
-    children?: Snippet;
-  }
+  import "../styles/main.css";
 
-  let { children, data }: Props = $props();
+  let { children, data }: LayoutProps = $props();
 
   let { admin, theme: gr, vercelEnv } = $derived(data);
   let theme: "dark" | "light" = $derived(gr === "dark" ? "dark" : "light");
@@ -22,31 +15,36 @@
 
 <svelte:head>
   <title>Human Accomplishment</title>
+  <link rel="icon" href={favicon} />
 </svelte:head>
 
-<Header {admin} {theme} {vercelEnv}></Header>
+<div class="app-shell">
+  <div class="top-nav">
+    <Header {admin} {theme} {vercelEnv} />
+  </div>
 
-<main>
-  {@render children?.()}
-</main>
+  <main>
+    {@render children()}
+  </main>
 
-<footer>
-  <span>Made with &#10084; #humanaccomplishment</span>
-  <a href={resolve("/privacy")}>Privacy</a>
-  <span>{version}</span>
-</footer>
+  <Footer />
+</div>
 
 <style>
-  footer {
-    border: 0;
-    font: inherit;
-    vertical-align: baseline;
-    font-size: 0.7em;
+  .app-shell {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1em;
-    height: 2em;
-    padding-bottom: 1em;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  main {
+    flex: 1;
+    padding: 1rem 1.25rem;
   }
 </style>

@@ -1,28 +1,19 @@
 import { defineConfig } from "vitest/config";
 import adapter from "@sveltejs/adapter-vercel";
 import { sveltekit } from "@sveltejs/kit/vite";
-
-const ignoredCodes = new Set([
-  "action_deprecated",
-  "class_directive_deprecated",
-]);
+import { playwright } from "@vitest/browser-playwright";
+import { svelteDevtools } from "@sveltejs/vite-devtools-svelte";
 
 export default defineConfig({
+  devtools: { apply: "serve" },
   plugins: [
+    svelteDevtools(),
     sveltekit({
       adapter: adapter(),
       compilerOptions: {
-        warningFilter: (warning) => !ignoredCodes.has(warning.code),
-
         // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
         runes: ({ filename }) =>
           filename.split(/[/\\]/).includes("node_modules") ? undefined : true,
-      },
-      onwarn(warning, defHandler) {
-        if (ignoredCodes.has(warning.code)) {
-          return;
-        }
-        defHandler(warning);
       },
     }),
   ],
@@ -30,7 +21,20 @@ export default defineConfig({
     expect: { requireAssertions: true },
     projects: [
       {
-        extends: true,
+        extends: "./vite.config.ts",
+        test: {
+          browser: {
+            enabled: true,
+            instances: [{ browser: "chromium", headless: true }],
+            provider: playwright(),
+          },
+          exclude: ["src/lib/server/**"],
+          include: ["src/**/*.svelte.{test,spec}.{js,ts}"],
+          name: "client",
+        },
+      },
+      {
+        extends: "./vite.config.ts",
         test: {
           environment: "node",
           exclude: ["src/**/*.svelte.{test,spec}.{js,ts}"],

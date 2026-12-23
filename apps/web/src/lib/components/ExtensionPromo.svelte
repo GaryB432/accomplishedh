@@ -64,7 +64,7 @@
             <a class="install-icon" href={info.storeUrl ?? "#"}>
               <img
                 alt="Install"
-                class:available={info.storeUrl}
+                class={{ available: !!info.storeUrl }}
                 src={`/extension/browser/${info.browser}_64x64.png`}
                 title={info.storeUrl ? "Store Listing" : "Coming Soon"}
               />
@@ -79,13 +79,14 @@
 <style>
   :root {
     --other-green: rgb(76, 174, 76);
-    --white: rgb(255, 255, 255);
   }
 
   .extension-promo-vp {
+    line-height: 1;
     display: none;
     align-items: center;
     flex-direction: column;
+    background: var(--surface);
   }
   a.install,
   .unknown-ua {

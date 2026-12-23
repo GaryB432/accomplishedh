@@ -1,14 +1,13 @@
 import { error } from "@sveltejs/kit";
-import { DataFetcher } from "@accomplishedh/wikibase";
-import { isValidISO8601 } from "@accomplishedh/shared";
+import { isValidISO8601, type WikiHuman } from "@accomplishedh/shared";
 import { refreshPortraitThumbnails } from "@accomplishedh/wikibase/logic/portrait-thumbnail";
-
-import featuredJsonData from "#lib/data/featured.json";
 import {
-  fetchDayFeatureds,
-  type EsteemedEntity,
-  type FeaturedDTO,
-} from "#lib/wikibase/utils.ts";
+  DataFetcher,
+  individualToWikiHuman,
+  wikiHumanToIndividual,
+} from "@accomplishedh/wikibase";
+
+import { FeDataSvc } from "#lib/data/fe-data.svelte.js";
 
 import type { RequestHandler } from "./$types";
 
@@ -18,9 +17,7 @@ export const GET: RequestHandler = async (ctx) => {
     10,
   );
 
-  const df = new DataFetcher(ctx.fetch);
-
-  // const dataService = await FeDataSvc.create(ctx.fetch);
+  const dataService = await FeDataSvc.create(ctx.fetch);
   const fullISO =
     ctx.params.iso === "today" ? ctx.locals.todayISO : ctx.params.iso;
   const iso = fullISO.slice(0, 10);
@@ -29,19 +26,27 @@ export const GET: RequestHandler = async (ctx) => {
     error(400, "Bad Request");
   }
 
-  let featureds: EsteemedEntity[] = [];
+  let featureds: WikiHuman[] = [];
   try {
-    const dtos = featuredJsonData as FeaturedDTO[];
-    featureds = await fetchDayFeatureds(dtos, ctx.locals.todayISO, df);
-
-    if (featureds.length === 0) {
-      console.warn(`No featured humans found for ISO: ${iso}`);
+    const rawFeatureds = await dataService.getFeaturedHumans([iso]);
+    if (rawFeatureds) {
+      featureds = rawFeatureds.map((fh) => fh.human);
+    } else {
+      console.error(`No featured humans found for ISO: ${iso}`);
     }
   } catch (e) {
     console.error(`Failed to fetch featured humans for ${iso}:`, e);
   }
 
-  await refreshPortraitThumbnails(df, featureds, width);
+  const individualFeaturedHumans = featureds.map(wikiHumanToIndividual);
+
+  void (await refreshPortraitThumbnails(
+    new DataFetcher(ctx.fetch),
+    individualFeaturedHumans,
+    width,
+  ));
+
+  featureds = individualFeaturedHumans.map(individualToWikiHuman);
 
   const headers = new Headers([
     ["content-type", "application/json;charset=UTF-8"],

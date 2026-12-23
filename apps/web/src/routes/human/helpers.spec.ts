@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { imageSearchUrl, ogImage, socialMediaDescription } from "./helpers";
+import { ogImage, socialMediaDescription } from "./helpers";
 
 const martin = {
   inventory: "Science",
@@ -21,12 +21,6 @@ describe("Helpers", () => {
       socialMediaDescription({ ...martin, knownFor: "virology ".repeat(50) }),
     ).toEqual(
       "Bringing you the world's most accomplished humans: Martinus Beijerinck",
-    );
-  });
-
-  test("imageSearchUrlFor", () => {
-    expect(imageSearchUrl(martin)).toEqual(
-      "https://www.google.com/search?udm=2&q=portrait+Martinus+Beijerinck+1851",
     );
   });
 

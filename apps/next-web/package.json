@@ -1,40 +1,39 @@
 {
-  "name": "@accomplishedh/next-web",
+  "name": "next-web",
+  "version": "0.0.1",
   "private": true,
-  "version": "7.0.0",
   "type": "module",
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-    "lint": "eslint .",
-    "test:unit": "vitest",
-    "test": "vitest --run"
-  },
-  "imports": {
-    "#lib": "./src/lib/index.js",
-    "#lib/*": "./src/lib/*"
-  },
-  "dependencies": {
-    "@accomplishedh/shared": "workspace:^",
-    "@accomplishedh/social-media": "workspace:^",
-    "@accomplishedh/wikibase": "workspace:^",
-    "@fontsource/montserrat": "catalog:",
-    "cytoscape": "^3.33.3",
-    "cytoscape-dagre": "^3.0.0",
-    "xml": "catalog:"
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
   },
   "devDependencies": {
-    "@playwright/test": "catalog:",
     "@sveltejs/adapter-vercel": "catalog:",
     "@sveltejs/kit": "catalog:",
-    "@sveltejs/vite-devtools-svelte": "catalog:",
     "@sveltejs/vite-plugin-svelte": "catalog:",
-    "@types/cytoscape-dagre": "^2.3.4",
-    "@vitejs/devtools": "catalog:",
-    "svelte": "catalog:"
+    "svelte": "catalog:",
+    "svelte-check": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.16.1",
+      "onFail": "download"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "^24.18.0",
+      "onFail": "download"
+    }
   }
 }
